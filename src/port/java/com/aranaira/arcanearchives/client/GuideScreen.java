@@ -31,7 +31,7 @@ public final class GuideScreen extends ScaledScreen {
             if(!((Boolean)contract.getMethod("isStub").invoke(api))){contract.getMethod("openBookGUI",AA.id("arcarc_guide").getClass()).invoke(api,AA.id("arcarc_guide"));return;}
         }catch(ClassNotFoundException absent){/* Self-contained reader below. */}
         catch(ReflectiveOperationException failure){System.getLogger("ArcaneArchives").log(System.Logger.Level.WARNING,"Patchouli could not open the guide; using the complete built-in reader",failure);}
-        Minecraft.getInstance().setScreen(new GuideScreen());
+        Minecraft.getInstance().gui.setScreen(new GuideScreen());
     }
     private void load(){
         var mc=Minecraft.getInstance();String language=mc.getLanguageManager().getSelected();

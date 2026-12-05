@@ -18,7 +18,7 @@ public final class ArchiveKeys{
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
         
         ArchiveViews.tick();
-        var mc=Minecraft.getInstance();if(mc.player==null){configuredPlayer=null;return;}if(configuredPlayer!=mc.player){configuredPlayer=mc.player;ClientPreferences.sync();}if(mc.screen!=null)return;
+        var mc=Minecraft.getInstance();if(mc.player==null){configuredPlayer=null;return;}if(configuredPlayer!=mc.player){configuredPlayer=mc.player;ClientPreferences.sync();}if(mc.gui.screen()!=null)return;
         while(MANIFEST.consumeClick())ArchiveNetwork.action(0,mc.player.containerMenu.containerId,-1);
         while(SOCKET.consumeClick())if(ArchiveLegacyConfig.arsenal())ArchiveNetwork.action(1,mc.player.containerMenu.containerId,-1);
     }
