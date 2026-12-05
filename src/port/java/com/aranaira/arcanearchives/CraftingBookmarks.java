@@ -29,5 +29,5 @@ public final class CraftingBookmarks {
         for(int i=0;i<45;i++)if(plan.used()[i]>0){if(i<9)menu.getSlot(i+1).remove(plan.used()[i]);else p.getInventory().removeItem(i-9,plan.used()[i]);}
         for(var returned:BookmarkRecipes.finish(p,plan.recipe(),plan.actual()))give(p,returned);p.getInventory().setChanged();menu.slotsChanged(menu.getSlot(1).container);return true;
     }
-    private static void give(Player p,ItemStack s){if(!s.isEmpty()&&!p.getInventory().add(s))p.drop(s,false);}
+    private static void give(Player p,ItemStack s){if(!s.isEmpty()&&!p.getInventory().add(s))p.drop(s,false,net.minecraft.util.Prediction.SERVER_ONLY);}
 }

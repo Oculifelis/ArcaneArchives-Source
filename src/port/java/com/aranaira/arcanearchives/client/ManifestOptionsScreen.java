@@ -24,6 +24,6 @@ public final class ManifestOptionsScreen extends ScaledScreen {
     }
     private static Component label(String text,boolean value){return Component.literal(text+": "+(value?"on":"off"));}
     @Override public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor g,int mouseX,int mouseY,float partial){beginCanvas(g);super.extractRenderState(g,canvasX(mouseX),canvasY(mouseY),partial);endCanvas(g);}
-    @Override public void onClose(){minecraft.setScreen(parent);}
+    @Override public void onClose(){minecraft.gui.setScreen(parent);}
     @Override public boolean isPauseScreen(){return false;}
 }

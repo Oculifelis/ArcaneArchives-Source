@@ -36,7 +36,7 @@ public final class GemcutterCrafting {
             ItemStack input=(s<18?tile.inventory.getStackInSlot(s):p.getInventory().getItem(s-18)).copy();
             var remainder=input.getItem().getCraftingRemainder(input);ItemStack remains=remainder==null?ItemStack.EMPTY:remainder.create();input.shrink(used[s]);
             if(s<18)tile.inventory.setStackInSlot(s,input);else p.getInventory().setItem(s-18,input);
-            if(!remains.isEmpty()){remains.setCount(used[s]);if(!p.getInventory().add(remains))p.drop(remains,false);}
+            if(!remains.isEmpty()){remains.setCount(used[s]);if(!p.getInventory().add(remains))p.drop(remains,false,net.minecraft.util.Prediction.SERVER_ONLY);}
         }
         p.getInventory().setChanged();tile.changed();
     }

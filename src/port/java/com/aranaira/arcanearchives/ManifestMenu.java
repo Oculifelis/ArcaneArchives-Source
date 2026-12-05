@@ -129,7 +129,7 @@ public class ManifestMenu extends AbstractContainerMenu {
             if(type==ContainerInput.QUICK_MOVE) {
                 if(!p.getInventory().add(extracted)) {
                     ItemStack rest=data.insert(((net.minecraft.server.level.ServerLevel)p.level()).getServer(),p.getUUID(),extracted,null);
-                    if(!rest.isEmpty()) p.drop(rest,false);
+                    if(!rest.isEmpty()) p.drop(rest,false,net.minecraft.util.Prediction.SERVER_ONLY);
                 }
             } else setCarried(extracted);
         }

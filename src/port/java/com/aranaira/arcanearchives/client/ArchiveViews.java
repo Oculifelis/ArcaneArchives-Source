@@ -41,7 +41,7 @@ public final class ArchiveViews {
             ItemStack template=StackData.load(tag.getCompoundOrEmpty("Stack"),Minecraft.getInstance().level);
             if(groups.size()<64||groups.containsKey(key))groups.put(key,new Group(template,List.copyOf(list)));
             var mc=Minecraft.getInstance();boolean shift=tag.getBooleanOr("Shift",false);
-            if(mc.player!=null&&(mc.screen instanceof ArchiveClient.ManifestScreen||tag.getBooleanOr("CloseAny",false)&&mc.screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>)&&(ClientPreferences.closeWithoutShift?!shift:shift))mc.player.closeContainer();
+            if(mc.player!=null&&(mc.gui.screen() instanceof ArchiveClient.ManifestScreen||tag.getBooleanOr("CloseAny",false)&&mc.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>)&&(ClientPreferences.closeWithoutShift?!shift:shift))mc.player.closeContainer();
         }
     }
     public static List<Target> targets(){tick();return groups.values().stream().flatMap(g->g.targets().stream()).distinct().toList();}

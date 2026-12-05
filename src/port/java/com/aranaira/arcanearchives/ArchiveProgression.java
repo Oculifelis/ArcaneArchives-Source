@@ -12,7 +12,7 @@ import net.neoforged.fml.common.Mod;
 public final class ArchiveProgression{
     private static void giveBook(Player player,boolean bookshelf){
         if(player.level().isClientSide()||!NetworkData.get(player.level()).grantBook(player.getUUID()))return;
-        ItemStack book=new ItemStack(AA.item("tome_arcana"));if(!player.getInventory().add(book))player.drop(book,false);
+        ItemStack book=new ItemStack(AA.item("tome_arcana"));if(!player.getInventory().add(book))player.drop(book,false,net.minecraft.util.Prediction.SERVER_ONLY);
         player.sendSystemMessage(Component.translatable("arcanearchives.message.book_received."+(bookshelf?"bookshelf":"resonator")));
         player.level().playSound(null,player.blockPosition(),net.minecraft.sounds.SoundEvents.WOOL_FALL,net.minecraft.sounds.SoundSource.PLAYERS,1,1);
     }

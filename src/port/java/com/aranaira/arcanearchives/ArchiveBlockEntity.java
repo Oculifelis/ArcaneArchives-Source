@@ -16,9 +16,7 @@ import net.minecraft.world.phys.AABB;
 
 
 import net.neoforged.neoforge.fluids.*;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
-import net.neoforged.neoforge.items.*;
+import com.aranaira.arcanearchives.legacy.*;
 
 public class ArchiveBlockEntity extends BlockEntity implements MenuProvider {
     private static final Random RESONATOR_RANDOM=new Random();
@@ -112,7 +110,7 @@ public class ArchiveBlockEntity extends BlockEntity implements MenuProvider {
             if (++progress > ArchiveConfig.RESONATOR_TICKS.get()) {
                 progress = 0; level.setBlockAndUpdate(worldPosition.above(), AA.block("raw_quartz_cluster").defaultBlockState());
                 var up=worldPosition.above();var box=new AABB(up.getX()-.9,up.getY()-.9,up.getZ()-.9,up.getX()+.9,up.getY()+.9,up.getZ()+.9);
-                for(var cat:server.getEntities((net.minecraft.world.entity.Entity)null,box,e->e.getType()==net.minecraft.world.entity.EntityType.OCELOT||e.getType()==net.minecraft.world.entity.EntityType.CAT)){
+                for(var cat:server.getEntities((net.minecraft.world.entity.Entity)null,box,e->e.getType()==net.minecraft.world.entity.EntityTypes.OCELOT||e.getType()==net.minecraft.world.entity.EntityTypes.CAT)){
                     double dy=RESONATOR_RANDOM.nextFloat()*5,dx=(RESONATOR_RANDOM.nextFloat()-.5)*3,dz=(RESONATOR_RANDOM.nextFloat()-.5)*3;
                     cat.setDeltaMovement(cat.getDeltaMovement().add(dx,dy,dz));
                 }

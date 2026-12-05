@@ -38,7 +38,7 @@ public final class ArchiveOverlays {
     }
     @SubscribeEvent public static void hud(RenderGuiEvent.Post event){drawHud(event.getGuiGraphics());}
     public static void drawHud(GuiGraphicsExtractor g){
-        var mc=Minecraft.getInstance();if(mc.player==null||mc.level==null||mc.options.hideGui||!ClientPreferences.showHud)return;
+        var mc=Minecraft.getInstance();if(mc.player==null||mc.level==null||mc.gui.hud.isHidden()||!ClientPreferences.showHud)return;
         int x=mc.getWindow().getGuiScaledWidth()/2+10,y=mc.getWindow().getGuiScaledHeight()/2+15;
         int row=0;
         for(var gem:GemRules.held(mc.player)){

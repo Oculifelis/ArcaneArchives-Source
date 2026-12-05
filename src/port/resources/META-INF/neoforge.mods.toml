@@ -18,14 +18,14 @@ side="BOTH"
 [[dependencies.arcanearchives]]
 modId="neoforge"
 type="required"
-versionRange="[26.1.2.122,)"
+versionRange="[26.3.0.101,)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.arcanearchives]]
 modId="minecraft"
 type="required"
-versionRange="[26.1.2]"
+versionRange="[26.3]"
 ordering="NONE"
 side="BOTH"
 

@@ -70,7 +70,7 @@ public class ArchiveBlock extends Block implements EntityBlock {
         if (!tile.allowed(player)) { player.sendSystemMessage(Component.literal("This archive belongs to another network.")); return InteractionResult.CONSUME; }
         if(tile.tryUpgrade(player,player.getItemInHand(hand)))return InteractionResult.CONSUME;
         if (name.equals("radiant_tank")) {
-            if (net.neoforged.neoforge.fluids.FluidUtil.interactWithFluidHandler(player, hand, tile.tank.compat)) return InteractionResult.CONSUME;
+            if (archiveFluidInteract(player, hand, tile)) return InteractionResult.CONSUME;
             player.sendSystemMessage(Component.literal(tile.tank.getFluidAmount() + " / " + tile.tank.getCapacity() + " mB"));
         } else if (name.equals("radiant_trove")) {
             StorageInteractions.deposit(tile,player,hand);
@@ -109,5 +109,11 @@ public class ArchiveBlock extends Block implements EntityBlock {
         long total = 0, max = 0;
         for (int i = 0; i < t.inventory.getSlots(); i++) { total += t.inventory.getStackInSlot(i).getCount(); max += t.inventory.getSlotLimit(i); }
         return max == 0 ? 0 : (int)Math.ceil(15.0 * total / max);
+    }
+    private static boolean archiveFluidInteract(Player player,InteractionHand hand,ArchiveBlockEntity tile){
+        try(var tx=net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()){
+            boolean done=net.neoforged.neoforge.transfer.fluid.FluidUtil.interactWithFluidHandler(player,hand,tile.getBlockPos(),tile.tank,tx);
+            if(done)tx.commit();return done;
+        }
     }
 }

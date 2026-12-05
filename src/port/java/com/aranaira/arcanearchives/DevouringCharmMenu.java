@@ -46,5 +46,5 @@ public final class DevouringCharmMenu extends AbstractContainerMenu {
         else if(!moveItemStackTo(stack,0,36,true))return ItemStack.EMPTY;
         if(stack.isEmpty())slot.set(ItemStack.EMPTY);else slot.setChanged();broadcastChanges();return original;
     }
-    @Override public void removed(Player p){save();if(!p.level().isClientSide()){var remaining=front.removeItemNoUpdate(0);if(!p.getInventory().add(remaining))p.drop(remaining,false);}super.removed(p);}
+    @Override public void removed(Player p){save();if(!p.level().isClientSide()){var remaining=front.removeItemNoUpdate(0);if(!p.getInventory().add(remaining))p.drop(remaining,false,net.minecraft.util.Prediction.SERVER_ONLY);}super.removed(p);}
 }

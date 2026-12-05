@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 
-import net.neoforged.neoforge.items.*;
+import com.aranaira.arcanearchives.legacy.*;
 
 /** Only loaded chunks are queried. No world/chunk references are retained. */
 public final class NetworkData extends SavedData {
@@ -83,7 +83,7 @@ public final class NetworkData extends SavedData {
                     BlockPos target = node.pos().relative(archive.getBlockState().getValue(ArchiveBlock.FACING).getOpposite());
                     if (!level.hasChunkAt(target)) continue;
                     var other = level.getBlockEntity(target);
-                    if (other != null && !(other instanceof ArchiveBlockEntity) && seen.add(node.dimension()+":"+target.asLong())) { var h=level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK,target,archive.getBlockState().getValue(ArchiveBlock.FACING)); if(h!=null)result.add(net.neoforged.neoforge.items.IItemHandler.of(h)); }
+                    if (other != null && !(other instanceof ArchiveBlockEntity) && seen.add(node.dimension()+":"+target.asLong())) { var h=level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK,target,archive.getBlockState().getValue(ArchiveBlock.FACING)); if(h!=null)result.add(com.aranaira.arcanearchives.legacy.IItemHandler.of(h)); }
                 } else result.add(archive.inventory);
             }
         }

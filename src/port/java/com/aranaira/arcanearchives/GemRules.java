@@ -26,7 +26,7 @@ public final class GemRules {
         }return cost;
     }
     public static void lightning(Level level,BlockPos pos,Player cause){
-        LightningBolt bolt=new LightningBolt(EntityType.LIGHTNING_BOLT,level);
+        LightningBolt bolt=new LightningBolt(net.minecraft.world.entity.EntityTypes.LIGHTNING_BOLT,level);
         bolt.setPos(pos.getX()+0.5,pos.getY(),pos.getZ()+0.5);if(cause instanceof ServerPlayer p)bolt.setCause(p);level.addFreshEntity(bolt);
     }
     public static List<ItemStack> held(Player p){

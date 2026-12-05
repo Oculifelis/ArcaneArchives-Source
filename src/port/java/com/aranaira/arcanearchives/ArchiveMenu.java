@@ -4,7 +4,9 @@ import net.minecraft.world.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.*;
+import com.aranaira.arcanearchives.legacy.*;
+import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 
 public class ArchiveMenu extends AbstractContainerMenu {
     private final ArchiveBlockEntity tile;
@@ -37,7 +39,7 @@ public class ArchiveMenu extends AbstractContainerMenu {
         super(AA.STORAGE_MENU.get(),id); this.tile=tile;viewer=inv.player;recipeSnapshot=ArchiveRecipes.forLevel(viewer.level());recipePages=Math.max(1,(recipeSnapshot.size()+6)/7);
         if(tile!=null)for(int i=0;i<recipeSnapshot.size();i++)if(ArchiveRecipes.key(recipeSnapshot.get(i).id()).equals(tile.gctRecipe)){selectedRecipeIndex=i;recipePage=i/7;break;}
         station=initialStation;
-        IItemHandler handler = tile == null ? new ItemStackHandler(station==1?18:station==2?54:9) : tile.inventory;
+        ItemStacksResourceHandler handler = tile == null ? new ItemStackHandler(station==1?18:station==2?54:9) : tile.inventory;
         addDataSlot(new DataSlot(){public int get(){return station;}public void set(int v){station=v;}});
         addDataSlot(new DataSlot(){public int get(){return tile==null?radius:tile.routingRadius;}public void set(int v){radius=v;}});
         addDataSlot(new DataSlot(){public int get(){return tile==null?subnetworkOnly:tile.subnetworkOnly?1:0;}public void set(int v){subnetworkOnly=v;}});
@@ -48,7 +50,7 @@ public class ArchiveMenu extends AbstractContainerMenu {
         addDataSlot(new DataSlot(){public int get(){return tile==null?chestNoNew:tile.noNew?1:0;}public void set(int v){chestNoNew=v;}});
         if(station==3)return;
         if(station==1){
-            for(int i=0;i<18;i++)addSlot(new SlotItemHandler(handler,i,23+i%9*18,105+i/9*18));
+            for(int i=0;i<18;i++)addSlot(new ResourceHandlerSlot(handler,handler::set,i,23+i%9*18,105+i/9*18));
             addSlot(new Slot(recipes,0,95,18){@Override public boolean mayPlace(ItemStack s){return false;}@Override public boolean mayPickup(Player p){return false;}});
             for(int i=0;i<7;i++)addSlot(new Slot(recipes,i+1,41+i*18,70){@Override public boolean mayPlace(ItemStack s){return false;}@Override public boolean mayPickup(Player p){return false;}});
             addPlayerSlots(inv,23,166);refreshRecipes();return;
@@ -60,7 +62,7 @@ public class ArchiveMenu extends AbstractContainerMenu {
                 @Override public boolean mayPlace(ItemStack s){return false;}
                 @Override public boolean mayPickup(Player p){return false;}
             });
-            else if (i < handler.getSlots()) addSlot(new SlotItemHandler(handler,i,8+(i%9)*18,18+(i/9)*18));
+            else if (i < handler.size()) addSlot(new ResourceHandlerSlot(handler,handler::set,i,8+(i%9)*18,18+(i/9)*18));
             else addSlot(new Slot(station==1?recipes:new SimpleContainer(36),Math.max(0,i-18),8+(i%9)*18,18+(i/9)*18) {
                 @Override public boolean mayPlace(ItemStack stack) { return false; }
                 @Override public boolean mayPickup(Player p) { return false; }
@@ -87,7 +89,7 @@ public class ArchiveMenu extends AbstractContainerMenu {
         if(station==2&&index<54){clicked(index,0,ContainerInput.QUICK_MOVE,p);return ItemStack.EMPTY;}
         if(station==2&&tile!=null&&index>=54&&stillValid(p)){
             Slot source=slots.get(index);ItemStack original=source.getItem().copy();
-            ItemStack rest=ItemHandlerHelper.insertItemStacked(tile.inventory,original,false);
+            ItemStack rest=ItemHandlerHelper.insertItemStacked(IItemHandler.of(tile.inventory),original,false);
             source.set(rest);refreshBulk();return original;
         }
         Slot slot=slots.get(index);
@@ -109,7 +111,7 @@ public class ArchiveMenu extends AbstractContainerMenu {
                 int amount=button==1?(int)Math.ceil(Math.min(stored.getCount(),stored.getMaxStackSize())/2.0):stored.getMaxStackSize();
                 ItemStack extracted=tile.inventory.extractItem(index,amount,false);
                 if(type==ContainerInput.QUICK_MOVE){
-                    if(!p.getInventory().add(extracted)){ItemStack rest=tile.inventory.insertItem(index,extracted,false);if(!rest.isEmpty())p.drop(rest,false);}
+                    if(!p.getInventory().add(extracted)){ItemStack rest=tile.inventory.insertItem(index,extracted,false);if(!rest.isEmpty())p.drop(rest,false,net.minecraft.util.Prediction.SERVER_ONLY);}
                 }else setCarried(extracted);
             }refreshBulk();broadcastChanges();return;
         }
@@ -128,7 +130,7 @@ public class ArchiveMenu extends AbstractContainerMenu {
         if(quick){int free=0;for(int i=0;i<36;i++){var s=p.getInventory().getItem(i);if(s.isEmpty())free+=result.getMaxStackSize();else if(ItemStack.isSameItemSameComponents(s,result))free+=Math.max(0,s.getMaxStackSize()-s.getCount());}int upper=free/result.getCount();for(var r:recipe.ingredients())upper=Math.min(upper,1_000_000/r.count());int low=0,high=upper;while(low<high){int mid=(low+high+1)/2;if(GemcutterCrafting.plan(recipe,inputs,mid)==null)high=mid-1;else low=mid;}crafts=low;if(crafts==0)return false;}
         int[] used=GemcutterCrafting.plan(recipe,inputs,crafts);if(used==null)return false;result.setCount(result.getCount()*crafts);
         GemcutterCrafting.consume(tile,p,used);
-        if(quick){if(!p.getInventory().add(result))p.drop(result,false);}
+        if(quick){if(!p.getInventory().add(result))p.drop(result,false,net.minecraft.util.Prediction.SERVER_ONLY);}
         else if(carried.isEmpty())setCarried(result);else carried.grow(result.getCount());
         tile.changed();return true;
     }

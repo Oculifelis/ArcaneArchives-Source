@@ -73,7 +73,7 @@ public final class LegacyScreens {
             search.setValue(previous);search.setResponder(text->{ClientSearch.send(menu.containerId,text);if(ClientPreferences.syncJei)JeiBridge.write.accept(text);});addRenderableWidget(search);if(first&&!previous.isEmpty())ClientSearch.send(menu.containerId,previous);initialized=true;
             addRenderableWidget(new LegacyGui.Hotspot(leftPos+48,topPos+200,88,12,"End Tracking",true,()->send(2)));
             addRenderableWidget(new LegacyGui.Hotspot(leftPos+178,topPos+200,14,14,"Refresh network",false,()->send(6)));
-            addRenderableWidget(new LegacyGui.Hotspot(leftPos+158,topPos+200,14,14,"Manifest options",false,()->minecraft.setScreen(new ManifestOptionsScreen(this))));
+            addRenderableWidget(new LegacyGui.Hotspot(leftPos+158,topPos+200,14,14,"Manifest options",false,()->minecraft.gui.setScreen(new ManifestOptionsScreen(this))));
             addRenderableWidget(new LegacyGui.Hotspot(leftPos+112,topPos+10,14,14,"Name / quantity",false,()->send(4)));
             addRenderableWidget(new LegacyGui.Hotspot(leftPos+130,topPos+10,14,14,"Reverse order",false,()->send(5)));
             addRenderableWidget(new LegacyGui.Hotspot(leftPos+148,topPos+10,14,14,"Synchronize JEI search",false,()->{ClientPreferences.syncJei=!ClientPreferences.syncJei;ClientPreferences.save();}));

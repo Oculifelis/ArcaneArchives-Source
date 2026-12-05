@@ -57,7 +57,7 @@ public final class GemItem extends Item {
                 int count=Math.min(needed,found.getCount());
                 int gain=switch(item.name){case"mindspindle","cleansegleam"->-1;case"elixirspindle"->count;case"phoenixway"->count*25;default->count*12;};
                 found.shrink(count);restore(s,gain);
-                if(fuel==Items.MILK_BUCKET){ItemStack bucket=new ItemStack(Items.BUCKET);if(!p.getInventory().add(bucket))p.drop(bucket,false);}
+                if(fuel==Items.MILK_BUCKET){ItemStack bucket=new ItemStack(Items.BUCKET);if(!p.getInventory().add(bucket))p.drop(bucket,false,net.minecraft.util.Prediction.SERVER_ONLY);}
                 GemSounds.play(p,item.name);return true;
             }
         }return false;

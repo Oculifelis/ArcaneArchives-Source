@@ -1,7 +1,7 @@
 plugins { id 'java-library'; id 'net.neoforged.moddev' version '2.0.148' }
 version = mod_version
 group = 'com.aranaira.arcanearchives'
-base { archivesName = 'arcanearchives-neoforge-26.1.2' }
+base { archivesName = 'arcanearchives-neoforge-26.3' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 sourceSets {
     main { java.setSrcDirs(['src/port/java']); resources.setSrcDirs(['src/port/resources']) }
@@ -10,7 +10,7 @@ repositories { mavenCentral() }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.fork = false }
 tasks.withType(Jar).configureEach { preserveFileTimestamps = false; reproducibleFileOrder = true }
 jar { from('LICENSE'); from('CREDITS.md'); from('Guidebook_License.txt') }
-if (project.hasProperty('qa')) { sourceSets.main.java.srcDir('../qa/generated/neoforge-26.1.2') }
+if (project.hasProperty('qa')) { sourceSets.main.java.srcDir('../qa/generated/neoforge-26.3') }
 neoForge {
     version = loader_version
     runs {

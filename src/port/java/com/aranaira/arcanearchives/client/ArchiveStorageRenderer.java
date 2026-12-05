@@ -45,7 +45,7 @@ public final class ArchiveStorageRenderer implements BlockEntityRenderer<Archive
         if(!state.item.isEmpty()){
             pose.pushPose();var facing=state.facing;
             pose.translate(.5+facing.getStepX()*.47,.435,.5+facing.getStepZ()*.47);
-            pose.mulPose(Axis.YP.rotationDegrees(switch(facing){case SOUTH->180;case WEST->90;case EAST->270;default->0;}));pose.scale(.6f,.6f,.6f);
+            pose.rotate(Axis.YP.rotationDegrees(switch(facing){case SOUTH->180;case WEST->90;case EAST->270;default->0;}));pose.scale(.6f,.6f,.6f);
             state.item.submit(pose,collector,state.lightCoords,OverlayTexture.NO_OVERLAY,0);pose.popPose();
         }
         if(state.fluidSprite!=null){

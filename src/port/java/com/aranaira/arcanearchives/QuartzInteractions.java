@@ -28,7 +28,7 @@ public final class QuartzInteractions {
         }
         if(level.getBlockEntity(pos) instanceof ArchiveBlockEntity tile){
             tile.owner=player.getUUID();tile.noNew=chest&&NetworkData.get(level).defaultNoNew(player.getUUID());
-            for(var stack:saved){var rest=net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(tile.inventory,stack,false);if(!rest.isEmpty())Block.popResource(level,pos.above(),rest);}
+            for(var stack:saved){var rest=com.aranaira.arcanearchives.legacy.ItemHandlerHelper.insertItemStacked(tile.inventory,stack,false);if(!rest.isEmpty())Block.popResource(level,pos.above(),rest);}
             tile.changed();NetworkData.get(level).register(tile);
         }else for(var stack:saved)if(!stack.isEmpty())Block.popResource(level,pos.above(),stack);
         if(!player.getAbilities().instabuild||table)held.shrink(1);

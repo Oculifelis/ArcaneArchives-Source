@@ -13,8 +13,8 @@ public final class BrazierScreen extends AbstractContainerScreen<ArchiveMenu>{
     @Override protected void init(){
         super.init();
         radius=new EditBox(font,leftPos+45,topPos+9,36,12,Component.literal("Routing radius"));radius.setBordered(false);
-        radius.setMaxLength(3);radius.setFilter(text->text.isEmpty()||text.matches("[0-9]{1,3}"));radius.setValue(Integer.toString(menu.radius));
-        radius.setResponder(text->{if(!updating&&!text.isEmpty()){int value=Integer.parseInt(text);if(value<=300)LegacyGui.query(menu.containerId,"brazier_radius",value);}});
+        radius.setMaxLength(3);radius.setValue(Integer.toString(menu.radius));
+        radius.setResponder(text->{if(!(text.isEmpty()||text.matches("[0-9]{1,3}"))){String d=text.replaceAll("[^0-9]","");radius.setValue(d.substring(0,Math.min(3,d.length())));return;}if(!updating&&!text.isEmpty()){int value=Integer.parseInt(text);if(value<=300)LegacyGui.query(menu.containerId,"brazier_radius",value);}});
         addRenderableWidget(radius);
         addRenderableWidget(new LegacyGui.Hotspot(leftPos+29,topPos+2,8,16,"Decrease radius",false,()->send(20)));
         addRenderableWidget(new LegacyGui.Hotspot(leftPos+85,topPos+2,8,16,"Increase radius",false,()->send(21)));

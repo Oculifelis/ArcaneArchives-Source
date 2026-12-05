@@ -46,7 +46,7 @@ public final class StorageInteractions {
         boolean single=NetworkData.get(player.level()).trovesDispense(tile.owner);
         int amount=player.isShiftKeyDown()?(single?preview.getMaxStackSize():1):(single?1:preview.getMaxStackSize());
         var out=tile.inventory.extractItem(0,amount,false);
-        if(!player.getInventory().add(out))player.drop(out,false);
+        if(!player.getInventory().add(out))player.drop(out,false,net.minecraft.util.Prediction.SERVER_ONLY);
         player.getInventory().setChanged();player.containerMenu.broadcastChanges();
     }
 }

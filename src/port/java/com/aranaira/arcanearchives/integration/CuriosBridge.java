@@ -4,7 +4,7 @@ import java.util.*;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.aranaira.arcanearchives.legacy.IItemHandler;
 
 /** Optional Baubles BODY-slot successor. No Curios classes are linked when absent. */
 public final class CuriosBridge {
@@ -28,7 +28,8 @@ public final class CuriosBridge {
             // Forge 1.20.1 uses LazyOptional; newer Curios returns Optional.
             if(!(result instanceof Optional<?>))result=result.getClass().getMethod("resolve").invoke(result);
             Object handler=((Optional<?>)result).orElse(null);if(handler==null)return List.of();
-            IItemHandler stacks=(IItemHandler)EQUIPPED.invoke(handler);
+            Object raw=EQUIPPED.invoke(handler);
+            IItemHandler stacks=raw instanceof net.neoforged.neoforge.transfer.ResourceHandler<?> rh?IItemHandler.of((net.neoforged.neoforge.transfer.ResourceHandler<net.neoforged.neoforge.transfer.item.ItemResource>)rh):(IItemHandler)raw;
             List<ItemStack> values=new ArrayList<>();
             for(int i=0;i<stacks.getSlots();i++)if(!stacks.getStackInSlot(i).isEmpty())values.add(stacks.getStackInSlot(i));
             return values;

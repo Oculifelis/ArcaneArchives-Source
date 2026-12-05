@@ -74,8 +74,8 @@ public final class AA {
             .displayItems((p, out) -> ITEM_MAP.values().stream().filter(i->ArchiveLegacyConfig.arsenal()||!(i.get() instanceof GemItem)).forEach(i -> out.accept(i.get()))).build());
 
     public AA(IEventBus bus, net.neoforged.fml.ModContainer container) {
-        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,ArchiveConfig.SPEC);
-        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON,ArchiveLegacyConfig.SPEC);
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SYNCED,ArchiveConfig.SPEC);
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.STARTUP,ArchiveLegacyConfig.SPEC);
         BLOCKS.register(bus); ITEMS.register(bus); TILES.register(bus); MENUS.register(bus); TABS.register(bus); SOUNDS.register(bus);
         ArchiveNetwork.init(bus); ArchivePlatform.init(bus);
         bus.addListener(ArchiveDispenser::setup);

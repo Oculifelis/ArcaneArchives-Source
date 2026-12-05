@@ -1,7 +1,7 @@
 package com.aranaira.arcanearchives;
 import net.minecraft.nbt.*;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.aranaira.arcanearchives.legacy.IItemHandler;
 import net.neoforged.neoforge.transfer.item.*;
 import net.neoforged.neoforge.transfer.transaction.*;
 

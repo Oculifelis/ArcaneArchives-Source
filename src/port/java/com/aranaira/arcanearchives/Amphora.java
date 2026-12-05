@@ -10,7 +10,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 /** The linked tank remains authoritative. No chunk is loaded by using an amphora. */
 public final class Amphora {
     public static boolean bind(Player p,ItemStack stack,ArchiveBlockEntity tile){
@@ -62,17 +61,17 @@ public final class Amphora {
         BlockPos pos=empty?ray.getBlockPos().relative(ray.getDirection()):ray.getBlockPos();
         if(!level.hasChunkAt(pos)||!level.mayInteract(p,pos)||!p.mayUseItemAt(pos,ray.getDirection(),stack))return false;
         if(empty){
-            FluidStack fluid=tank.tank.compat.drain(1000,FluidAction.SIMULATE);
+            FluidStack fluid=tank.tank.drain(1000,true);
             if(fluid.getAmount()!=1000||!level.getBlockState(pos).canBeReplaced())return false;
             if(fluid.getFluid()==net.minecraft.world.level.material.Fluids.WATER&&(level.dimension()==Level.NETHER))return false;
             var placed=fluid.getFluid().defaultFluidState().createLegacyBlock();if(placed.isAir())return false;
-            if(level.setBlockAndUpdate(pos,placed)){tank.tank.compat.drain(1000,FluidAction.EXECUTE);return true;}
+            if(level.setBlockAndUpdate(pos,placed)){tank.tank.drain(1000,false);return true;}
         }else{
             var state=level.getBlockState(pos);var fluid=state.getFluidState();
             if(!(state.getBlock() instanceof LiquidBlock)||!fluid.isSource())return false;
             FluidStack input=new FluidStack(fluid.getType(),1000);
-            if(tank.tank.compat.fill(input,FluidAction.SIMULATE)!=1000)return false;
-            if(level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState())){tank.tank.compat.fill(input,FluidAction.EXECUTE);return true;}
+            if(tank.tank.fill(input,true)!=1000)return false;
+            if(level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState())){tank.tank.fill(input,false);return true;}
         }
         return false;
     }

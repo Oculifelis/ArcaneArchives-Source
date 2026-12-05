@@ -1,7 +1,6 @@
 package com.aranaira.arcanearchives.client;
 import com.aranaira.arcanearchives.AA;
-import com.mojang.blaze3d.pipeline.*;
-import com.mojang.blaze3d.platform.CompareOp;
+import com.mojang.renderpearl.api.pipeline.*;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.*;
 public final class TrackingRenderType {
