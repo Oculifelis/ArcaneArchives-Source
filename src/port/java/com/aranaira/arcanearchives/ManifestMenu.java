@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 /** Virtual display slots never own items. Every transfer revalidates the live network. */
 public class ManifestMenu extends AbstractContainerMenu {
     private final Player player;
+    private final ArchiveBlockEntity accessPoint;
     public static final int DISPLAY_SLOTS=90;
     private final SimpleContainer display = new SimpleContainer(DISPLAY_SLOTS);
     private List<NetworkData.Entry> entries = List.of();
@@ -24,12 +25,12 @@ public class ManifestMenu extends AbstractContainerMenu {
     public int mode,sort,descending;
     public int page, pages=1;
     public ManifestMenu(int id, Inventory inventory) {
+        this(id, inventory, null);
+    }
+    public ManifestMenu(int id, Inventory inventory, ArchiveBlockEntity accessPoint) {
         super(AA.MANIFEST_MENU.get(),id); player=inventory.player;
-        for(int i=0;i<DISPLAY_SLOTS;i++) addSlot(new Slot(display,i,12+(i%9)*18,30+(i/9)*18) {
-            @Override public boolean isActive(){return false;} // Drawn/clipped in the original six-pixel scrolling viewport.
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
-            @Override public boolean mayPickup(Player p) { return false; }
-        });
+        this.accessPoint = accessPoint;
+        for(int i=0;i<DISPLAY_SLOTS;i++) addSlot(new ArchiveDisplaySlot(display,i,12+(i%9)*18,30+(i/9)*18, false));
         for(int r=0;r<3;r++) for(int c=0;c<9;c++) addSlot(new Slot(inventory,c+r*9+9,19+c*18,243+r*18){@Override public boolean isActive(){return mode==1;}});
         for(int c=0;c<9;c++) addSlot(new Slot(inventory,c,19+c*18,301){@Override public boolean isActive(){return mode==1;}});
         addDataSlot(new DataSlot() { public int get(){return page;} public void set(int v){page=v;} });
@@ -44,7 +45,10 @@ public class ManifestMenu extends AbstractContainerMenu {
         refresh();
     }
     public static void open(ServerPlayer p) {
-        p.openMenu(new SimpleMenuProvider((id, inv, player)->new ManifestMenu(id,inv),Component.literal("Manifest")));
+        open(p, null);
+    }
+    public static void open(ServerPlayer p, ArchiveBlockEntity accessPoint) {
+        p.openMenu(new SimpleMenuProvider((id, inv, player)->new ManifestMenu(id,inv,accessPoint),Component.literal("Manifest")));
     }
     public void search(String input) { search(input,java.util.Set.of()); }
     public void search(String input,java.util.Set<String> ids){localizedItems=java.util.Set.copyOf(ids);query=input.substring(0,Math.min(64,input.length())).toLowerCase(Locale.ROOT);page=0;broadcastChanges();}
@@ -109,6 +113,10 @@ public class ManifestMenu extends AbstractContainerMenu {
         if (p != player) return false;
         if (ArchiveActions.hasManifest(p)) return true;
         if (p.level().isClientSide) return true;
+        if (accessPoint != null) {
+            return accessPoint.getLevel() == p.level() && !accessPoint.isRemoved()
+                    && accessPoint.getBlockPos().distToCenterSqr(p.position()) <= 64 && accessPoint.allowed(p);
+        }
         for (var node:NetworkData.get(p.level()).nodes(p.getUUID())) if(node.dimension().equals(p.level().dimension().location())
                 && node.pos().distToCenterSqr(p.position())<=64 && p.level().hasChunkAt(node.pos()) && p.level().getBlockState(node.pos()).is(AA.block("lectern_manifest"))) return true;
         return false;
@@ -136,10 +144,13 @@ public class ManifestMenu extends AbstractContainerMenu {
         refresh(); broadcastChanges();
     }
     @Override public ItemStack quickMoveStack(Player p,int index) {
-        if(index<DISPLAY_SLOTS || index>=slots.size() || !stillValid(p)||mode!=1) return ItemStack.EMPTY;
+        if (!(p instanceof ServerPlayer) || index < DISPLAY_SLOTS || index >= slots.size() || mode != 1 || !stillValid(p)) return ItemStack.EMPTY;
         Slot slot=slots.get(index);
         ItemStack previous=slot.getItem().copy();
         ItemStack remainder=NetworkData.get(p.level()).insert(p.getServer(),p.getUUID(),previous,null);
-        slot.set(remainder); refresh(); return previous;
+        if (remainder.getCount() == previous.getCount()) return ItemStack.EMPTY;
+        slot.set(remainder);
+        refresh();
+        return previous;
     }
 }

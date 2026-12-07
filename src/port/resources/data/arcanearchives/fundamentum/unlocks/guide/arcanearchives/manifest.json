@@ -1,0 +1,9 @@
+{
+  "hidden": true,
+  "grant": [
+    {
+      "type": "advancement",
+      "id": "arcanearchives:manifest"
+    }
+  ]
+}

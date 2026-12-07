@@ -18,6 +18,11 @@
       "type": "patchouli:text",
       "text": "宝石切割台的内部物品栏可以通过$(l:arcanearchives:blocks/brazier_hoarding)囤积火盆$()进行填充。已有物品的槽位会被补满，但新物品不会被放入空槽。",
       "title": "囤积火盆"
+    },
+    {
+      "type": "patchouli:text",
+      "flag": "mod:automagia",
+      "text": "安装 Automagia 后，可将已连接的普通申领书放在此桌正上方。选择配方并点击 Review / next，悬停查看缺少的物品、数量、所需 vis 和交货坐标。再次点击可切换选项。点击 Order 提交一项申请，到交货容器取回材料后即可制作。"
     }
   ]
 }

@@ -26,12 +26,14 @@ public final class ArchiveRecipeConfig {
         }catch(Exception error){com.mojang.logging.LogUtils.getLogger().error("Could not apply "+file+"; recipe edits rolled back",error);}
     }
     public static int apply(JsonObject document,Level level){
-        var before=ArchiveRecipes.server();int epoch=ArchiveRecipes.generation();
+        var before=ArchiveRecipes.raw();int epoch=ArchiveRecipes.generation();
         try{
             var edits=document.getAsJsonArray("recipes");
             if(edits==null||edits.size()>ArchiveRecipes.MAX_RECIPES)throw new IllegalArgumentException("Expected recipes array with at most512 edits");
             for(var element:edits){
-                var edit=element.getAsJsonObject();String op=edit.get("op").getAsString();var output=stack(edit.getAsJsonObject("output"),level);
+                var edit=element.getAsJsonObject();String op=edit.get("op").getAsString();
+                if(op.equals("remove")&&edit.has("name")){ArchiveRecipes.remove(edit.get("name").getAsString());continue;}
+                var output=stack(edit.getAsJsonObject("output"),level,true);
                 if(op.equals("remove")){ArchiveRecipes.remove(output);continue;}
                 if(!op.equals("add")&&!op.equals("replace"))throw new IllegalArgumentException("Unknown Gemcutter operation: "+op);
                 var requirements=new ArrayList<GemcutterRecipes.Requirement>();
@@ -41,19 +43,25 @@ public final class ArchiveRecipeConfig {
                         var exact=stack(spec,level);
                         requirements.add(new GemcutterRecipes.Requirement("arcanearchives:custom/stack",false,count,value->ItemStack.isSameItemSameComponents(value,exact),List.of(exact)));
                     }else{
-                        boolean tag=spec.has("tag");String id=ResourceLocation.tryParse(spec.get(tag?"tag":"item").getAsString()).toString();
+                        boolean tag=spec.has("tag");String id=ingredientId(spec.get(tag?"tag":"item").getAsString());
                         if(!tag&&!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(id)))throw new IllegalArgumentException("Unknown ingredient: "+id);
                         requirements.add(new GemcutterRecipes.Requirement(id,tag,count));
                     }
                 }
-                var recipe=new GemcutterRecipes.Recipe(ArchiveRecipes.key(edit.get("name").getAsString()),BuiltInRegistries.ITEM.getKey(output.getItem()).toString(),output.getCount(),false,requirements,output);
+                var recipe=new GemcutterRecipes.Recipe(ArchiveRecipes.key(edit.get("name").getAsString()),BuiltInRegistries.ITEM.getKey(output.getItem()).toString(),output.getCount(),edit.has("creator")&&edit.get("creator").getAsBoolean(),requirements,output);
                 ArchiveRecipeCodec.encode(recipe,level); // Reject oversized display payloads before committing edits.
                 ArchiveRecipes.add(recipe,op.equals("replace"));
             }
             return edits.size();
         }catch(RuntimeException error){ArchiveRecipes.restore(before,epoch);throw error;}
     }
-    private static ItemStack stack(JsonObject spec,Level level){
+    private static String ingredientId(String value){
+        var id=ResourceLocation.tryParse(value);
+        if(id==null)throw new IllegalArgumentException("Invalid ingredient identifier: "+value);
+        return id.toString();
+    }
+    private static ItemStack stack(JsonObject spec,Level level){return stack(spec,level,false);}
+    private static ItemStack stack(JsonObject spec,Level level,boolean output){
         ItemStack result;
         if(spec.has("stack")){
             try{result=StackData.load(TagParser.parseTag(spec.get("stack").getAsString()),level);}
@@ -64,7 +72,7 @@ public final class ArchiveRecipeConfig {
             result=new ItemStack(BuiltInRegistries.ITEM.get(id));
         }
         if(spec.has("count"))result.setCount(spec.get("count").getAsInt());
-        if(result.isEmpty()||result.getCount()>result.getMaxStackSize())throw new IllegalArgumentException("Configured stack must fit one native item stack");
+        if(result.isEmpty()||result.getCount()>64||(!output&&result.getCount()>result.getMaxStackSize()))throw new IllegalArgumentException("Configured stack must fit one native item stack");
         return result;
     }
 }

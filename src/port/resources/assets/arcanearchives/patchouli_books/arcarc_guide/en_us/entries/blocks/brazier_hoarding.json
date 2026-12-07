@@ -42,6 +42,12 @@
       "item": "arcanearchives:brazier_of_hoarding",
       "text": "$(bold)Gemcutter recipe$()$(br2)4 × arcanearchives:radiant_dust$(br)8 × minecraft:coal$(br)2 × minecraft:gold_ingot$(br)3 × #minecraft:logs$(br2)Output: 1 × arcanearchives:brazier_of_hoarding",
       "title": "Gemcutter recipe"
+    },
+    {
+      "type": "patchouli:text",
+      "flag": "mod:automagia",
+      "title": "Maw placement",
+      "text": "With Automagia, stack these blocks from top to bottom. $(br2)Exact limit: Finical Maw → Radiant Trove. Set the quantity on a Runic Whitelist. At 4,096 items, a limit of 4,100 admits four more.$(br2)Network sorting: Hungry Maw → Brazier of Hoarding. The Brazier routes drops to storage. A Maw attached here cannot count items in a distant Trove."
     }
   ]
 }

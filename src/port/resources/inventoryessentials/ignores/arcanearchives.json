@@ -1,0 +1,5 @@
+{
+  "ignoredSlotClasses": [
+    "com.aranaira.arcanearchives.ArchiveDisplaySlot"
+  ]
+}

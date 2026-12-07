@@ -1,0 +1,30 @@
+{
+  "title": "Tome Arcana",
+  "icon": "arcanearchives:radiant_resonator",
+  "chapters": [
+    {
+      "id": "blocks",
+      "title": "Blocks",
+      "order": 0,
+      "icon": "arcanearchives:radiant_resonator"
+    },
+    {
+      "id": "concepts",
+      "title": "Concepts",
+      "order": 3,
+      "icon": "arcanearchives:manifest"
+    },
+    {
+      "id": "gems",
+      "title": "Arcane Gems",
+      "order": 2,
+      "icon": "arcanearchives:slaughtergleam"
+    },
+    {
+      "id": "items",
+      "title": "Items",
+      "order": 1,
+      "icon": "arcanearchives:raw_quartz"
+    }
+  ]
+}

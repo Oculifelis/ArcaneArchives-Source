@@ -3,7 +3,7 @@ loaderVersion="[1,)"
 license="MIT"
 [[mods]]
 modId="arcanearchives"
-version="0.2.2-port.8"
+version="0.2.2-port.12"
 displayName="Arcane Archives: Unsealed"
 authors="AranaiRa, Noobanidus, Lirelent, Lenyeto, kappa_maintainer; port by Oculifelis"
 description="A magical method for modular storage and automation. Unofficial port."
@@ -31,3 +31,10 @@ side="BOTH"
 
 [[mixins]]
 config="arcanearchives.mixins.json"
+
+[[dependencies.arcanearchives]]
+modId="fundamentum"
+type="required"
+versionRange="[2.0.0,)"
+ordering="AFTER"
+side="BOTH"

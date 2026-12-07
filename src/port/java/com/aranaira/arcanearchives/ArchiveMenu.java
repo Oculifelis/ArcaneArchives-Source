@@ -8,6 +8,9 @@ import net.neoforged.neoforge.items.*;
 
 public class ArchiveMenu extends AbstractContainerMenu {
     private final ArchiveBlockEntity tile;
+    private GemcutterRequisition requisition;
+    public String orderStatus = "";
+    public boolean orderReady;
     private final Player viewer;
     private java.util.List<GemcutterRecipes.Recipe> recipeSnapshot;
     private int snapshotEpoch=ArchiveRecipes.generation();
@@ -49,22 +52,16 @@ public class ArchiveMenu extends AbstractContainerMenu {
         if(station==3)return;
         if(station==1){
             for(int i=0;i<18;i++)addSlot(new SlotItemHandler(handler,i,23+i%9*18,105+i/9*18));
-            addSlot(new Slot(recipes,0,95,18){@Override public boolean mayPlace(ItemStack s){return false;}@Override public boolean mayPickup(Player p){return false;}});
-            for(int i=0;i<7;i++)addSlot(new Slot(recipes,i+1,41+i*18,70){@Override public boolean mayPlace(ItemStack s){return false;}@Override public boolean mayPickup(Player p){return false;}});
+            addSlot(new ArchiveDisplaySlot(recipes,0,95,18));
+            for(int i=0;i<7;i++)addSlot(new ArchiveDisplaySlot(recipes,i+1,41+i*18,70));
             addPlayerSlots(inv,23,166);refreshRecipes();return;
         }
         for(int i=0;i<54;i++){final int n=i;addDataSlot(new DataSlot(){public int get(){return counts[n];}public void set(int v){counts[n]=v;}});}
         for (int i = 0; i < 54; i++) {
             final int slot=i;
-            if(station==2)addSlot(new Slot(bulkDisplay,i,16+(i%9)*18,16+(i/9)*18){
-                @Override public boolean mayPlace(ItemStack s){return false;}
-                @Override public boolean mayPickup(Player p){return false;}
-            });
+            if(station==2)addSlot(new ArchiveDisplaySlot(bulkDisplay,i,16+(i%9)*18,16+(i/9)*18));
             else if (i < handler.getSlots()) addSlot(new SlotItemHandler(handler,i,8+(i%9)*18,18+(i/9)*18));
-            else addSlot(new Slot(station==1?recipes:new SimpleContainer(36),Math.max(0,i-18),8+(i%9)*18,18+(i/9)*18) {
-                @Override public boolean mayPlace(ItemStack stack) { return false; }
-                @Override public boolean mayPickup(Player p) { return false; }
-            });
+            else addSlot(new ArchiveDisplaySlot(station==1?recipes:new SimpleContainer(36),Math.max(0,i-18),8+(i%9)*18,18+(i/9)*18));
         }
         addPlayerSlots(inv,station==2?16:8,station==2?142:140);
         refreshRecipes();
@@ -85,10 +82,14 @@ public class ArchiveMenu extends AbstractContainerMenu {
             if(source.getItem().isEmpty())source.set(ItemStack.EMPTY);else source.setChanged();refreshRecipes();return result;
         }
         if(station==2&&index<54){clicked(index,0,ClickType.QUICK_MOVE,p);return ItemStack.EMPTY;}
-        if(station==2&&tile!=null&&index>=54&&stillValid(p)){
+        if(station==2 && index>=54){
+            if(tile==null) return ItemStack.EMPTY;
             Slot source=slots.get(index);ItemStack original=source.getItem().copy();
             ItemStack rest=ItemHandlerHelper.insertItemStacked(tile.inventory,original,false);
-            source.set(rest);refreshBulk();return original;
+            if (rest.getCount() == source.getItem().getCount()) return ItemStack.EMPTY;
+            source.set(rest);
+            refreshBulk();
+            return original;
         }
         Slot slot=slots.get(index);
         if(!slot.hasItem()) return ItemStack.EMPTY;
@@ -157,6 +158,20 @@ public class ArchiveMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player p,int button){
         if(tile==null||!stillValid(p))return false;
         if(station==1){
+            if ((button == 34 || button == 35) && WorkshopPresence.AVAILABLE && p instanceof net.minecraft.server.level.ServerPlayer player) {
+                if (requisition == null) requisition = new GemcutterRequisition();
+                var recipe = displayedRecipe(GCT_OUTPUT);
+                if (!player.level().mayInteract(player, tile.getBlockPos())) return false;
+                if (snapshotEpoch != ArchiveRecipes.generation() || recipe == null || !ArchiveRecipes.server().contains(recipe)) recipe = null;
+                var status = requisition.click(player, tile, recipe, button == 35);
+                var update = new net.minecraft.nbt.CompoundTag();
+                update.putString("Kind", "workshop_order");
+                update.putInt("Menu", containerId);
+                update.putString("Status", status.getString());
+                update.putBoolean("Ready", requisition.ready());
+                ArchiveNetwork.view(player, update);
+                return true;
+            }
             if(button==30)recipePage=(recipePage+recipePages-1)%recipePages;else if(button==31)recipePage=(recipePage+1)%recipePages;
             else if(button==32||button==33){int size=recipeSnapshot.size();for(int step=1;step<size;step++){int i=(selectedRecipeIndex+(button==32?-step:step)+size)%size;var recipe=recipeSnapshot.get(i);if(GemcutterCrafting.permitted(recipe,p)&&GemcutterCrafting.plan(recipe,GemcutterCrafting.inputs(tile,p))!=null){selectRecipe(p,ArchiveRecipes.key(recipe.id()));return true;}}return false;}
             else return false;
