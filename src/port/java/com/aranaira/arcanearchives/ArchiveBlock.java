@@ -75,7 +75,7 @@ public class ArchiveBlock extends Block implements EntityBlock {
         } else if (name.equals("radiant_trove")) {
             StorageInteractions.deposit(tile,player,hand);
         } else if (name.equals("lectern_manifest")) {
-            ManifestMenu.open((ServerPlayer) player);
+            ManifestMenu.open((ServerPlayer) player, tile);
         } else if (name.equals("radiant_resonator")) {
             player.sendSystemMessage(Component.literal("Resonance: " + tile.progress + " / "+ArchiveConfig.RESONATOR_TICKS.get()+" ticks"));
         } else if(name.equals("radiant_crafting_table")){
@@ -83,7 +83,7 @@ public class ArchiveBlock extends Block implements EntityBlock {
         } else if(name.equals("brazier_of_hoarding")){
             tile.deposit(player,hand);
         } else if(name.equals("monitoring_crystal")){
-            ManifestMenu.open((ServerPlayer)player);
+            ManifestMenu.open((ServerPlayer) player, tile);
         } else {
             ((ServerPlayer) player).openMenu(tile,buffer->buffer.writeVarInt(tile.menuStation()));
         }
@@ -108,7 +108,7 @@ public class ArchiveBlock extends Block implements EntityBlock {
         if (name.equals("radiant_tank")) return (int) Math.ceil(15.0 * t.tank.getFluidAmount() / t.tank.getCapacity());
         long total = 0, max = 0;
         for (int i = 0; i < t.inventory.getSlots(); i++) { total += t.inventory.getStackInSlot(i).getCount(); max += t.inventory.getSlotLimit(i); }
-        return max == 0 ? 0 : (int)Math.ceil(15.0 * total / max);
+        return max == 0 ? 0 : Math.min(15, (int)Math.ceil(15.0 * total / max));
     }
     private static boolean archiveFluidInteract(Player player,InteractionHand hand,ArchiveBlockEntity tile){
         try(var tx=net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()){

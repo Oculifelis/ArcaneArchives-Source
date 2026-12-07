@@ -29,7 +29,7 @@ neoForge {
 }
 
 repositories { maven { url = uri('../tools/dependencies/maven') }; maven { url = 'https://maven.blamejared.com' } }
-dependencies { compileOnly('mezz.jei:jei-26.1.2-neoforge:29.47.0.111') { transitive = false }; if(project.hasProperty('integrations')) { runtimeOnly('mezz.jei:jei-26.1.2-neoforge:29.47.0.111') { transitive = false } } }
+dependencies { compileOnly('mezz.jei:jei-26.3-common-api:31.17.0.108') { transitive = false }; compileOnly('mezz.jei:jei-26.3-neoforge-api:31.17.0.108') { transitive = false }; if(project.hasProperty('integrations')) { runtimeOnly('mezz.jei:jei-26.3-neoforge:31.17.0.108') { transitive = false } } }
 repositories { maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } } }
 dependencies { if(file('../tools/dependencies/Jade-mc26.1-NeoForge-26.1.12.jar').isFile()) { compileOnly files('../tools/dependencies/Jade-mc26.1-NeoForge-26.1.12.jar') } else { compileOnly('maven.modrinth:jade:Pr1h4azo') { transitive = false } } }
 
@@ -93,3 +93,24 @@ tasks.register('exportCompilation') {
 }
 
 dependencies { compileOnly files('../tools/dependencies/thaumaturge-26.1.2-NeoForge-1.1.0.jar') }
+
+
+tasks.named('jar') { exclude 'com/aranaira/arcanearchives/testing/data/**' }
+
+// Release jar name, the same format for every mod and MC version: <modid>-<mc>-<version>.jar
+afterEvaluate {
+    def releaseVersion = project.version.toString().replaceFirst(/\+(?:mc)?\d+(?:\.\d+)*/, '').replaceFirst(/-(?:neoforge|forge|fabric)$/, '')
+    def releaseJar = ['remapJar', 'reobfJar', 'jar'].collect { tasks.findByName(it) }.find { it instanceof AbstractArchiveTask }
+    if (releaseJar != null) releaseJar.archiveFileName.set("${project.mod_id}-${project.minecraft_version}-${releaseVersion}.jar")
+}
+
+repositories {
+    maven {
+        url = uri(providers.gradleProperty("fundamentumRepo").getOrElse("repo"))
+        content { includeGroup "com.fundamentum" }
+    }
+}
+dependencies {
+    // Curios comes from run/mods; the published Curios coordinate is not on these repositories
+    runtimeOnly("com.fundamentum:fundamentum-neoforge:2.0.0+26.3") { transitive = false }
+}
