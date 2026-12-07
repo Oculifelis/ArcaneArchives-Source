@@ -15,8 +15,8 @@ import org.openzen.zencode.java.ZenCodeType;
 public final class ArchiveCraftTweaker {
     private static final Map<Object,Batch> batches=new WeakHashMap<>();
     private static final class Batch {
-        final List<GemcutterRecipes.Recipe> before=ArchiveRecipes.server();final int epoch=ArchiveRecipes.generation();boolean undone;
-        void undo(){if(!undone){undone=true;ArchiveRecipes.restore(before,epoch);}}
+        boolean undone;
+        void undo(){if(!undone){undone=true;ArchiveRecipes.undoScript(this);}}
     }
     @ZenCodeType.Method public static void addRecipe(String name,IItemStack output,IIngredientWithAmount[] inputs){
         var recipe=recipe(name,output,inputs);CraftTweakerAPI.apply(new Edit("Add Gemcutter recipe "+name,()->ArchiveRecipes.add(recipe,false)));
@@ -45,7 +45,7 @@ public final class ArchiveCraftTweaker {
         private final String description;private final Runnable operation;
         private Batch batch;
         Edit(String description,Runnable operation){this.description=description;this.operation=operation;}
-        @Override public void apply(){batch=batches.computeIfAbsent(CraftTweakerAPI.getScriptRunManager().currentRunInfo(),ignored->new Batch());operation.run();}
+        @Override public void apply(){batch=batches.computeIfAbsent(CraftTweakerAPI.getScriptRunManager().currentRunInfo(),ignored->new Batch());ArchiveRecipes.queueScript(batch,operation);}
         @Override public void undo(){if(batch!=null)batch.undo();}
         @Override public String describe(){return description;}
         @Override public String describeUndo(){return "Undo "+description;}

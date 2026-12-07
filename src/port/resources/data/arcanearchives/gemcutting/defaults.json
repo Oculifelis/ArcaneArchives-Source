@@ -1,0 +1,873 @@
+{
+  "recipes": [
+    {
+      "op": "add",
+      "name": "radiant_dust",
+      "output": {
+        "item": "arcanearchives:radiant_dust",
+        "count": 2
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:raw_quartz",
+          "count": 1
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "shaped_quartz",
+      "output": {
+        "item": "arcanearchives:shaped_quartz",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:raw_quartz",
+          "count": 2
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "manifest",
+      "output": {
+        "item": "arcanearchives:manifest",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "minecraft:paper",
+          "count": 1
+        },
+        {
+          "item": "minecraft:black_dye",
+          "count": 1
+        },
+        {
+          "item": "arcanearchives:radiant_dust",
+          "count": 2
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "letter_invitation",
+      "output": {
+        "item": "arcanearchives:letter_invitation",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "minecraft:paper",
+          "count": 3
+        },
+        {
+          "item": "arcanearchives:radiant_dust",
+          "count": 1
+        },
+        {
+          "item": "minecraft:light_blue_dye",
+          "count": 1
+        }
+      ],
+      "creator": true
+    },
+    {
+      "op": "add",
+      "name": "letter_resignation",
+      "output": {
+        "item": "arcanearchives:letter_resignation",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "minecraft:paper",
+          "count": 3
+        },
+        {
+          "item": "arcanearchives:radiant_dust",
+          "count": 1
+        },
+        {
+          "item": "minecraft:pink_dye",
+          "count": 1
+        }
+      ],
+      "creator": true
+    },
+    {
+      "op": "add",
+      "name": "writ_expulsion",
+      "output": {
+        "item": "arcanearchives:writ_expulsion",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "minecraft:paper",
+          "count": 3
+        },
+        {
+          "item": "arcanearchives:radiant_dust",
+          "count": 1
+        },
+        {
+          "item": "minecraft:red_dye",
+          "count": 1
+        }
+      ],
+      "creator": true
+    },
+    {
+      "op": "add",
+      "name": "scepter_manipulation",
+      "output": {
+        "item": "arcanearchives:scepter_manipulation",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:scepter_revelation",
+          "count": 1
+        },
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "radiant_lantern",
+      "output": {
+        "item": "arcanearchives:radiant_lantern",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:raw_quartz",
+          "count": 2
+        },
+        {
+          "item": "minecraft:gold_nugget",
+          "count": 1
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "radiant_trove",
+      "output": {
+        "item": "arcanearchives:radiant_trove",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 2
+        },
+        {
+          "item": "arcanearchives:material_interface",
+          "count": 1
+        },
+        {
+          "item": "arcanearchives:radiant_chest",
+          "count": 1
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "radiant_tank",
+      "output": {
+        "item": "arcanearchives:radiant_tank",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 2
+        },
+        {
+          "item": "arcanearchives:containment_field",
+          "count": 1
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 1
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "monitoring_crystal",
+      "output": {
+        "item": "arcanearchives:monitoring_crystal",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:gold_nugget",
+          "count": 2
+        },
+        {
+          "item": "minecraft:stick",
+          "count": 4
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "scintillating_inlay",
+      "output": {
+        "item": "arcanearchives:scintillating_inlay",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:radiant_dust",
+          "count": 6
+        },
+        {
+          "item": "minecraft:redstone",
+          "count": 12
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 1
+        },
+        {
+          "item": "minecraft:gold_nugget",
+          "count": 6
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "brazier_of_hoarding",
+      "output": {
+        "item": "arcanearchives:brazier_of_hoarding",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:radiant_dust",
+          "count": 4
+        },
+        {
+          "item": "minecraft:coal",
+          "count": 8
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 2
+        },
+        {
+          "tag": "minecraft:logs",
+          "count": 3
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "matrix_brace",
+      "output": {
+        "item": "arcanearchives:matrix_brace",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:scintillating_inlay",
+          "count": 1
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 2
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "material_interface",
+      "output": {
+        "item": "arcanearchives:material_interface",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:scintillating_inlay",
+          "count": 1
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 1
+        },
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "containment_field",
+      "output": {
+        "item": "arcanearchives:containment_field",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:scintillating_inlay",
+          "count": 1
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 2
+        },
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 2
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "devouring_charm",
+      "output": {
+        "item": "arcanearchives:devouring_charm",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 1
+        },
+        {
+          "item": "minecraft:obsidian",
+          "count": 2
+        },
+        {
+          "item": "minecraft:flint_and_steel",
+          "count": 1
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "radiant_key",
+      "output": {
+        "item": "arcanearchives:radiant_key",
+        "count": 4
+      },
+      "inputs": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 1
+        },
+        {
+          "item": "minecraft:gold_nugget",
+          "count": 3
+        },
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        }
+      ],
+      "creator": true
+    },
+    {
+      "op": "add",
+      "name": "radiant_amphora",
+      "output": {
+        "item": "arcanearchives:radiant_amphora",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:radiant_dust",
+          "count": 4
+        },
+        {
+          "item": "minecraft:clay_ball",
+          "count": 4
+        },
+        {
+          "item": "minecraft:gold_nugget",
+          "count": 4
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "gemsocket",
+      "output": {
+        "item": "arcanearchives:gemsocket",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:scintillating_inlay",
+          "count": 1
+        },
+        {
+          "item": "minecraft:gold_nugget",
+          "count": 4
+        },
+        {
+          "item": "minecraft:bowl",
+          "count": 1
+        },
+        {
+          "item": "minecraft:leather",
+          "count": 1
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "murdergleam",
+      "output": {
+        "item": "arcanearchives:murdergleam",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:yellow_dye",
+          "count": 4
+        },
+        {
+          "item": "minecraft:diamond_sword",
+          "count": 1
+        },
+        {
+          "item": "minecraft:blaze_powder",
+          "count": 2
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "slaughtergleam",
+      "output": {
+        "item": "arcanearchives:slaughtergleam",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:red_dye",
+          "count": 4
+        },
+        {
+          "item": "minecraft:diamond",
+          "count": 1
+        },
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 2
+        },
+        {
+          "item": "minecraft:lapis_block",
+          "count": 2
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "agegleam",
+      "output": {
+        "item": "arcanearchives:agegleam",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:green_dye",
+          "count": 4
+        },
+        {
+          "item": "minecraft:wheat",
+          "count": 9
+        },
+        {
+          "item": "minecraft:carrot",
+          "count": 9
+        },
+        {
+          "item": "minecraft:wheat_seeds",
+          "count": 9
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "cleansegleam",
+      "output": {
+        "item": "arcanearchives:cleansegleam",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:blue_dye",
+          "count": 4
+        },
+        {
+          "item": "minecraft:poisonous_potato",
+          "count": 1
+        },
+        {
+          "item": "minecraft:milk_bucket",
+          "count": 1
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "switchgleam",
+      "output": {
+        "item": "arcanearchives:switchgleam",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:purple_dye",
+          "count": 4
+        },
+        {
+          "item": "minecraft:tripwire_hook",
+          "count": 1
+        },
+        {
+          "item": "minecraft:ender_pearl",
+          "count": 1
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "salvegleam",
+      "output": {
+        "item": "arcanearchives:salvegleam",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:pink_dye",
+          "count": 4
+        },
+        {
+          "item": "minecraft:golden_apple",
+          "count": 1
+        },
+        {
+          "item": "minecraft:glistering_melon_slice",
+          "count": 1
+        },
+        {
+          "item": "minecraft:golden_carrot",
+          "count": 1
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "munchstone",
+      "output": {
+        "item": "arcanearchives:munchstone",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:black_dye",
+          "count": 4
+        },
+        {
+          "item": "minecraft:cake",
+          "count": 1
+        },
+        {
+          "item": "minecraft:glistering_melon_slice",
+          "count": 2
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "orderstone",
+      "output": {
+        "item": "arcanearchives:orderstone",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:pink_dye",
+          "count": 4
+        },
+        {
+          "item": "minecraft:anvil",
+          "count": 1
+        },
+        {
+          "item": "minecraft:oak_sign",
+          "count": 30
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "mindspindle",
+      "output": {
+        "item": "arcanearchives:mindspindle",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:green_dye",
+          "count": 4
+        },
+        {
+          "item": "minecraft:enchanted_book",
+          "count": 1
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 2
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "elixirspindle",
+      "output": {
+        "item": "arcanearchives:elixirspindle",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:purple_dye",
+          "count": 4
+        },
+        {
+          "item": "minecraft:brewing_stand",
+          "count": 1
+        },
+        {
+          "item": "minecraft:emerald",
+          "count": 2
+        },
+        {
+          "item": "minecraft:redstone",
+          "count": 4
+        },
+        {
+          "item": "minecraft:glowstone_dust",
+          "count": 4
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "rivertear",
+      "output": {
+        "item": "arcanearchives:rivertear",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:sugar",
+          "count": 4
+        },
+        {
+          "item": "minecraft:water_bucket",
+          "count": 1
+        },
+        {
+          "item": "minecraft:blue_dye",
+          "count": 4
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "mountaintear",
+      "output": {
+        "item": "arcanearchives:mountaintear",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:orange_dye",
+          "count": 4
+        },
+        {
+          "item": "minecraft:magma_block",
+          "count": 4
+        },
+        {
+          "item": "minecraft:lava_bucket",
+          "count": 1
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "parchtear",
+      "output": {
+        "item": "arcanearchives:parchtear",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:black_dye",
+          "count": 4
+        },
+        {
+          "item": "minecraft:terracotta",
+          "count": 4
+        },
+        {
+          "item": "minecraft:dead_bush",
+          "count": 4
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "phoenixway",
+      "output": {
+        "item": "arcanearchives:phoenixway",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:blaze_powder",
+          "count": 4
+        },
+        {
+          "item": "minecraft:coal",
+          "count": 4
+        },
+        {
+          "item": "minecraft:flint_and_steel",
+          "count": 1
+        }
+      ],
+      "creator": false
+    },
+    {
+      "op": "add",
+      "name": "stormway",
+      "output": {
+        "item": "arcanearchives:stormway",
+        "count": 1
+      },
+      "inputs": [
+        {
+          "item": "arcanearchives:shaped_quartz",
+          "count": 1
+        },
+        {
+          "item": "minecraft:yellow_dye",
+          "count": 4
+        },
+        {
+          "item": "minecraft:redstone",
+          "count": 16
+        },
+        {
+          "item": "minecraft:iron_bars",
+          "count": 8
+        }
+      ],
+      "creator": false
+    }
+  ]
+}

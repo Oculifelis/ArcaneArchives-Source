@@ -1,4 +1,6 @@
 {
+  "emi.category.arcanearchives.resonance": "Radiant Resonance",
+  "emi.category.arcanearchives.gemcutting": "Gemcutting",
   "itemGroup.arcanearchives": "Arcane Archives",
   "arcanearchives.book.name": "Tome of Arcana",
   "arcanearchives.book.landing_text": "This tome contains everything you need to know about Arcane Archives, from the basic principles of Radiant Quartz to advanced devices and Arcane Gems.",

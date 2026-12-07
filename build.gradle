@@ -99,3 +99,31 @@ tasks.register('exportCompilation') {
 }
 
 dependencies { compileOnly('com.blamejared.crafttweaker:CraftTweaker-forge-1.20.1:14.0.60') { transitive=false }; compileOnly('org.openzen.zencode:JavaAnnotations:0.3.8') { transitive=false } }
+
+
+tasks.named('jar') { exclude 'com/aranaira/arcanearchives/testing/data/**' }
+
+// Release jar name, the same format for every mod and MC version: <modid>-<mc>-<version>.jar
+afterEvaluate {
+    def releaseVersion = project.version.toString().replaceFirst(/\+(?:mc)?\d+(?:\.\d+)*/, '').replaceFirst(/-(?:neoforge|forge|fabric)$/, '')
+    def releaseJar = ['remapJar', 'reobfJar', 'jar'].collect { tasks.findByName(it) }.find { it instanceof AbstractArchiveTask }
+    if (releaseJar != null) releaseJar.archiveFileName.set("${project.mod_id}-${project.minecraft_version}-${releaseVersion}.jar")
+}
+
+repositories { maven { url = 'https://maven.terraformersmc.com/releases' } }
+dependencies {
+    def localEmi = file('../tools/dependencies/emi-1.1.24+1.20.1+forge.jar')
+    if (localEmi.isFile()) compileOnly files(localEmi)
+    else compileOnly 'dev.emi:emi-forge:1.1.24+1.20.1'
+}
+jar.manifest.attributes('MixinConfigs': 'arcanearchives.mixins.json')
+
+repositories {
+    maven {
+        url = uri(providers.gradleProperty("fundamentumRepo").getOrElse("repo"))
+        content { includeGroup "com.fundamentum" }
+    }
+}
+dependencies {
+    runtimeOnly fg.deobf("com.fundamentum:fundamentum-forge:2.0.0+1.20.1")
+}

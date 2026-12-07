@@ -83,43 +83,84 @@ public final class NetworkData extends SavedData {
                     BlockPos target = node.pos().relative(archive.getBlockState().getValue(ArchiveBlock.FACING).getOpposite());
                     if (!level.hasChunkAt(target)) continue;
                     var other = level.getBlockEntity(target);
-                    if (other != null && !(other instanceof ArchiveBlockEntity) && seen.add(node.dimension()+":"+target.asLong())) other.getCapability(ForgeCapabilities.ITEM_HANDLER, archive.getBlockState().getValue(ArchiveBlock.FACING)).ifPresent(result::add);
+                    String key = node.dimension() + ":" + target.asLong();
+                    if (other == null || other instanceof ArchiveBlockEntity || seen.contains(key)) continue;
+                    Direction face = archive.getBlockState().getValue(ArchiveBlock.FACING);
+                    var handler = other.getCapability(ForgeCapabilities.ITEM_HANDLER, face).orElse(null);
+                    if (handler != null) {
+                        result.add(handler);
+                        seen.add(key);
+                    }
                 } else result.add(archive.inventory);
             }
         }
         return result;
     }
     public record LocationDetail(Node node,String label,long count){}
-    private String physicalStorage(MinecraftServer server,Node node){
-        var pos=node.pos();if(node.kind().equals("monitoring_crystal")){var level=server.getLevel(ResourceKey.create(Registries.DIMENSION,node.dimension()));if(level!=null&&level.getBlockEntity(pos) instanceof ArchiveBlockEntity archive)pos=pos.relative(archive.getBlockState().getValue(ArchiveBlock.FACING).getOpposite());}
-        return node.dimension()+":"+pos.asLong();
-    }
-    public List<LocationDetail> locationDetails(MinecraftServer server,UUID owner,ItemStack template){
-        var result=new ArrayList<LocationDetail>();var seen=new HashSet<String>();for(var node:nodes(owner)){
-            var handlers=inventories(server,owner,null,List.of(node));if(handlers.isEmpty()||!seen.add(physicalStorage(server,node)))continue;
-            long count=0;for(var handler:handlers)for(int i=0;i<handler.getSlots();i++){var s=handler.getStackInSlot(i);if(ItemStack.isSameItemSameTags(s,template))count+=s.getCount();}
-            if(count==0)continue;var level=server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION,node.dimension()));String label=node.kind();
-            if(level!=null&&level.hasChunkAt(node.pos()))label=level.getBlockEntity(node.pos()) instanceof ArchiveBlockEntity t?t.getDisplayName().getString():level.getBlockState(node.pos()).getBlock().getName().getString();
-            result.add(new LocationDetail(node,label,count));if(result.size()>=16)break;
-        }return result;
-    }
-    public List<Node> locations(MinecraftServer server,UUID owner,ItemStack template){
-        List<Node> result=new ArrayList<>();
-        var seen=new HashSet<String>();
-        for(Node node:nodes(owner)){
-            var handlers=inventories(server,owner,null,List.of(node));if(handlers.isEmpty()||!seen.add(physicalStorage(server,node)))continue;
-            boolean found=false;
-            for(IItemHandler handler:handlers){
-                for(int i=0;i<handler.getSlots();i++)if(ItemStack.isSameItemSameTags(handler.getStackInSlot(i),template)){found=true;break;}
-                if(found)break;
+    private record StockSlot(Object dimension, BlockPos pos, int slot) {}
+    private interface StockVisitor { void accept(Node node, ItemStack stack); }
+
+    private void visitStock(MinecraftServer server, UUID owner, StockVisitor visitor) {
+        var seen = new HashSet<StockSlot>();
+        for (Node node : nodes(owner)) {
+            var handlers = inventories(server, owner, null, List.of(node));
+            if (handlers.isEmpty()) continue;
+            var level = server.getLevel(ResourceKey.create(Registries.DIMENSION, node.dimension()));
+            BlockPos target = node.pos();
+            if (node.kind().equals("monitoring_crystal"))
+                target = target.relative(level.getBlockState(target).getValue(ArchiveBlock.FACING).getOpposite());
+            var handler = handlers.get(0);
+            for (var range : SophisticatedStores.ranges(level, target, handler.getSlots())) {
+                for (int slot = range.start(); slot < range.end(); slot++) {
+                    var stack = handler.getStackInSlot(slot);
+                    if (!stack.isEmpty() && seen.add(new StockSlot(node.dimension(), range.pos(), slot - range.start())))
+                        visitor.accept(node, stack);
+                }
             }
-            if(found)result.add(node);
-            if(result.size()>=1024)break;
         }
-        return result;
     }
+
+    private Map<Node, Long> countsByLocation(MinecraftServer server, UUID owner, ItemStack template) {
+        Map<Node, Long> counts = new LinkedHashMap<>();
+        visitStock(server, owner, (node, stack) -> {
+            if (ItemStack.isSameItemSameTags(stack, template)) counts.merge(node, (long) stack.getCount(), Long::sum);
+        });
+        return counts;
+    }
+
+    public List<LocationDetail> locationDetails(MinecraftServer server, UUID owner, ItemStack template) {
+        var details = new ArrayList<LocationDetail>();
+        for (var entry : countsByLocation(server, owner, template).entrySet()) {
+            var node = entry.getKey();
+            var level = server.getLevel(ResourceKey.create(Registries.DIMENSION, node.dimension()));
+            var label = level.getBlockEntity(node.pos()) instanceof ArchiveBlockEntity tile
+                    ? tile.getDisplayName().getString() : node.kind();
+            details.add(new LocationDetail(node, label, entry.getValue()));
+            if (details.size() == 16) break;
+        }
+        return details;
+    }
+
+    public List<Node> locations(MinecraftServer server, UUID owner, ItemStack template) {
+        return countsByLocation(server, owner, template).keySet().stream().limit(1024).toList();
+    }
+
     public List<Entry> entries(MinecraftServer server, UUID owner) {
-        return collate(inventories(server,owner,(BlockPos)null));
+        Map<StackIdentity, Entry> grouped = new LinkedHashMap<>();
+        visitStock(server, owner, (node, stack) -> addStock(grouped, stack));
+        return sortedStock(grouped);
+    }
+
+    private static void addStock(Map<StackIdentity, Entry> grouped, ItemStack stack) {
+        var key = new StackIdentity(stack);
+        grouped.compute(key, (ignored, old) -> old == null ? new Entry(stack.copyWithCount(1), stack.getCount())
+                : new Entry(old.stack(), old.count() + stack.getCount()));
+    }
+
+    private static List<Entry> sortedStock(Map<StackIdentity, Entry> grouped) {
+        var entries = new ArrayList<>(grouped.values());
+        entries.sort(Comparator.comparing(entry -> entry.stack().getHoverName().getString()));
+        return entries;
     }
     public static List<Entry> collate(List<IItemHandler> handlers){
         Map<StackIdentity,Entry> grouped=new LinkedHashMap<>();
@@ -127,8 +168,7 @@ public final class NetworkData extends SavedData {
             for (int slot = 0; slot < handler.getSlots(); slot++) {
                 ItemStack stack = handler.getStackInSlot(slot);
                 if (stack.isEmpty()) continue;
-                var key=new StackIdentity(stack);Entry prior=grouped.get(key);
-                grouped.put(key,prior==null?new Entry(stack.copyWithCount(1),stack.getCount()):new Entry(prior.stack(),prior.count()+stack.getCount()));
+                addStock(grouped, stack);
             }
         }
         List<Entry> result=new ArrayList<>(grouped.values());result.sort(Comparator.comparing(e -> e.stack().getHoverName().getString()));
