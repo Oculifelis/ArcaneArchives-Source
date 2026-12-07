@@ -1,8 +1,8 @@
 {
   "pack": {
-    "min_format": 84,
+    "min_format": 88,
     "max_format": [
-      101,
+      107,
       1
     ],
     "description": "Arcane Archives port resources"

@@ -17,6 +17,16 @@ public final class GemcutterCrafting {
         var allocation=allocate(requirements,inputs);if(allocation==null)return null;int[] used=new int[inputs.size()];for(var requirement:allocation)for(int s=0;s<used.length;s++)used[s]+=requirement[s];return used;
     }
     public static int[][] allocate(List<GemcutterRecipes.Requirement> requirements,List<ItemStack> inputs){
+        return allocate(requirements, inputs, false);
+    }
+    public static int[] missing(List<GemcutterRecipes.Requirement> requirements, List<ItemStack> inputs) {
+        var allocated = allocate(requirements, inputs, true);
+        int[] missing = new int[requirements.size()];
+        for (int i = 0; i < missing.length; i++)
+            missing[i] = requirements.get(i).count() - Arrays.stream(allocated[i]).sum();
+        return missing;
+    }
+    private static int[][] allocate(List<GemcutterRecipes.Requirement> requirements, List<ItemStack> inputs, boolean partial) {
         int count=requirements.size(),stocks=inputs.size(),sink=1+count+stocks,n=sink+1,total=0;
         int[][] capacity=new int[n][n];
         for(int r=0;r<count;r++){var requirement=requirements.get(r);total+=requirement.count();capacity[0][1+r]=requirement.count();for(int s=0;s<stocks;s++)if(requirement.test(inputs.get(s)))capacity[1+r][1+count+s]=Math.min(requirement.count(),inputs.get(s).getCount());}
@@ -25,7 +35,7 @@ public final class GemcutterCrafting {
         while(flow<total){
             int[] parent=new int[n],queue=new int[n];Arrays.fill(parent,-1);parent[0]=0;int head=0,tail=1;
             while(head<tail&&parent[sink]<0){int u=queue[head++];for(int v=1;v<n;v++)if(parent[v]<0&&capacity[u][v]>0){parent[v]=u;queue[tail++]=v;}}
-            if(parent[sink]<0)return null;int amount=total-flow;
+            if(parent[sink]<0){if(partial)break;return null;}int amount=total-flow;
             for(int v=sink;v!=0;v=parent[v])amount=Math.min(amount,capacity[parent[v]][v]);
             for(int v=sink;v!=0;v=parent[v]){capacity[parent[v]][v]-=amount;capacity[v][parent[v]]+=amount;}flow+=amount;
         }

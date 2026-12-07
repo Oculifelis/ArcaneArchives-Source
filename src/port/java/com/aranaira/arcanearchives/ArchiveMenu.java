@@ -49,22 +49,16 @@ public class ArchiveMenu extends AbstractContainerMenu {
         if(station==3)return;
         if(station==1){
             for(int i=0;i<18;i++)addSlot(new SlotItemHandler(handler,i,23+i%9*18,105+i/9*18));
-            addSlot(new Slot(recipes,0,95,18){@Override public boolean mayPlace(ItemStack s){return false;}@Override public boolean mayPickup(Player p){return false;}});
-            for(int i=0;i<7;i++)addSlot(new Slot(recipes,i+1,41+i*18,70){@Override public boolean mayPlace(ItemStack s){return false;}@Override public boolean mayPickup(Player p){return false;}});
+            addSlot(new ArchiveDisplaySlot(recipes,0,95,18));
+            for(int i=0;i<7;i++)addSlot(new ArchiveDisplaySlot(recipes,i+1,41+i*18,70));
             addPlayerSlots(inv,23,166);refreshRecipes();return;
         }
         for(int i=0;i<54;i++){final int n=i;addDataSlot(new DataSlot(){public int get(){return counts[n];}public void set(int v){counts[n]=v;}});}
         for (int i = 0; i < 54; i++) {
             final int slot=i;
-            if(station==2)addSlot(new Slot(bulkDisplay,i,16+(i%9)*18,16+(i/9)*18){
-                @Override public boolean mayPlace(ItemStack s){return false;}
-                @Override public boolean mayPickup(Player p){return false;}
-            });
+            if(station==2)addSlot(new ArchiveDisplaySlot(bulkDisplay,i,16+(i%9)*18,16+(i/9)*18));
             else if (i < handler.getSlots()) addSlot(new SlotItemHandler(handler,i,8+(i%9)*18,18+(i/9)*18));
-            else addSlot(new Slot(station==1?recipes:new SimpleContainer(36),Math.max(0,i-18),8+(i%9)*18,18+(i/9)*18) {
-                @Override public boolean mayPlace(ItemStack stack) { return false; }
-                @Override public boolean mayPickup(Player p) { return false; }
-            });
+            else addSlot(new ArchiveDisplaySlot(station==1?recipes:new SimpleContainer(36),Math.max(0,i-18),8+(i%9)*18,18+(i/9)*18));
         }
         addPlayerSlots(inv,station==2?16:8,station==2?142:140);
         refreshRecipes();
@@ -85,10 +79,14 @@ public class ArchiveMenu extends AbstractContainerMenu {
             if(source.getItem().isEmpty())source.set(ItemStack.EMPTY);else source.setChanged();refreshRecipes();return result;
         }
         if(station==2&&index<54){clicked(index,0,ContainerInput.QUICK_MOVE,p);return ItemStack.EMPTY;}
-        if(station==2&&tile!=null&&index>=54&&stillValid(p)){
+        if(station==2 && index>=54){
+            if(tile==null) return ItemStack.EMPTY;
             Slot source=slots.get(index);ItemStack original=source.getItem().copy();
             ItemStack rest=ItemHandlerHelper.insertItemStacked(tile.inventory,original,false);
-            source.set(rest);refreshBulk();return original;
+            if (rest.getCount() == source.getItem().getCount()) return ItemStack.EMPTY;
+            source.set(rest);
+            refreshBulk();
+            return original;
         }
         Slot slot=slots.get(index);
         if(!slot.hasItem()) return ItemStack.EMPTY;

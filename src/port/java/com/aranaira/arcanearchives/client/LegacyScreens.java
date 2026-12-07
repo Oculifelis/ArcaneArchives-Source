@@ -52,7 +52,7 @@ public final class LegacyScreens {
             if(menu.station==2&&slot.index<54&&menu.counts[slot.index]>1)LegacyGui.count(g,font,Integer.toString(menu.counts[slot.index]),slot.x,slot.y);
         }
         @Override protected void extractLabels(GuiGraphicsExtractor g,int x,int y){for(var slot:menu.slots)if(slot.isActive())decorateSlot(g,slot);}
-        @Override public boolean mouseScrolled(double x,double y,double scrollX,double delta){if(menu.station==1){send(delta>0?32:33);return true;}return super.mouseScrolled(x,y,scrollX,delta);}
+        @Override public boolean mouseScrolled(double x,double y,double scrollX,double delta){if(menu.station==1 && LegacyGui.hit(x,y,leftPos+20,topPos+8,166,86)){send(delta>0?32:33);return true;}return super.mouseScrolled(x,y,scrollX,delta);}
         @Override public void extractRenderState(GuiGraphicsExtractor g,int x,int y,float p){super.extractRenderState(g,x,y,p);}
         @Override protected void extractTooltip(GuiGraphicsExtractor g,int x,int y){var lines=hoveredSlot==null?java.util.List.<Component>of():RecipeTooltips.forSlot(menu,hoveredSlot.index);if(lines.isEmpty())super.extractTooltip(g,x,y);else g.setTooltipForNextFrame(font,lines,java.util.Optional.empty(),x,y);}
         @Override public boolean keyPressed(net.minecraft.client.input.KeyEvent event){int key=event.key();if(name!=null&&name.isFocused()&&key!=256)return name.keyPressed(event);return super.keyPressed(event);}
