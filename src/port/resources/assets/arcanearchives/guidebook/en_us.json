@@ -92,6 +92,15 @@
           "creator": false
         },
         "links": []
+      },
+      {
+        "type": "text",
+        "text": "Maw placement\n\nWith Automagia, stack these blocks from top to bottom. \n\nExact limit: Finical Maw → Radiant Trove. Set the quantity on a Runic Whitelist. At 4,096 items, a limit of 4,100 admits four more.\n\nNetwork sorting: Hungry Maw → Brazier of Hoarding. The Brazier routes drops to storage. A Maw attached here cannot count items in a distant Trove.",
+        "images": [],
+        "item": "",
+        "crafting": [],
+        "gemcutting": null,
+        "links": []
       }
     ]
   },
@@ -122,6 +131,15 @@
       {
         "type": "text",
         "text": "Brazier of Hoarding\n\nThe internal inventory of a Gem Cutter's Table can be filled by a Brazier of Hoarding. Slots with existing items will be filled, but new items will never be added to empty slots.",
+        "images": [],
+        "item": "",
+        "crafting": [],
+        "gemcutting": null,
+        "links": []
+      },
+      {
+        "type": "text",
+        "text": "With Automagia, place a linked Requisition Tome on top of this table. Choose a recipe and press Review / next. Hover to see the missing item, quantity, vis and Taskmaster drop-off. Press again to cycle choices. Order sends one line. Collect it from the drop-off and craft at the table.",
         "images": [],
         "item": "",
         "crafting": [],

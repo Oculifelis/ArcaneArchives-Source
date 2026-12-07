@@ -22,6 +22,14 @@ public final class ArchiveViews {
         tick();String kind=tag.getStringOr("Kind","");
         if(kind.startsWith("recipes_")){ArchiveRecipeClient.accept(tag);return;}
         if(kind.startsWith("range_")){BrazierRange.accept(tag,kind.equals("range_toggle"));return;}
+        if (kind.equals("workshop_order")) {
+            var player = Minecraft.getInstance().player;
+            if (player != null && player.containerMenu instanceof com.aranaira.arcanearchives.ArchiveMenu menu && menu.containerId == tag.getIntOr("Menu",0)) {
+                menu.orderStatus = tag.getStringOr("Status","");
+                menu.orderReady = tag.getBooleanOr("Ready",false);
+            }
+            return;
+        }
         if(kind.equals("chest_state")){var p=Minecraft.getInstance().player;if(p!=null&&p.containerMenu instanceof com.aranaira.arcanearchives.ArchiveMenu menu&&menu.containerId==tag.getIntOr("Menu",0))menu.chestName=tag.getStringOr("Name","");return;}
         if(kind.equals("brazier_state")){var p=Minecraft.getInstance().player;if(p!=null&&p.containerMenu instanceof com.aranaira.arcanearchives.ArchiveMenu menu&&menu.station==3&&menu.containerId==tag.getIntOr("Menu",0)){menu.brazierPosition=tag.getLongOr("Position",0L);menu.brazierDimension=tag.getStringOr("Dimension","");}return;}
         if(kind.equals("manifest_locations")){var p=Minecraft.getInstance().player;var level=Minecraft.getInstance().level;if(p!=null&&level!=null&&p.containerMenu instanceof com.aranaira.arcanearchives.ManifestMenu menu&&menu.containerId==tag.getIntOr("Menu",0)&&menu.page==tag.getIntOr("Page",0)){int slot=tag.getIntOr("Slot",0);if(slot<0||slot>=com.aranaira.arcanearchives.ManifestMenu.DISPLAY_SLOTS)return;var stack=StackData.load(tag.getCompoundOrEmpty("Stack"),level);if(!ItemStack.isSameItemSameComponents(stack,menu.getSlot(slot).getItem()))return;var items=tag.getListOrEmpty("Items");var lines=new ArrayList<String>();for(int i=0;i<Math.min(16,items.size());i++)lines.add(items.getStringOr(i,""));menu.hoverLocations.put(slot,new com.aranaira.arcanearchives.ManifestMenu.LocationInfo(menu.page,stack,List.copyOf(lines)));}return;}

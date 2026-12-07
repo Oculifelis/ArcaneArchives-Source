@@ -24,11 +24,28 @@ public final class LegacyScreens {
     }
     public static class Storage extends AbstractContainerScreen<ArchiveMenu>{
         private EditBox name;
+        private LegacyGui.Hotspot reviewOrder, confirmOrder;
+        private String lastOrderStatus;
+        private void updateOrder() {
+            if (reviewOrder == null) return;
+            confirmOrder.active = menu.orderReady;
+            if (!menu.orderStatus.equals(lastOrderStatus)) {
+                lastOrderStatus = menu.orderStatus;
+                var tooltip = Tooltip.create(lastOrderStatus.isEmpty() ? Component.translatable("arcanearchives.workshop.help") : Component.literal(lastOrderStatus));
+                reviewOrder.setTooltip(tooltip);
+                confirmOrder.setTooltip(tooltip);
+            }
+        }
         private boolean naming;
         public Storage(ArchiveMenu menu,Inventory inv,Component title){super(menu,inv,title,menu.station==1?206:192,menu.station==1?254:253);}
         @Override protected void init(){
             super.init();
             if(menu.station==1){
+                if (WorkshopPresence.AVAILABLE) {
+                    reviewOrder = addRenderableWidget(new LegacyGui.Hotspot(leftPos+19,topPos+44,109,16,Component.translatable("arcanearchives.workshop.review").getString(),true,()->send(34)));
+                    confirmOrder = addRenderableWidget(new LegacyGui.Hotspot(leftPos+130,topPos+44,55,16,Component.translatable("arcanearchives.workshop.confirm").getString(),true,()->send(35)));
+                    updateOrder();
+                }
                 addRenderableWidget(new LegacyGui.Hotspot(leftPos+26,topPos+69,10,18,"Previous recipes",false,()->send(30)));
                 addRenderableWidget(new LegacyGui.Hotspot(leftPos+170,topPos+69,10,18,"Next recipes",false,()->send(31)));
             }else if(menu.station==2){
@@ -52,7 +69,7 @@ public final class LegacyScreens {
             if(menu.station==2&&slot.index<54&&menu.counts[slot.index]>1)LegacyGui.count(g,font,Integer.toString(menu.counts[slot.index]),slot.x,slot.y);
         }
         @Override protected void extractLabels(GuiGraphicsExtractor g,int x,int y){for(var slot:menu.slots)if(slot.isActive())decorateSlot(g,slot);}
-        @Override public boolean mouseScrolled(double x,double y,double scrollX,double delta){if(menu.station==1){send(delta>0?32:33);return true;}return super.mouseScrolled(x,y,scrollX,delta);}
+        @Override public boolean mouseScrolled(double x,double y,double scrollX,double delta){if(menu.station==1 && LegacyGui.hit(x,y,leftPos+20,topPos+8,166,86)){send(delta>0?32:33);return true;}return super.mouseScrolled(x,y,scrollX,delta);}
         @Override public void extractRenderState(GuiGraphicsExtractor g,int x,int y,float p){super.extractRenderState(g,x,y,p);}
         @Override protected void extractTooltip(GuiGraphicsExtractor g,int x,int y){var lines=hoveredSlot==null?java.util.List.<Component>of():RecipeTooltips.forSlot(menu,hoveredSlot.index);if(lines.isEmpty())super.extractTooltip(g,x,y);else g.setTooltipForNextFrame(font,lines,java.util.Optional.empty(),x,y);}
         @Override public boolean keyPressed(net.minecraft.client.input.KeyEvent event){int key=event.key();if(name!=null&&name.isFocused()&&key!=256)return name.keyPressed(event);return super.keyPressed(event);}

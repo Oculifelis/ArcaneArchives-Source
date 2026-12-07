@@ -92,6 +92,15 @@
           "creator": false
         },
         "links": []
+      },
+      {
+        "type": "text",
+        "text": "Maw 摆放方式\n\n安装 Automagia 后，可按以下顺序从上往下摆放。\n\n精确限量：Finical Maw → 辉耀宝库。在符文白名单上设置数量。已有 4096 个、上限为 4100 个时，只会再收 4 个。\n\n网络分类：Hungry Maw → 囤积火盆。火盆负责分发掉落物，其上的 Maw 无法统计远处宝库中的库存。",
+        "images": [],
+        "item": "",
+        "crafting": [],
+        "gemcutting": null,
+        "links": []
       }
     ]
   },
@@ -122,6 +131,15 @@
       {
         "type": "text",
         "text": "囤积火盆\n\n宝石切割台的内部物品栏可以通过囤积火盆进行填充。已有物品的槽位会被补满，但新物品不会被放入空槽。",
+        "images": [],
+        "item": "",
+        "crafting": [],
+        "gemcutting": null,
+        "links": []
+      },
+      {
+        "type": "text",
+        "text": "安装 Automagia 后，可将已连接的普通申领书放在此桌正上方。选择配方并点击 Review / next，悬停查看缺少的物品、数量、所需 vis 和交货坐标。再次点击可切换选项。点击 Order 提交一项申请，到交货容器取回材料后即可制作。",
         "images": [],
         "item": "",
         "crafting": [],

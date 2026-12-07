@@ -29,8 +29,8 @@ public final class PersistentCraftingMenu extends CraftingMenu {
             if(i==0){var original=slots.get(i);var result=new ResultSlot(((Inventory)slots.get(10).container).player,(CraftingContainer)slots.get(1).container,original.container,original.getSlotIndex(),x,y);result.index=original.index;slots.set(i,result);}
             else slots.set(i,new PositionedSlot(slots.get(i),x,y));
         }
-        for(int i=0;i<3;i++)addSlot(new Slot(bookmarks,i,174,16+i*26){@Override public boolean mayPlace(ItemStack s){return false;}@Override public boolean mayPickup(Player p){return false;}});
-        for(int i=3;i<5;i++)addSlot(new Slot(bookmarks,i,-1000,-1000){@Override public boolean isActive(){return false;}@Override public boolean mayPlace(ItemStack s){return false;}@Override public boolean mayPickup(Player p){return false;}});
+        for(int i=0;i<3;i++)addSlot(new ArchiveDisplaySlot(bookmarks,i,174,16+i*26));
+        for(int i=3;i<5;i++)addSlot(new ArchiveDisplaySlot(bookmarks,i,-1000,-1000, false));
         addDataSlot(new DataSlot(){public int get(){return bookmarkAvailability;}public void set(int v){bookmarkAvailability=v;}});
     }
     @Override public void broadcastChanges(){

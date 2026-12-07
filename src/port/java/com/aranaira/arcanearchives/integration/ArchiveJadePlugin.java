@@ -9,8 +9,8 @@ import snownee.jade.api.config.IPluginConfig;
 /** Modern successor to the legacy Hwyla block providers. No Jade is required. */
 @WailaPlugin
 public final class ArchiveJadePlugin implements IWailaPlugin {
-    @Override public void register(IWailaCommonRegistration registration){registration.registerBlockDataProvider(ServerProvider.INSTANCE,ArchiveBlockEntity.class);}
-    @Override public void registerClient(IWailaClientRegistration registration){registration.registerBlockComponent(ClientProvider.INSTANCE,ArchiveBlock.class);}
+    @Override public void register(IWailaCommonRegistration registration){if (WorkshopPresence.AVAILABLE) ArchiveMawHint.register(registration);registration.registerBlockDataProvider(ServerProvider.INSTANCE,ArchiveBlockEntity.class);}
+    @Override public void registerClient(IWailaClientRegistration registration){if (WorkshopPresence.AVAILABLE) ArchiveMawHint.registerClient(registration);registration.registerBlockComponent(ClientProvider.INSTANCE,ArchiveBlock.class);}
     public enum ServerProvider implements IServerDataProvider<BlockAccessor> {
         INSTANCE;
         @Override public Identifier getUid(){return AA.id("storage");}

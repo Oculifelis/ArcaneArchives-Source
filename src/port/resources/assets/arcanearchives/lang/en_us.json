@@ -1,4 +1,17 @@
 {
+  "arcanearchives.workshop.review": "Review / next",
+  "arcanearchives.workshop.confirm": "Order",
+  "config.jade.plugin_arcanearchives.maw_quota": "Maw storage quota",
+  "arcanearchives.workshop.maw_quota": "Counts the attached block. Mount on a Trove to cap stored items.",
+  "arcanearchives.workshop.help": "Review missing ingredients and the Tome delivery before ordering.",
+  "arcanearchives.workshop.preview": "Choice %1$s of %2$s. Order %3$s \u00d7 %4$s for %5$s vis. Delivery at %6$s.",
+  "arcanearchives.workshop.changed": "The recipe, stock or delivery changed. Review again.",
+  "arcanearchives.workshop.complete": "You already have all the ingredients.",
+  "arcanearchives.workshop.pending": "The missing ingredients are already on order.",
+  "arcanearchives.workshop.busy": "This Tome has many open orders. Let deliveries finish first.",
+  "arcanearchives.workshop.link": "Place a linked Requisition Tome on this table. It needs a loaded Taskmaster with a local drop-off and a completed Scribe reading.",
+  "arcanearchives.workshop.stock": "The Inventarium has no available stock for the remaining ingredients.",
+
   "itemGroup.arcanearchives": "Arcane Archives",
   "arcanearchives.book.name": "Tome of Arcana",
   "arcanearchives.book.landing_text": "This tome contains everything you need to know about Arcane Archives, from the basic principles of Radiant Quartz to advanced devices and Arcane Gems.",

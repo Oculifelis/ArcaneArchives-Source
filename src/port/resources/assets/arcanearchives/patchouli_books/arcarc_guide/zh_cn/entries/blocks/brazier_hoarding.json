@@ -42,6 +42,12 @@
       "item": "arcanearchives:brazier_of_hoarding",
       "text": "$(bold)Gemcutter recipe$()$(br2)4 × arcanearchives:radiant_dust$(br)8 × minecraft:coal$(br)2 × minecraft:gold_ingot$(br)3 × #minecraft:logs$(br2)Output: 1 × arcanearchives:brazier_of_hoarding",
       "title": "Gemcutter recipe"
+    },
+    {
+      "type": "patchouli:text",
+      "flag": "mod:automagia",
+      "title": "Maw 摆放方式",
+      "text": "安装 Automagia 后，可按以下顺序从上往下摆放。$(br2)精确限量：Finical Maw → 辉耀宝库。在符文白名单上设置数量。已有 4096 个、上限为 4100 个时，只会再收 4 个。$(br2)网络分类：Hungry Maw → 囤积火盆。火盆负责分发掉落物，其上的 Maw 无法统计远处宝库中的库存。"
     }
   ]
 }
