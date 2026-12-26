@@ -29,13 +29,14 @@ public final class ArchiveNetwork {
         @Override public Type<Query> type(){return TYPE;}
     }
     private static void register(RegisterPayloadHandlersEvent event){
-        event.registrar("6").playToServer(Search.TYPE,Search.CODEC,(payload,ctx)->{
+        var registrar=event.registrar(ArchiveModules.protocol());
+        registrar.playToServer(Search.TYPE,Search.CODEC,(payload,ctx)->{
             var p=ctx.player();
             if(p.containerMenu instanceof ManifestMenu m&&m.containerId==payload.menu()&&m.stillValid(p))m.search(payload.text());
         });
-        event.registrar("6").playToClient(View.TYPE,View.CODEC,(payload,ctx)->ViewMessages.receiver.accept(payload.data()));
-        event.registrar("6").playToServer(Action.TYPE,Action.CODEC,(payload,ctx)->ArchiveActions.handle((net.minecraft.server.level.ServerPlayer)ctx.player(),payload.action(),payload.menu(),payload.slot()));
-        event.registrar("6").playToServer(Query.TYPE,Query.CODEC,(payload,ctx)->ArchiveActions.query((net.minecraft.server.level.ServerPlayer)ctx.player(),payload.data()));
+        registrar.playToClient(View.TYPE,View.CODEC,(payload,ctx)->ViewMessages.receiver.accept(payload.data()));
+        registrar.playToServer(Action.TYPE,Action.CODEC,(payload,ctx)->ArchiveActions.handle((net.minecraft.server.level.ServerPlayer)ctx.player(),payload.action(),payload.menu(),payload.slot()));
+        registrar.playToServer(Query.TYPE,Query.CODEC,(payload,ctx)->ArchiveActions.query((net.minecraft.server.level.ServerPlayer)ctx.player(),payload.data()));
     }
     public static void search(int id,String query){net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Search(id,query));}
     public static void action(int action,int menu,int slot){net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Action(action,menu,slot));}

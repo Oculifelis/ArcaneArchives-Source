@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "arcanearchives:monitoring_crystal"
+    }
+  ],
   "display": {
     "icon": {
       "id": "arcanearchives:monitoring_crystal"

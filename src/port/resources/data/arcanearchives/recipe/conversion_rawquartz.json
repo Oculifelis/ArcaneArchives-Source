@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "arcanearchives:raw_quartz_cluster"
+    }
+  ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "arcanearchives:raw_quartz_cluster"

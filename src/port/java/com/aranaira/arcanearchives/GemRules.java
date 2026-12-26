@@ -30,6 +30,7 @@ public final class GemRules {
         bolt.setPos(pos.getX()+0.5,pos.getY(),pos.getZ()+0.5);if(cause instanceof ServerPlayer p)bolt.setCause(p);level.addFreshEntity(bolt);
     }
     public static List<ItemStack> held(Player p){
+        if(!ArchiveModules.ARSENAL)return List.of();
         List<ItemStack> result=new ArrayList<>();
         List<ItemStack> equipped=new ArrayList<>(List.of(p.getMainHandItem(),p.getOffhandItem()));
         equipped.addAll(com.aranaira.arcanearchives.integration.CuriosBridge.equipped(p));
@@ -45,19 +46,20 @@ public final class GemRules {
         return result;
     }
     public static void tick(Player p){
-        if(p.tickCount%20==0){
+        if(ArchiveModules.AMPHORA&&p.tickCount%20==0){
             for(int i=0;i<36;i++){var stack=p.getInventory().getItem(i);if(stack.is(AA.item("radiant_amphora")))Amphora.sync(p,stack);}
             if(p.getOffhandItem().is(AA.item("radiant_amphora")))Amphora.sync(p,p.getOffhandItem());
         }
+        var seen=new HashMap<String,Integer>();
         for(ItemStack s:held(p)){
-            GemItem item=(GemItem)s.getItem();
+            GemItem item=(GemItem)s.getItem();String key=GemTimers.key(seen,item);
             switch(item.name){
                 case"salvegleam"->{if(GemItem.active(s)&&p.getHealth()<p.getMaxHealth()){
-                    var tag=StackData.data(s);int pulse=tag.contains("pulse")?tag.getIntOr("pulse",0)-1:0;
-                    if(pulse<=0){p.heal(1);GemItem.consume(s,1);pulse=20;if(GemItem.charge(s)==0)GemItem.toggle(s,false);tag=StackData.data(s);}
-                    tag.putInt("pulse",pulse);StackData.data(s,tag);SocketMenu.saveGemToParent(s);
+                    int pulse=GemTimers.left(p,key,s,"pulse",1)-1;
+                    if(pulse<=0){p.heal(1);GemItem.consume(s,1);pulse=20;if(GemItem.charge(s)==0)GemItem.toggle(s,false);}
+                    GemTimers.set(p,key,pulse);
                 }}
-                case"agegleam"->{if(GemItem.charge(s)<GemItem.maximum(s)){CompoundTag t=StackData.data(s);int timer=t.contains("recharge")?t.getIntOr("recharge",0)-1:3600;if(timer<=0){GemItem.restore(s,1);timer=3600;t=StackData.data(s);}t.putInt("recharge",timer);StackData.data(s,t);SocketMenu.saveGemToParent(s);}}
+                case"agegleam"->{if(GemItem.charge(s)<GemItem.maximum(s)){int timer=GemTimers.left(p,key,s,"recharge",3601)-1;if(timer<=0){GemItem.restore(s,1);timer=3600;}GemTimers.set(p,key,timer);}}
                 case"stormway"->{if(GemItem.charge(s)<GemItem.maximum(s)&&p.level().isRaining()){
                     GemItem.restore(s,-1);if(ArchiveConfig.SOUNDS.get())p.level().playSound(null,p.blockPosition(),net.minecraft.sounds.SoundEvents.ENCHANTMENT_TABLE_USE,net.minecraft.sounds.SoundSource.PLAYERS,1,1);
                 }}

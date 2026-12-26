@@ -1,0 +1,112 @@
+{
+  "foods": [
+    {
+      "block": "#minecraft:logs",
+      "food": 4
+    },
+    {
+      "block": "#minecraft:leaves",
+      "food": 2
+    },
+    {
+      "block": "#minecraft:saplings",
+      "food": 2
+    },
+    {
+      "block": "#minecraft:flowers",
+      "food": 2
+    },
+    {
+      "block": "#minecraft:crops",
+      "food": 4
+    },
+    {
+      "block": "minecraft:hay_block",
+      "food": 15
+    },
+    {
+      "block": "minecraft:melon",
+      "food": 15
+    },
+    {
+      "block": "minecraft:pumpkin",
+      "food": 15
+    },
+    {
+      "block": "minecraft:jack_o_lantern",
+      "food": 16
+    },
+    {
+      "block": "minecraft:brown_mushroom_block",
+      "food": 8
+    },
+    {
+      "block": "minecraft:red_mushroom_block",
+      "food": 8
+    },
+    {
+      "block": "minecraft:brown_mushroom",
+      "food": 4
+    },
+    {
+      "block": "minecraft:red_mushroom",
+      "food": 4
+    },
+    {
+      "block": "minecraft:nether_wart_block",
+      "food": 15
+    },
+    {
+      "block": "minecraft:chorus_flower",
+      "food": 6
+    },
+    {
+      "block": "minecraft:chorus_plant",
+      "food": 6
+    },
+    {
+      "block": "minecraft:cactus",
+      "food": 6
+    },
+    {
+      "block": "minecraft:cocoa",
+      "food": 4
+    },
+    {
+      "block": "minecraft:dead_bush",
+      "food": 2
+    },
+    {
+      "block": "minecraft:pumpkin_stem",
+      "food": 4
+    },
+    {
+      "block": "minecraft:melon_stem",
+      "food": 4
+    },
+    {
+      "block": "minecraft:sugar_cane",
+      "food": 4
+    },
+    {
+      "block": "minecraft:short_grass",
+      "food": 1
+    },
+    {
+      "block": "minecraft:tall_grass",
+      "food": 2
+    },
+    {
+      "block": "minecraft:large_fern",
+      "food": 2
+    },
+    {
+      "block": "minecraft:vine",
+      "food": 2
+    },
+    {
+      "block": "minecraft:lily_pad",
+      "food": 4
+    }
+  ]
+}

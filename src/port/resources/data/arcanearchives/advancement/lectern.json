@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "arcanearchives:lectern_manifest"
+    }
+  ],
   "display": {
     "icon": {
       "id": "arcanearchives:lectern_manifest"

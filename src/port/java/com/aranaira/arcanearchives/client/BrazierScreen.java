@@ -12,14 +12,14 @@ public final class BrazierScreen extends AbstractContainerScreen<ArchiveMenu>{
     public BrazierScreen(ArchiveMenu menu,Inventory inv,Component title){super(menu,inv,title,98,41);}
     @Override protected void init(){
         super.init();
-        radius=new EditBox(font,leftPos+45,topPos+9,36,12,Component.literal("Routing radius"));radius.setBordered(false);
+        radius=new EditBox(font,leftPos+45,topPos+9,36,12,ArchiveText.of("screen.routing_radius"));radius.setBordered(false);
         radius.setMaxLength(3);radius.setFilter(text->text.isEmpty()||text.matches("[0-9]{1,3}"));radius.setValue(Integer.toString(menu.radius));
         radius.setResponder(text->{if(!updating&&!text.isEmpty()){int value=Integer.parseInt(text);if(value<=300)LegacyGui.query(menu.containerId,"brazier_radius",value);}});
         addRenderableWidget(radius);
-        addRenderableWidget(new LegacyGui.Hotspot(leftPos+29,topPos+2,8,16,"Decrease radius",false,()->send(20)));
-        addRenderableWidget(new LegacyGui.Hotspot(leftPos+85,topPos+2,8,16,"Increase radius",false,()->send(21)));
-        addRenderableWidget(new LegacyGui.Hotspot(leftPos+67,topPos+27,12,12,"Route to this owner / entire hive",false,()->send(22)));
-        addRenderableWidget(new LegacyGui.Hotspot(leftPos+6,topPos+6,14,14,"Show / hide range",false,()->send(23)));
+        addRenderableWidget(new LegacyGui.Hotspot(leftPos+29,topPos+2,8,16,ArchiveText.original("tooltip.brazier.radius.decrease"),false,()->send(20)));
+        addRenderableWidget(new LegacyGui.Hotspot(leftPos+85,topPos+2,8,16,ArchiveText.original("tooltip.brazier.radius.increase"),false,()->send(21)));
+        addRenderableWidget(new LegacyGui.Hotspot(leftPos+67,topPos+27,12,12,ArchiveText.of("screen.route_scope"),false,()->send(22)));
+        addRenderableWidget(new LegacyGui.Hotspot(leftPos+6,topPos+6,14,14,ArchiveText.of("screen.show_range"),false,()->send(23)));
         update();
     }
     private void send(int button){minecraft.gameMode.handleInventoryButtonClick(menu.containerId,button);}

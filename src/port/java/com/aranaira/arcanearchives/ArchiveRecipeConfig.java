@@ -16,7 +16,7 @@ public final class ArchiveRecipeConfig {
     public static void load(Level level){
         Path file=FMLPaths.CONFIGDIR.get().resolve(FILE);
         if(!Files.exists(file))return;
-        if(net.neoforged.fml.ModList.get().isLoaded("crafttweaker")){
+        if(com.aranaira.arcanearchives.ArchiveModules.CRAFTTWEAKER&&net.neoforged.fml.ModList.get().isLoaded("crafttweaker")){
             com.mojang.logging.LogUtils.getLogger().warn("Ignoring {} because CraftTweaker owns Gemcutter edits on this server",file);return;
         }
         try{
@@ -33,6 +33,7 @@ public final class ArchiveRecipeConfig {
             for(var element:edits){
                 var edit=element.getAsJsonObject();String op=edit.get("op").getAsString();
                 if(op.equals("remove")&&edit.has("name")){ArchiveRecipes.remove(edit.get("name").getAsString());continue;}
+                if(usesOmitted(edit)){if(edit.has("name"))ArchiveRecipes.omit(edit.get("name").getAsString());continue;}
                 var output=stack(edit.getAsJsonObject("output"),level,true);
                 if(op.equals("remove")){ArchiveRecipes.remove(output);continue;}
                 if(!op.equals("add")&&!op.equals("replace"))throw new IllegalArgumentException("Unknown Gemcutter operation: "+op);
@@ -55,6 +56,13 @@ public final class ArchiveRecipeConfig {
             return edits.size();
         }catch(RuntimeException error){ArchiveRecipes.restore(before,epoch);throw error;}
     }
+    /** True when the output or an ingredient belongs to a switched off group. */
+    static boolean usesOmitted(JsonObject edit){
+        var parts=new ArrayList<JsonElement>();
+        if(edit.has("output"))parts.add(edit.get("output"));
+        if(edit.has("inputs"))edit.getAsJsonArray("inputs").forEach(parts::add);
+        return parts.stream().map(JsonElement::getAsJsonObject).anyMatch(part->part.has("item")&&ArchiveModules.omitted(part.get("item").getAsString()));
+    }
     private static String ingredientId(String value){
         var id=Identifier.tryParse(value);
         if(id==null)throw new IllegalArgumentException("Invalid ingredient identifier: "+value);
@@ -71,6 +79,7 @@ public final class ArchiveRecipeConfig {
             if(id==null||!BuiltInRegistries.ITEM.containsKey(id))throw new IllegalArgumentException("Unknown output item");
             result=new ItemStack(BuiltInRegistries.ITEM.getValue(id));
         }
+        if(result.isEmpty())throw new IllegalArgumentException("The configured item does not exist here");
         if(spec.has("count"))result.setCount(spec.get("count").getAsInt());
         if(result.isEmpty()||result.getCount()>64||(!output&&result.getCount()>result.getMaxStackSize()))throw new IllegalArgumentException("Configured stack must fit one native item stack");
         return result;
