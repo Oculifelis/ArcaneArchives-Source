@@ -1,0 +1,83 @@
+{
+  "changes": [
+    {
+      "from": "minecraft:gravel",
+      "to": "minecraft:cobblestone",
+      "cost": 1
+    },
+    {
+      "from": "minecraft:cobblestone",
+      "to": "minecraft:stone",
+      "cost": 1
+    },
+    {
+      "from": "minecraft:mossy_cobblestone",
+      "to": "minecraft:cobblestone",
+      "cost": 1
+    },
+    {
+      "from": "minecraft:sand",
+      "to": "minecraft:coarse_dirt",
+      "cost": 1
+    },
+    {
+      "from": "minecraft:coarse_dirt",
+      "to": "minecraft:dirt",
+      "cost": 1
+    },
+    {
+      "from": "minecraft:dirt",
+      "to": "minecraft:mycelium",
+      "cost": 1
+    },
+    {
+      "from": "minecraft:mycelium",
+      "to": "minecraft:podzol",
+      "cost": 1
+    },
+    {
+      "from": "minecraft:podzol",
+      "to": "minecraft:grass_block",
+      "cost": 1
+    },
+    {
+      "from": "minecraft:cracked_stone_bricks",
+      "to": "minecraft:stone_bricks",
+      "cost": 1
+    },
+    {
+      "from": "minecraft:mossy_stone_bricks",
+      "to": "minecraft:stone_bricks",
+      "cost": 1
+    },
+    {
+      "from": "minecraft:stone_bricks",
+      "to": "minecraft:chiseled_stone_bricks",
+      "cost": 4
+    },
+    {
+      "from": "minecraft:damaged_anvil",
+      "to": "minecraft:chipped_anvil",
+      "cost": 25,
+      "keep": [
+        "facing"
+      ]
+    },
+    {
+      "from": "minecraft:chipped_anvil",
+      "to": "minecraft:anvil",
+      "cost": 25,
+      "keep": [
+        "facing"
+      ]
+    },
+    {
+      "from": "minecraft:furnace",
+      "to": "minecraft:furnace",
+      "cost": 1,
+      "set": {
+        "lit": "true"
+      }
+    }
+  ]
+}

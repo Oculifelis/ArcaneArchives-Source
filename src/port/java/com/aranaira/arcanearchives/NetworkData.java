@@ -78,7 +78,8 @@ public final class NetworkData extends SavedData {
             if (level == null || !level.hasChunkAt(node.pos())) continue;
             var tile = level.getBlockEntity(node.pos());
             if (tile instanceof ArchiveBlockEntity archive) {
-                if (!sameNetwork(archive.owner, owner) || !Set.of("radiant_chest","radiant_trove","monitoring_crystal","gemcutters_table","radiant_crafting_table").contains(archive.kind())) continue;
+                // A Radiant Crafting Table's grid is a saved recipe, not storage.
+                if (!sameNetwork(archive.owner, owner) || !Set.of("radiant_chest","radiant_trove","monitoring_crystal","gemcutters_table").contains(archive.kind())) continue;
                 if (archive.kind().equals("monitoring_crystal")) {
                     BlockPos target = node.pos().relative(archive.getBlockState().getValue(ArchiveBlock.FACING).getOpposite());
                     if (!level.hasChunkAt(target)) continue;

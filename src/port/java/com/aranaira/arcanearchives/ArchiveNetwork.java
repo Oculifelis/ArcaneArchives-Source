@@ -6,7 +6,7 @@ import net.minecraftforge.network.*;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class ArchiveNetwork {
-    private static final SimpleChannel CHANNEL=NetworkRegistry.newSimpleChannel(AA.id("main"),()->"6","6"::equals,"6"::equals);
+    private static final SimpleChannel CHANNEL=NetworkRegistry.newSimpleChannel(AA.id("main"),ArchiveModules::protocol,ArchiveModules.protocol()::equals,ArchiveModules.protocol()::equals);
     public record Search(int menu,String text) {
         static void encode(Search p,FriendlyByteBuf b){b.writeVarInt(p.menu);b.writeUtf(p.text,64);}
         static Search decode(FriendlyByteBuf b){return new Search(b.readVarInt(),b.readUtf(64));}

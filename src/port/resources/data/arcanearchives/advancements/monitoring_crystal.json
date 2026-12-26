@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "arcanearchives:monitoring_crystal"
+    }
+  ],
   "display": {
     "icon": {
       "item": "arcanearchives:monitoring_crystal"

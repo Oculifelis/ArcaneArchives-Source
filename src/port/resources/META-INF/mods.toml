@@ -1,9 +1,10 @@
 modLoader="javafml"
 loaderVersion="[47,)"
 license="MIT"
+issueTrackerURL="https://github.com/Oculifelis/ArcaneArchives-Source/issues"
 [[mods]]
 modId="arcanearchives"
-version="0.2.2-port.12"
+version="0.2.2-port.13"
 displayName="Arcane Archives: Unsealed"
 authors="AranaiRa, Noobanidus, Lirelent, Lenyeto, kappa_maintainer; port by Oculifelis"
 description="A magical method for modular storage and automation. Unofficial port."

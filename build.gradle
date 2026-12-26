@@ -68,7 +68,7 @@ tasks.register('exportClientLaunch') {
                     classpath: (run.hasProperty('classpathProvider') ? run.classpathProvider : run.classpath).asPath,
                     mainClass: run.mainClass.get(), args: run.args,
                     environment: (run.environment + (run.hasProperty('environmentProperty') ? run.environmentProperty.get() : [:])).findAll { key, value -> System.getenv(key) != value.toString() },
-                    directory: (run.hasProperty('gameDirectory') ? run.gameDirectory.get().asFile : run.workingDir).absolutePath]
+                    directory: (run.respondsTo('getGameDirectory') ? run.getGameDirectory().get().asFile : run.workingDir).absolutePath]
         file('build/client-launch.json').text = groovy.json.JsonOutput.toJson(spec)
     }
 }
@@ -82,7 +82,7 @@ tasks.register('exportServerLaunch') {
                     classpath: (run.hasProperty('classpathProvider') ? run.classpathProvider : run.classpath).asPath,
                     mainClass: run.mainClass.get(), args: run.args,
                     environment: (run.environment + (run.hasProperty('environmentProperty') ? run.environmentProperty.get() : [:])).findAll { key, value -> System.getenv(key) != value.toString() },
-                    directory: (run.hasProperty('gameDirectory') ? run.gameDirectory.get().asFile : run.workingDir).absolutePath]
+                    directory: (run.respondsTo('getGameDirectory') ? run.getGameDirectory().get().asFile : run.workingDir).absolutePath]
         file('build/server-launch.json').text = groovy.json.JsonOutput.toJson(spec)
     }
 }
@@ -100,6 +100,34 @@ tasks.register('exportCompilation') {
 
 dependencies { compileOnly('com.blamejared.crafttweaker:CraftTweaker-forge-1.20.1:14.0.60') { transitive=false }; compileOnly('org.openzen.zencode:JavaAnnotations:0.3.8') { transitive=false } }
 
+if (project.hasProperty('dataTest')) {
+    sourceSets.main.java.srcDir('tests/generated/forge-1.20.1')
+    tasks.named('jar') { exclude 'com/aranaira/arcanearchives/testing/data/**' }
+    // -PgroupsOff starts the server with every feature group off.
+    def dataFolder = project.hasProperty('ctTest') ? 'run-ct-test' : project.hasProperty('groupsOff') ? 'run-groups-off' : 'run-data-test'
+    def dataReport = dataFolder + (project.hasProperty('ctTest') ? '/ct-data-results.json' : '/gemcutting-data-results.json')
+    minecraft.runs {
+        server { workingDirectory project.file(dataFolder); property 'aa.ctTest',project.hasProperty('ctTest').toString(); property 'aa.groupsOff',project.hasProperty('groupsOff').toString() }
+        client { workingDirectory project.file('run-data-client'); property 'aa.dataClient','true'; args '--quickPlaySingleplayer','aa-data-world','--width','854','--height','480' }
+    }
+    tasks.matching { it.name == 'runServer' }.configureEach {
+        doFirst {
+            delete file(dataReport)
+            if (project.hasProperty('groupsOff')) {
+                file(dataFolder + '/config').mkdirs()
+                file(dataFolder + '/eula.txt').text = 'eula=true\n'
+                file(dataFolder + '/config/arcanearchives-startup.toml').text = ['arsenal', 'resonator', 'brazier', 'manifest', 'trove_tank', 'devouring_charm', 'amphora'].collect { it + ' = false\n' }.join()
+            }
+        }
+        doLast {
+            def report = file(dataReport)
+            if (!report.isFile()) throw new GradleException('Gemcutter data checks wrote no result')
+            def result = new groovy.json.JsonSlurper().parse(report)
+            if (!result.failed.isEmpty()) throw new GradleException('Gemcutter data checks failed: ' + result.failed)
+        }
+    }
+
+}
 
 tasks.named('jar') { exclude 'com/aranaira/arcanearchives/testing/data/**' }
 

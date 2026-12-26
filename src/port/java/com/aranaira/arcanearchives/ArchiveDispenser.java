@@ -12,7 +12,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 /** Dispensers choose fill/place from the target, retaining the user's selected mode. */
 public final class ArchiveDispenser {
     public static void setup(FMLCommonSetupEvent event){
-        event.enqueueWork(()->DispenserBlock.registerBehavior(AA.item("radiant_amphora"),(source,stack)->{
+        if(ArchiveModules.AMPHORA)event.enqueueWork(()->DispenserBlock.registerBehavior(AA.item("radiant_amphora"),(source,stack)->{
             var direction=source.getBlockState().getValue(DispenserBlock.FACING);
             if(transfer(source.getLevel(),source.getPos().relative(direction),stack)){
                 source.getLevel().levelEvent(1000,source.getPos(),0);

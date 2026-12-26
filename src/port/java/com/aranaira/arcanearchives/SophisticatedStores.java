@@ -28,6 +28,7 @@ final class SophisticatedStores {
 
     static List<Range> ranges(ServerLevel level, BlockPos pos, int size) {
         var direct = List.of(new Range(pos, 0, size));
+        if (!com.aranaira.arcanearchives.ArchiveModules.SOPHISTICATEDSTORAGE) return direct;
         BlockEntity entity = level.getBlockEntity(pos);
         if (entity == null) return direct;
         try {

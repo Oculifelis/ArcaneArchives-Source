@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "arcanearchives:brazier_of_hoarding"
+    }
+  ],
   "display": {
     "icon": {
       "item": "arcanearchives:brazier_of_hoarding"

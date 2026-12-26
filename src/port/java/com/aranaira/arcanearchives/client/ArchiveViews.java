@@ -15,12 +15,13 @@ public final class ArchiveViews {
     private static Object connection;
     public static void tick(){
         Object current=Minecraft.getInstance().getConnection();
-        if(current!=connection){groups.clear();BrazierRange.clear();ArchiveRecipeClient.clear();connection=current;}
+        if(current!=connection){groups.clear();BrazierRange.clear();ArchiveRecipeClient.clear();com.aranaira.arcanearchives.ArchiveData.show(null);connection=current;}
         ArchiveRecipeClient.tick();
     }
     public static void accept(CompoundTag tag){
         tick();String kind=tag.getString("Kind");
         if(kind.startsWith("recipes_")){ArchiveRecipeClient.accept(tag);return;}
+        if(kind.equals("gem_charges")){com.aranaira.arcanearchives.ArchiveData.show(tag);return;}
         if(kind.startsWith("range_")){BrazierRange.accept(tag,kind.equals("range_toggle"));return;}
         if(kind.equals("chest_state")){var p=Minecraft.getInstance().player;if(p!=null&&p.containerMenu instanceof com.aranaira.arcanearchives.ArchiveMenu menu&&menu.containerId==tag.getInt("Menu"))menu.chestName=tag.getString("Name");return;}
         if(kind.equals("brazier_state")){var p=Minecraft.getInstance().player;if(p!=null&&p.containerMenu instanceof com.aranaira.arcanearchives.ArchiveMenu menu&&menu.station==3&&menu.containerId==tag.getInt("Menu")){menu.brazierPosition=tag.getLong("Position");menu.brazierDimension=tag.getString("Dimension");}return;}

@@ -15,6 +15,7 @@ import net.minecraftforge.fml.common.Mod;
 public final class GemEvents {
     @SubscribeEvent public static void tick(TickEvent.PlayerTickEvent event){if(event.phase==TickEvent.Phase.END&&!event.player.level().isClientSide)GemRules.tick(event.player);}
     @SubscribeEvent public static void endTick(TickEvent.ServerTickEvent event){if(event.phase!=TickEvent.Phase.END)return;GemRules.finishExperience();}
+    @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event){GemTimers.logout(event.getEntity());}
     @SubscribeEvent public static void damage(LivingAttackEvent event){
         if(event.getEntity() instanceof Player p&&!p.level().isClientSide){GemRules.incoming(p,event.getSource());if(GemRules.fireProtection(p,event.getSource()))event.setCanceled(true);}
     }

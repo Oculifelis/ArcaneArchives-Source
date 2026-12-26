@@ -7,9 +7,11 @@ import net.minecraftforge.items.ItemStackHandler;
 /** Counts are serialized as ints separately from the native stack codec. */
 public class BulkInventory extends ItemStackHandler {
     private final ArchiveBlockEntity parent;
+    public final UnreadStacks unread=new UnreadStacks();
     public BulkInventory(ArchiveBlockEntity parent, int slots) { super(slots); this.parent = parent; }
     @Override public int getSlotLimit(int slot) { return parent.kind().equals("radiant_trove") ? 32768 * (parent.upgrades + 1) : parent.kind().equals("radiant_chest")?64*ArchiveConfig.CHEST_MULTIPLIER.get():64; }
-    public boolean acceptsNew() { return !parent.noNew; }
+    /** Network deposits only top up a Gemcutter's Table; they never start a new stack in it. */
+    public boolean acceptsNew() { return !parent.noNew && !parent.kind().equals("gemcutters_table"); }
     @Override protected int getStackLimit(int slot, ItemStack stack) {
         return parent.kind().equals("radiant_trove") ? getSlotLimit(slot) : Math.min(getSlotLimit(slot), stack.getMaxStackSize() * (parent.kind().equals("radiant_chest")?ArchiveConfig.CHEST_MULTIPLIER.get():1));
     }
@@ -49,18 +51,11 @@ public class BulkInventory extends ItemStackHandler {
             items.add(entry);
         }
         tag.put("Items", items);
-        return tag;
+        unread.save(tag,"Unread");return tag;
     }
-    public void load(CompoundTag tag) {
-        for (int i = 0; i < getSlots(); i++) stacks.set(i, ItemStack.EMPTY);
-        ListTag list = tag.getList("Items", Tag.TAG_COMPOUND);
-        for (int i = 0; i < list.size(); i++) {
-            CompoundTag entry = list.getCompound(i);
-            int slot = entry.getInt("Slot");
-            if (slot < 0 || slot >= getSlots()) continue;
-            ItemStack s = StackData.load(entry.getCompound("Stack"), parent.getLevel());
-            s.setCount(Math.max(0,entry.getInt("Amount")));
-            stacks.set(slot, s);
-        }
+    public void load(CompoundTag tag){
+        boolean trove=parent.kind().equals("radiant_trove");
+        unread.loadSlots(tag,stacks,saved->StackData.load(saved,parent.getLevel()),stack->!trove||parent.reference.isEmpty()||ItemStack.isSameItemSameTags(parent.reference,stack));
+        if(trove&&parent.reference.isEmpty()&&!stacks.get(0).isEmpty())parent.reference=stacks.get(0).copyWithCount(1);
     }
 }

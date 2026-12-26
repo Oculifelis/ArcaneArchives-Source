@@ -22,7 +22,7 @@ public final class LegacyGui {
     public static void hoverQuery(int menu,int page,int slot){var tag=new net.minecraft.nbt.CompoundTag();tag.putInt("Menu",menu);tag.putString("Kind","manifest_hover");tag.putInt("Page",page);tag.putInt("Value",slot);com.aranaira.arcanearchives.ArchiveNetwork.query(tag);}
     public static final class Hotspot extends Button {
         private final boolean label;
-        public Hotspot(int x,int y,int w,int h,String message,boolean label,Runnable pressed){super(x,y,w,h,Component.literal(message),button->pressed.run(),DEFAULT_NARRATION);this.label=label;setTooltip(Tooltip.create(Component.literal(message)));}
+        public Hotspot(int x,int y,int w,int h,Component message,boolean label,Runnable pressed){super(x,y,w,h,message,button->pressed.run(),DEFAULT_NARRATION);this.label=label;setTooltip(Tooltip.create(message));}
         @Override protected void renderWidget(GuiGraphics g,int mouseX,int mouseY,float partial){
             if(label){var font=Minecraft.getInstance().font;g.drawString(font,getMessage(),getX()+(width-font.width(getMessage()))/2,getY()+(height-8)/2,isHoveredOrFocused()?0xffffe87a:0xfff6e6cc,true);}
         }

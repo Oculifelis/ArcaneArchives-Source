@@ -11,7 +11,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid=AA.ID)
 public final class ResonatorCats {
     @SubscribeEvent public static void join(EntityJoinLevelEvent event){
-        if(!event.getLevel().isClientSide&&event.getEntity() instanceof Cat cat
+        if(ArchiveModules.RESONATOR&&!event.getLevel().isClientSide&&event.getEntity() instanceof Cat cat
                 &&cat.goalSelector.getAvailableGoals().stream().noneMatch(g->g.getGoal() instanceof Sit))cat.goalSelector.addGoal(6,new Sit(cat));
     }
     public static final class Sit extends CatSitOnBlockGoal {

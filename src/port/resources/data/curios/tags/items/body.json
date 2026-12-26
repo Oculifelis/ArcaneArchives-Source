@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "arcanearchives:gemsocket"
+    {
+      "id": "arcanearchives:gemsocket",
+      "required": false
+    }
   ]
 }

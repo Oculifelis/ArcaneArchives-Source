@@ -16,7 +16,7 @@ public final class Amphora {
     public static boolean bind(Player p,ItemStack stack,ArchiveBlockEntity tile){
         if(!tile.kind().equals("radiant_tank")||!tile.allowed(p))return false;
         CompoundTag t=StackData.data(stack);t.putLong("TankPos",tile.getBlockPos().asLong());t.putString("TankDimension",tile.getLevel().dimension().location().toString());t.putUUID("TankOwner",p.getUUID());
-        StackData.data(stack,t);sync(p,stack);ArchiveItem.tell(p,"Amphora linked to this tank. Sneak-use in air to change fill/empty mode.");return true;
+        StackData.data(stack,t);sync(p,stack);ArchiveItem.tell(p,ArchiveText.of("amphora.linked"));return true;
     }
     public static void sync(Player player,ItemStack stack){
         var tag=StackData.data(stack);if(!tag.contains("TankPos"))return;
@@ -55,8 +55,8 @@ public final class Amphora {
     }
     public static boolean use(Player p,ItemStack stack){
         CompoundTag t=StackData.data(stack);
-        if(p.isShiftKeyDown()){boolean empty=!t.getBoolean("EmptyMode");t.putBoolean("EmptyMode",empty);StackData.data(stack,t);ArchiveItem.tell(p,empty?"Amphora: empty tank into world":"Amphora: fill tank from world");return true;}
-        ArchiveBlockEntity tank=tank(p,stack);if(tank==null){ArchiveItem.tell(p,"Linked tank unavailable or access denied.");return false;}
+        if(p.isShiftKeyDown()){boolean empty=!t.getBoolean("EmptyMode");t.putBoolean("EmptyMode",empty);StackData.data(stack,t);ArchiveItem.tell(p,ArchiveText.of(empty?"amphora.empty_mode":"amphora.fill_mode"));return true;}
+        ArchiveBlockEntity tank=tank(p,stack);if(tank==null){ArchiveItem.tell(p,ArchiveText.of("amphora.unavailable"));return false;}
         Level level=p.level();boolean empty=t.getBoolean("EmptyMode");
         HitResult hit=p.pick(5,1,!empty);if(hit.getType()!=HitResult.Type.BLOCK||!(hit instanceof BlockHitResult ray))return false;
         BlockPos pos=empty?ray.getBlockPos().relative(ray.getDirection()):ray.getBlockPos();
