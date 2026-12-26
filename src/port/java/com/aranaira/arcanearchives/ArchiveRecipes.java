@@ -14,7 +14,11 @@ public final class ArchiveRecipes {
     private static boolean dirty,scriptDirty;
     private static final Map<Object,List<Runnable>> scriptEdits=new LinkedHashMap<>();
     static List<GemcutterRecipes.Recipe> raw(){return server;}
-    static void startData(){server=List.of();}
+    /** Recipes left out because one of their items belongs to a switched off group. Edits to them do nothing. */
+    private static final Set<String> omitted=new HashSet<>();
+    static void omit(String id){omitted.add(key(id));}
+    static boolean omitted(String id){return omitted.contains(key(id));}
+    static void startData(){omitted.clear();server=List.of();}
     static void commitData(){generation++;revision++;dirty=true;}
     static void clearScriptDirty(){scriptDirty=false;}
     static void replayScripts(){for(var edits:scriptEdits.values())for(var edit:edits)edit.run();}
@@ -34,6 +38,7 @@ public final class ArchiveRecipes {
         if(result.isEmpty()||(result.getCount()>result.getMaxStackSize()&&!GemcutterRecipes.legacyOutput(recipe)))throw new IllegalArgumentException("Output must fit one native item stack");
         var definitions=new ArrayList<>(server);int at=-1;
         for(int i=0;i<definitions.size();i++)if(key(definitions.get(i).id()).equals(id)){at=i;break;}
+        if(replace&&at<0&&omitted(id))return;
         if(replace&&at<0)throw new IllegalArgumentException("Recipe does not exist: "+id);
         if(!replace&&at>=0)throw new IllegalArgumentException("Recipe already exists: "+id);
         if(at<0){if(definitions.size()>=MAX_RECIPES)throw new IllegalArgumentException("At most512 Gemcutter recipes are supported");definitions.add(recipe);}else definitions.set(at,recipe);
@@ -41,7 +46,7 @@ public final class ArchiveRecipes {
     }
     public static void remove(String name){
         String id=key(name);var definitions=new ArrayList<>(server);
-        if(!definitions.removeIf(recipe->key(recipe.id()).equals(id)))throw new IllegalArgumentException("Recipe does not exist: "+id);
+        if(!definitions.removeIf(recipe->key(recipe.id()).equals(id)))if(omitted(id))return;else throw new IllegalArgumentException("Recipe does not exist: "+id);
         server=List.copyOf(definitions);revision++;dirty=true;
     }
     public static void remove(ItemStack output){

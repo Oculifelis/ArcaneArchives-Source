@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "arcanearchives:brazier_of_hoarding"
+    }
+  ],
   "type": "minecraft:block",
   "pools": [
     {

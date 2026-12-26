@@ -11,7 +11,7 @@ import net.minecraft.world.inventory.*;
 public final class LegacyScreens {
     public static class Socket extends AbstractContainerScreen<SocketMenu>{
         public Socket(SocketMenu menu,Inventory inv,Component title){super(menu,inv,title,181,145);}
-        @Override protected void init(){super.init();addRenderableWidget(new LegacyGui.Hotspot(leftPos+153,topPos+2,18,18,"Recharge gems",false,()->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0)));}
+        @Override protected void init(){super.init();addRenderableWidget(new LegacyGui.Hotspot(leftPos+153,topPos+2,18,18,ArchiveText.of("screen.recharge_gems"),false,()->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0)));}
         @Override public void extractBackground(GuiGraphicsExtractor g,int x,int y,float partial){super.extractBackground(g,x,y,partial);
             LegacyGui.blit(g,ClientPreferences.prettyGuis?"player_inv":"single_slot",leftPos+(ClientPreferences.prettyGuis?-32:-29),topPos+(ClientPreferences.prettyGuis?106:109),ClientPreferences.prettyGuis?207:32,0,ClientPreferences.prettyGuis?49:28,ClientPreferences.prettyGuis?33:28);
             LegacyGui.blit(g,"player_inv",leftPos,topPos+44,0,0,181,101);
@@ -29,12 +29,12 @@ public final class LegacyScreens {
         @Override protected void init(){
             super.init();
             if(menu.station==1){
-                addRenderableWidget(new LegacyGui.Hotspot(leftPos+26,topPos+69,10,18,"Previous recipes",false,()->send(30)));
-                addRenderableWidget(new LegacyGui.Hotspot(leftPos+170,topPos+69,10,18,"Next recipes",false,()->send(31)));
+                addRenderableWidget(new LegacyGui.Hotspot(leftPos+26,topPos+69,10,18,ArchiveText.of("screen.previous_recipes"),false,()->send(30)));
+                addRenderableWidget(new LegacyGui.Hotspot(leftPos+170,topPos+69,10,18,ArchiveText.of("screen.next_recipes"),false,()->send(31)));
             }else if(menu.station==2){
-                name=new EditBox(font,leftPos+53,topPos+238,88,12,Component.literal("Archive name"));name.setMaxLength(64);name.setBordered(false);name.setValue(menu.chestName);
+                name=new EditBox(font,leftPos+53,topPos+238,88,12,ArchiveText.of("screen.archive_name"));name.setMaxLength(64);name.setBordered(false);name.setValue(menu.chestName);
                 name.setResponder(value->{if(!naming)LegacyGui.textQuery(menu.containerId,"chest_name",value);});addRenderableWidget(name);
-                addRenderableWidget(new LegacyGui.Hotspot(leftPos+161,topPos+236,12,12,"Only accept existing item stacks",false,()->send(13)));
+                addRenderableWidget(new LegacyGui.Hotspot(leftPos+161,topPos+236,12,12,ArchiveText.of("screen.known_only"),false,()->send(13)));
             }
         }
         private void send(int id){minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
@@ -55,8 +55,8 @@ public final class LegacyScreens {
         @Override public boolean mouseScrolled(double x,double y,double scrollX,double delta){if(menu.station==1 && LegacyGui.hit(x,y,leftPos+20,topPos+8,166,86)){send(delta>0?32:33);return true;}return super.mouseScrolled(x,y,scrollX,delta);}
         @Override public void extractRenderState(GuiGraphicsExtractor g,int x,int y,float p){super.extractRenderState(g,x,y,p);}
         @Override protected void extractTooltip(GuiGraphicsExtractor g,int x,int y){var lines=hoveredSlot==null?java.util.List.<Component>of():RecipeTooltips.forSlot(menu,hoveredSlot.index);if(lines.isEmpty())super.extractTooltip(g,x,y);else g.setTooltipForNextFrame(font,lines,java.util.Optional.empty(),x,y);}
-        @Override public boolean keyPressed(net.minecraft.client.input.KeyEvent event){int key=event.key();if(name!=null&&name.isFocused()&&key!=256)return name.keyPressed(event);return super.keyPressed(event);}
-        @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event,boolean doubleClick){double x=event.x(),y=event.y();int button=event.button();if(name!=null&&button==1&&name.isMouseOver(x,y)){name.setValue("");setFocused(name);name.setFocused(true);return true;}return super.mouseClicked(event,doubleClick);}
+        @Override public boolean keyPressed(net.minecraft.client.input.KeyEvent event){if(name!=null&&name.isFocused()&&!event.isEscape())return name.keyPressed(event);return super.keyPressed(event);}
+        @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event,boolean doubleClick){double x=event.x(),y=event.y();int button=event.button();if(name!=null&&button==com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT&&name.isMouseOver(x,y)){name.setValue("");setFocused(name);name.setFocused(true);return true;}return super.mouseClicked(event,doubleClick);}
     }
     public static class Manifest extends AbstractContainerScreen<ManifestMenu>{
         private EditBox search;
@@ -69,14 +69,14 @@ public final class LegacyScreens {
         @Override protected void init(){
             String previous=search==null?(ClientPreferences.persistSearch?ClientPreferences.lastSearch:""):search.getValue();boolean first=!initialized;super.init();shownMode=menu.mode;
             topPos=Math.max(4,(height-(menu.mode==0?224:338))/2);
-            search=new EditBox(font,leftPos+13,topPos+13,89,11,Component.literal("Search"));search.setMaxLength(64);search.setBordered(false);search.setTextColor(0xfff4e7d1);
+            search=new EditBox(font,leftPos+13,topPos+13,89,11,ArchiveText.of("screen.search"));search.setMaxLength(64);search.setBordered(false);search.setTextColor(0xfff4e7d1);
             search.setValue(previous);search.setResponder(text->{ClientSearch.send(menu.containerId,text);if(ClientPreferences.syncJei)JeiBridge.write.accept(text);});addRenderableWidget(search);if(first&&!previous.isEmpty())ClientSearch.send(menu.containerId,previous);initialized=true;
-            addRenderableWidget(new LegacyGui.Hotspot(leftPos+48,topPos+200,88,12,"End Tracking",true,()->send(2)));
-            addRenderableWidget(new LegacyGui.Hotspot(leftPos+178,topPos+200,14,14,"Refresh network",false,()->send(6)));
-            addRenderableWidget(new LegacyGui.Hotspot(leftPos+158,topPos+200,14,14,"Manifest options",false,()->minecraft.gui.setScreen(new ManifestOptionsScreen(this))));
-            addRenderableWidget(new LegacyGui.Hotspot(leftPos+112,topPos+10,14,14,"Name / quantity",false,()->send(4)));
-            addRenderableWidget(new LegacyGui.Hotspot(leftPos+130,topPos+10,14,14,"Reverse order",false,()->send(5)));
-            addRenderableWidget(new LegacyGui.Hotspot(leftPos+148,topPos+10,14,14,"Synchronize JEI search",false,()->{ClientPreferences.syncJei=!ClientPreferences.syncJei;ClientPreferences.save();}));
+            addRenderableWidget(new LegacyGui.Hotspot(leftPos+48,topPos+200,88,12,ArchiveText.original("text.manifest.endtrackingbutton"),true,()->send(2)));
+            addRenderableWidget(new LegacyGui.Hotspot(leftPos+178,topPos+200,14,14,ArchiveText.of("screen.refresh"),false,()->send(6)));
+            addRenderableWidget(new LegacyGui.Hotspot(leftPos+158,topPos+200,14,14,ArchiveText.of("screen.options"),false,()->minecraft.gui.setScreen(new ManifestOptionsScreen(this))));
+            addRenderableWidget(new LegacyGui.Hotspot(leftPos+112,topPos+10,14,14,ArchiveText.of("screen.sort"),false,()->send(4)));
+            addRenderableWidget(new LegacyGui.Hotspot(leftPos+130,topPos+10,14,14,ArchiveText.of("screen.reverse"),false,()->send(5)));
+            addRenderableWidget(new LegacyGui.Hotspot(leftPos+148,topPos+10,14,14,ArchiveText.of("screen.sync_jei"),false,()->{ClientPreferences.syncJei=!ClientPreferences.syncJei;ClientPreferences.save();}));
         }
         private void send(int id){minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
         @Override protected void containerTick(){super.containerTick();if(shownMode!=menu.mode){clearWidgets();init();}if(ClientPreferences.syncJei){String text=JeiBridge.read.get();if(text!=null&&!text.equals(search.getValue()))search.setValue(text);}}
@@ -100,18 +100,18 @@ public final class LegacyScreens {
         }
         @Override protected void extractLabels(GuiGraphicsExtractor g,int x,int y){}
         @Override public void extractRenderState(GuiGraphicsExtractor g,int x,int y,float p){super.extractRenderState(g,x,y,p);ClientPreferences.lastSearch=search.getValue();}
-        @Override protected void extractTooltip(GuiGraphicsExtractor g,int x,int y){int index=networkSlot(x,y);if(index>=0){hoveredSlot=menu.getSlot(index);if(!hoveredSlot.getItem().isEmpty()){long now=minecraft.level.getGameTime();if(index!=hoverIndex||menu.page!=hoverPage||now-hoverAt>20){LegacyGui.hoverQuery(menu.containerId,menu.page,index);hoverIndex=index;hoverPage=menu.page;hoverAt=now;}var lines=new java.util.ArrayList<Component>();lines.add(hoveredSlot.getItem().getHoverName());lines.add(Component.literal("Total: "+menu.counts[index]));for(var line:menu.locationLines(index))lines.add(Component.literal(line));lines.add(Component.literal(menu.mode==0?"Left: track; right: stop tracking":"Left: stack; right: one"));g.setTooltipForNextFrame(font,lines,java.util.Optional.empty(),x,y);}}else super.extractTooltip(g,x,y);}
+        @Override protected void extractTooltip(GuiGraphicsExtractor g,int x,int y){int index=networkSlot(x,y);if(index>=0){hoveredSlot=menu.getSlot(index);if(!hoveredSlot.getItem().isEmpty()){long now=minecraft.level.getGameTime();if(index!=hoverIndex||menu.page!=hoverPage||now-hoverAt>20){LegacyGui.hoverQuery(menu.containerId,menu.page,index);hoverIndex=index;hoverPage=menu.page;hoverAt=now;}var lines=new java.util.ArrayList<Component>();lines.add(hoveredSlot.getItem().getHoverName());lines.add(ArchiveText.of("screen.total",Long.toString(menu.counts[index])));for(var line:menu.locationLines(index))lines.add(Component.literal(line));lines.add(ArchiveText.of(menu.mode==0?"screen.track_hint":"screen.take_hint"));g.setTooltipForNextFrame(font,lines,java.util.Optional.empty(),x,y);}}else super.extractTooltip(g,x,y);}
         @Override public boolean mouseScrolled(double x,double y,double scrollX,double delta){if(LegacyGui.hit(x,y,leftPos+11,topPos+29,182,163)){LegacyGui.query(menu.containerId,"manifest_scroll",menu.page+(delta>0?-1:1));return true;}return super.mouseScrolled(x,y,scrollX,delta);}
         private void drag(double y){LegacyGui.query(menu.containerId,"manifest_scroll",Math.max(0,Math.min(menu.pages-1,(int)Math.round((y-topPos-35)/150.0*(menu.pages-1)))));}
         @Override public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event,boolean doubleClick){double x=event.x(),y=event.y();int button=event.button();
-            if(search.isMouseOver(x,y)){if(button==1){search.setValue("");setFocused(search);search.setFocused(true);return true;}if(button==0&&event.hasShiftDown()){String text=JeiBridge.read.get();if(text!=null)search.setValue(text);setFocused(search);search.setFocused(true);return true;}}
-            if(button==0&&LegacyGui.hit(x,y,leftPos+178,topPos+29,12,162)){dragging=true;drag(y);return true;}
-            int index=networkSlot(x,y);if(index>=0){minecraft.gameMode.handleContainerInput(menu.containerId,index,button,event.hasShiftDown()?ContainerInput.QUICK_MOVE:ContainerInput.PICKUP,minecraft.player);return true;}
+            if(search.isMouseOver(x,y)){if(button==com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT){search.setValue("");setFocused(search);search.setFocused(true);return true;}if(button==com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT&&event.hasShiftDown()){String text=JeiBridge.read.get();if(text!=null)search.setValue(text);setFocused(search);search.setFocused(true);return true;}}
+            if(button==com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT&&LegacyGui.hit(x,y,leftPos+178,topPos+29,12,162)){dragging=true;drag(y);return true;}
+            int index=networkSlot(x,y);if(index>=0){minecraft.gameMode.handleContainerInput(menu.containerId,index,button==com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT?0:button==com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT?1:button,event.hasShiftDown()?ContainerInput.QUICK_MOVE:ContainerInput.PICKUP,minecraft.player);return true;}
             return super.mouseClicked(event,doubleClick);
         }
-        @Override public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event,double dx,double dy){double x=event.x(),y=event.y();int button=event.button();if(dragging&&button==0){drag(y);return true;}return super.mouseDragged(event,dx,dy);}
+        @Override public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event,double dx,double dy){double x=event.x(),y=event.y();int button=event.button();if(dragging&&button==com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT){drag(y);return true;}return super.mouseDragged(event,dx,dy);}
         @Override public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event){dragging=false;return super.mouseReleased(event);}
-        @Override public boolean keyPressed(net.minecraft.client.input.KeyEvent event){int key=event.key();int delta=switch(key){case 265->-1;case 264->1;case 266->-27;case 267->27;default->0;};if(search.isFocused()&&key!=256){if(search.keyPressed(event))return true;if(delta==0)return false;}if(delta!=0){LegacyGui.query(menu.containerId,"manifest_scroll",menu.page+delta);return true;}return super.keyPressed(event);}
+        @Override public boolean keyPressed(net.minecraft.client.input.KeyEvent event){int key=event.key();int delta=switch(key){case com.mojang.blaze3d.platform.InputConstants.KEY_UP->-1;case com.mojang.blaze3d.platform.InputConstants.KEY_DOWN->1;case com.mojang.blaze3d.platform.InputConstants.KEY_PAGEUP->-27;case com.mojang.blaze3d.platform.InputConstants.KEY_PAGEDOWN->27;default->0;};if(search.isFocused()&&!event.isEscape()){if(search.keyPressed(event))return true;if(delta==0)return false;}if(delta!=0){LegacyGui.query(menu.containerId,"manifest_scroll",menu.page+delta);return true;}return super.keyPressed(event);}
         @Override public void removed(){super.removed();if(ClientPreferences.syncJei&&storedJei!=null&&!storedJei.isEmpty())JeiBridge.write.accept(storedJei);}
     }
     public static class Crafting extends AbstractContainerScreen<PersistentCraftingMenu>{
@@ -128,7 +128,7 @@ public final class LegacyScreens {
     }
     public static class Charm extends AbstractContainerScreen<DevouringCharmMenu>{
         public Charm(DevouringCharmMenu menu,Inventory inv,Component title){super(menu,inv,title,181,300);}
-        @Override protected void init(){super.init();addRenderableWidget(new LegacyGui.Hotspot(leftPos,topPos+60,25,15,"Flip charm",false,()->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0)));}
+        @Override protected void init(){super.init();addRenderableWidget(new LegacyGui.Hotspot(leftPos,topPos+60,25,15,ArchiveText.original("tooltip.devouringcharm.flip"),false,()->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0)));}
         @Override public void extractBackground(GuiGraphicsExtractor g,int x,int y,float p){super.extractBackground(g,x,y,p);LegacyGui.blit(g,"devouring_charm",leftPos+25,topPos+58,menu.flipped==0?0:126,menu.flipped==0?0:127,130,129);LegacyGui.blit(g,"devouring_charm",leftPos,topPos+60,231,0,25,15);LegacyGui.blit(g,"player_inv",leftPos,topPos+151,0,0,181,101);}
         @Override protected void extractLabels(GuiGraphicsExtractor g,int x,int y){}
         @Override public void extractRenderState(GuiGraphicsExtractor g,int x,int y,float p){super.extractRenderState(g,x,y,p);}

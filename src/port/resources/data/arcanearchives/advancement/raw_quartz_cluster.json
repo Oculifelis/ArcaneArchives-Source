@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "arcanearchives:raw_quartz_cluster"
+    }
+  ],
   "display": {
     "icon": {
       "id": "arcanearchives:raw_quartz_cluster"

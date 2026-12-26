@@ -13,15 +13,18 @@ public final class SocketMenu extends AbstractContainerMenu {
     private final ItemStack socket;
     private final Level level;
     public final SimpleContainer gem;
-    private record Link(WeakReference<ItemStack> parent,WeakReference<Level> level){}
+    /** The slot is null for a gem read outside a window. Otherwise the link only counts while that slot holds the gem. */
+    private record Link(WeakReference<ItemStack> parent,WeakReference<Level> level,WeakReference<SimpleContainer> slot){
+        boolean holds(ItemStack gem){if(slot==null)return true;var open=slot.get();return open!=null&&open.getItem(0)==gem;}
+    }
     private static final Map<ItemStack,Link> PARENTS=Collections.synchronizedMap(new WeakHashMap<>());
     public SocketMenu(int id,Inventory inv){this(id,inv,ItemStack.EMPTY);}
     public SocketMenu(int id,Inventory inv,ItemStack socket){
         super(AA.SOCKET_MENU.get(),id);this.socket=socket;level=inv.player.level();
         gem=new SimpleContainer(1){@Override public void setChanged(){super.setChanged();save();}};
-        if(!socket.isEmpty())gem.setItem(0,readGem(socket,inv.player));
+        if(!socket.isEmpty())gem.setItem(0,readGem(socket,inv.player,gem));
         addSlot(new Slot(gem,0,81,3){
-            @Override public boolean mayPlace(ItemStack s){return s.getItem() instanceof GemItem;}
+            @Override public boolean mayPlace(ItemStack s){return s.getItem() instanceof GemItem&&!unread(SocketMenu.this.socket,level);}
             @Override public int getMaxStackSize(){return 1;}
         });
         for(int r=0;r<3;r++)for(int c=0;c<9;c++)addInventorySlot(inv,c+r*9+9,10+c*18,57+r*18);
@@ -33,29 +36,43 @@ public final class SocketMenu extends AbstractContainerMenu {
     }
     private void save(){
         if(socket.isEmpty()||gem==null||level.isClientSide())return;
-        CompoundTag tag=StackData.data(socket);tag.put("SocketGem",StackData.save(gem.getItem(0),level));StackData.data(socket,tag);
+        store(socket,gem.getItem(0),level);
     }
-    public static ItemStack readGem(ItemStack socket,Player p){
+    /** An unchanged gem leaves the socket alone, so nothing is sent to the client. */
+    private static void store(ItemStack socket,ItemStack gem,Level level){
+        CompoundTag tag=StackData.data(socket),saved=StackData.save(gem,level);
+        if(saved.equals(tag.get("SocketGem"))||gem.isEmpty()&&unread(socket,level))return;
+        tag.put("SocketGem",saved);StackData.data(socket,tag);
+    }
+    /** The socket holds a gem this game cannot read. It stays there. */
+    private static boolean unread(ItemStack socket,Level level){
+        if(socket.isEmpty())return false;
+        var saved=StackData.data(socket).getCompoundOrEmpty("SocketGem");return !UnreadStacks.id(saved).isEmpty()&&StackData.load(saved,level).isEmpty();
+    }
+    public static ItemStack readGem(ItemStack socket,Player p){return readGem(socket,p,null);}
+    private static ItemStack readGem(ItemStack socket,Player p,SimpleContainer slot){
         CompoundTag tag=StackData.data(socket);
         ItemStack gem=StackData.load(tag.getCompoundOrEmpty("SocketGem"),p.level());
-        if(!gem.isEmpty())PARENTS.put(gem,new Link(new WeakReference<>(socket),new WeakReference<>(p.level())));
+        if(!gem.isEmpty())PARENTS.put(gem,new Link(new WeakReference<>(socket),new WeakReference<>(p.level()),slot==null?null:new WeakReference<>(slot)));
         return gem;
     }
     public static ItemStack equippedGem(ItemStack socket,Player player){
         return player.containerMenu instanceof SocketMenu menu&&menu.socket==socket?menu.gem.getItem(0):readGem(socket,player);
     }
+    /** A gem taken out of its socket is no longer saved to it, and an emptied socket is never filled again from here. */
     public static void saveGemToParent(ItemStack gem){
-        var ref=PARENTS.get(gem);ItemStack parent=ref==null?null:ref.parent().get();Level level=ref==null?null:ref.level().get();if(parent==null||level==null)return;
-        CompoundTag tag=StackData.data(parent);tag.put("SocketGem",StackData.save(gem,level));StackData.data(parent,tag);
+        var ref=PARENTS.get(gem);if(ref!=null&&!ref.holds(gem)){PARENTS.remove(gem);return;}
+        ItemStack parent=ref==null?null:ref.parent().get();Level level=ref==null?null:ref.level().get();if(parent==null||level==null||StackData.data(parent).getCompoundOrEmpty("SocketGem").isEmpty())return;
+        store(parent,gem,level);
     }
     @Override public void removed(Player p){save();super.removed(p);}
     @Override public void broadcastChanges(){
         if(!socket.isEmpty()){
             Player player=((Inventory)slots.get(1).container).player;
-            if(!player.level().isClientSide()){CompoundTag tag=StackData.data(socket);tag.put("SocketGem",StackData.save(gem.getItem(0),player.level()));StackData.data(socket,tag);}
+            if(!player.level().isClientSide())store(socket,gem.getItem(0),player.level());
         }super.broadcastChanges();
     }
-    public static void open(ServerPlayer p,ItemStack s){p.openMenu(new SimpleMenuProvider((id,inv,player)->new SocketMenu(id,inv,s),Component.literal("Gem Socket")));}
+    public static void open(ServerPlayer p,ItemStack s){p.openMenu(new SimpleMenuProvider((id,inv,player)->new SocketMenu(id,inv,s),ArchiveText.item("gemsocket")));}
     @Override public boolean stillValid(Player p){
         if(socket.isEmpty())return true;
         for(int i=0;i<36;i++)if(p.getInventory().getItem(i)==socket)return true;

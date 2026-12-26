@@ -27,19 +27,19 @@ public final class ArchiveJeiPlugin implements IModPlugin {
     public static final RecipeType<GemcutterRecipes.Recipe> GCT=RecipeType.create(AA.ID,"gemcutting",GemcutterRecipes.Recipe.class);
     public static final RecipeType<GemcutterRecipes.Recipe> RESONANCE=RecipeType.create(AA.ID,"resonance",GemcutterRecipes.Recipe.class);
     @Override public Identifier getPluginUid(){return AA.id("jei");}
-    @Override public void registerCategories(IRecipeCategoryRegistration registration){var helper=registration.getJeiHelpers().getGuiHelper();registration.addRecipeCategories(new Category(helper,false),new Category(helper,true));}
-    @Override public void registerRecipes(IRecipeRegistration registration){
-        registered=ArchiveRecipes.client();registration.addRecipes(GCT,registered);
+    @Override public void registerCategories(IRecipeCategoryRegistration registration){if(!com.aranaira.arcanearchives.ArchiveModules.JEI)return;var helper=registration.getJeiHelpers().getGuiHelper();registration.addRecipeCategories(new Category(helper,false));if(ArchiveModules.RESONATOR)registration.addRecipeCategories(new Category(helper,true));}
+    @Override public void registerRecipes(IRecipeRegistration registration){if(!com.aranaira.arcanearchives.ArchiveModules.JEI)return;
+        registered=ArchiveRecipes.client();registration.addRecipes(GCT,registered);if(!ArchiveModules.RESONATOR)return;
         registration.addRecipes(RESONANCE,List.of(new GemcutterRecipes.Recipe("resonance","raw_quartz_cluster",1,false,List.of(new GemcutterRecipes.Requirement("arcanearchives:radiant_resonator",false,1)))));
-        registration.addItemStackInfo(new ItemStack(AA.item("radiant_resonator")),Component.literal("Grows Raw Radiant Quartz while the network owner is online. Default: 6,000 ticks. See the world's server configuration."));
+        registration.addItemStackInfo(new ItemStack(AA.item("radiant_resonator")),ArchiveText.of("jei.resonator",ArchiveConfig.RESONATOR_TICKS.getDefault()));
     }
-    @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration registration){
+    @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration registration){if(!com.aranaira.arcanearchives.ArchiveModules.JEI)return;
         registration.addRecipeCatalyst(new ItemStack(AA.item("gemcutters_table")),GCT);
-        registration.addRecipeCatalyst(new ItemStack(AA.item("radiant_resonator")),RESONANCE);
+        if(ArchiveModules.RESONATOR)registration.addRecipeCatalyst(new ItemStack(AA.item("radiant_resonator")),RESONANCE);
         registration.addRecipeCatalyst(new ItemStack(AA.item("radiant_crafting_table")),RecipeTypes.CRAFTING);
     }
-    @Override public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration){registration.addRecipeTransferHandler(new Transfer(registration.getTransferHelper()),GCT);registration.addRecipeTransferHandler(PersistentCraftingMenu.class,AA.CRAFTING_MENU.get(),RecipeTypes.CRAFTING,1,9,10,36);}
-    @Override public void registerGuiHandlers(IGuiHandlerRegistration registration){
+    @Override public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration){if(!com.aranaira.arcanearchives.ArchiveModules.JEI)return;registration.addRecipeTransferHandler(new Transfer(registration.getTransferHelper()),GCT);registration.addRecipeTransferHandler(PersistentCraftingMenu.class,AA.CRAFTING_MENU.get(),RecipeTypes.CRAFTING,1,9,10,36);}
+    @Override public void registerGuiHandlers(IGuiHandlerRegistration registration){if(!com.aranaira.arcanearchives.ArchiveModules.JEI)return;
         registration.addGuiContainerHandler(ArchiveClient.ManifestScreen.class,new IGuiContainerHandler<ArchiveClient.ManifestScreen>(){
             @Override public List<Rect2i> getGuiExtraAreas(ArchiveClient.ManifestScreen screen){return List.of();}
         });
@@ -47,8 +47,8 @@ public final class ArchiveJeiPlugin implements IModPlugin {
             @Override public List<Rect2i> getGuiExtraAreas(ArchiveClient.StorageScreen screen){return List.of();}
         });
     }
-    @Override public void onRuntimeAvailable(IJeiRuntime runtime){
-        if(!ArchiveLegacyConfig.arsenal())runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,GemItem.DEFINITIONS.keySet().stream().map(name->new ItemStack(AA.item(name))).toList());
+    @Override public void onRuntimeAvailable(IJeiRuntime runtime){if(!com.aranaira.arcanearchives.ArchiveModules.JEI)return;
+        if(ArchiveModules.ARSENAL&&!ArchiveLegacyConfig.arsenal())runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,GemDefinitions.ALL.keySet().stream().map(name->new ItemStack(AA.item(name))).toList());
         ViewMessages.recipes=(oldRecipes,newRecipes)->{runtime.getRecipeManager().hideRecipes(GCT,oldRecipes);runtime.getRecipeManager().addRecipes(GCT,newRecipes);runtime.getRecipeManager().unhideRecipes(GCT,newRecipes);};
         if(registered!=ArchiveRecipes.client())ViewMessages.recipes.accept(registered,ArchiveRecipes.client());
         JeiBridge.read=runtime.getIngredientFilter()::getFilterText;JeiBridge.write=runtime.getIngredientFilter()::setFilterText;
@@ -61,7 +61,7 @@ public final class ArchiveJeiPlugin implements IModPlugin {
         private final IGuiHelper helper;private final boolean resonance;
         Category(IGuiHelper helper,boolean resonance){this.helper=helper;this.resonance=resonance;}
         @Override public RecipeType<GemcutterRecipes.Recipe> getRecipeType(){return resonance?RESONANCE:GCT;}
-        @Override public Component getTitle(){return Component.literal(resonance?"Radiant Resonance":"Gemcutter's Table");}
+        @Override public Component getTitle(){return resonance?ArchiveText.of("jei.resonance"):AA.block("gemcutters_table").getName();}
         @Override public int getWidth(){return 164;}
         @Override public int getHeight(){return 82;}
         @Override public IDrawable getIcon(){return helper.createDrawableItemStack(new ItemStack(AA.item(resonance?"radiant_resonator":"gemcutters_table")));}

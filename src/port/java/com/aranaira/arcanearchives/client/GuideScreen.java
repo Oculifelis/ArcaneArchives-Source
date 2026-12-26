@@ -1,5 +1,6 @@
 package com.aranaira.arcanearchives.client;
 
+import com.aranaira.arcanearchives.*;
 import com.aranaira.arcanearchives.AA;
 import com.aranaira.arcanearchives.ArchiveLegacyConfig;
 import com.google.gson.*;
@@ -25,7 +26,7 @@ public final class GuideScreen extends ScaledScreen {
     private EditBox search;
     public GuideScreen(){super(Component.translatable("arcanearchives.book.name"),524,328);load();}
     public static void open(){
-        try{
+        if(com.aranaira.arcanearchives.ArchiveModules.PATCHOULI)try{
             Class<?> apiClass=Class.forName("vazkii.patchouli.api.PatchouliAPI");Object api=apiClass.getMethod("get").invoke(null);
             Class<?> contract=Class.forName("vazkii.patchouli.api.PatchouliAPI$IPatchouliAPI");
             if(!((Boolean)contract.getMethod("isStub").invoke(api))){contract.getMethod("openBookGUI",AA.id("arcarc_guide").getClass()).invoke(api,AA.id("arcarc_guide"));return;}
@@ -42,22 +43,22 @@ public final class GuideScreen extends ScaledScreen {
         }catch(Exception failure){System.getLogger("ArcaneArchives").log(System.Logger.Level.ERROR,"Could not load guide",failure);}
         if(!entries.isEmpty())selected=entries.get(0);
     }
-    private List<JsonObject> filtered(){return entries.stream().filter(e->(ArchiveLegacyConfig.arsenal()||!e.get("category").getAsString().equals("gems"))&&(category.isEmpty()||e.get("category").getAsString().equals(category))&&e.get("name").getAsString().toLowerCase(Locale.ROOT).contains(query.toLowerCase(Locale.ROOT))).toList();}
+    private List<JsonObject> filtered(){return entries.stream().filter(e->(ArchiveLegacyConfig.arsenal()||!e.get("category").getAsString().equals("gems"))&&(e.get("category").getAsString().equals("concepts")||!ArchiveModules.omitted(e.get("icon").getAsString()))&&(category.isEmpty()||e.get("category").getAsString().equals(category))&&e.get("name").getAsString().toLowerCase(Locale.ROOT).contains(query.toLowerCase(Locale.ROOT))).toList();}
     @Override protected void init(){
         int left=(canvasWidth()-520)/2,top=(canvasHeight()-324)/2;entryButtons.clear();
         String[] categories={"","blocks","items","gems","concepts"};
         for(int i=0;i<categories.length;i++){
-            final String name=categories[i];addRenderableWidget(Button.builder(Component.literal(name.isEmpty()?"All":name),b->{category=name;indexPage=0;updateList();}).bounds(left+12+i*99,top+30,95,20).build());
+            final String name=categories[i];addRenderableWidget(Button.builder(ArchiveText.of("guide.category."+(name.isEmpty()?"all":name)),b->{category=name;indexPage=0;updateList();}).bounds(left+12+i*99,top+30,95,20).build());
         }
-        search=new EditBox(font,left+12,top+61,158,18,Component.literal("Search guide"));search.setValue(query);search.setResponder(text->{query=text;indexPage=0;updateList();});addRenderableWidget(search);
+        search=new EditBox(font,left+12,top+61,158,18,ArchiveText.of("guide.search"));search.setValue(query);search.setResponder(text->{query=text;indexPage=0;updateList();});addRenderableWidget(search);
         for(int i=0;i<10;i++){
             final int n=i;entryButtons.add(addRenderableWidget(Button.builder(Component.empty(),b->{var list=filtered();int at=indexPage*10+n;if(at<list.size()){selected=list.get(at);page=0;section=0;}}).bounds(left+12,top+86+i*19,158,18).build()));
         }
-        addRenderableWidget(Button.builder(Component.literal("< Index"),b->{indexPage=Math.max(0,indexPage-1);updateList();}).bounds(left+12,top+285,76,20).build());
-        addRenderableWidget(Button.builder(Component.literal("Index >"),b->{if((indexPage+1)*10<filtered().size())indexPage++;updateList();}).bounds(left+94,top+285,76,20).build());
-        addRenderableWidget(Button.builder(Component.literal("< Page"),b->{if(page>0)page--;else if(section>0){section--;page=0;page=lastPage();}}).bounds(left+190,top+285,90,20).build());
-        addRenderableWidget(Button.builder(Component.literal("Page >"),b->{if(page<lastPage())page++;else if(selected!=null&&section+1<selected.getAsJsonArray("pages").size()){section++;page=0;}}).bounds(left+290,top+285,90,20).build());
-        addRenderableWidget(Button.builder(Component.literal("Done"),b->onClose()).bounds(left+408,top+285,98,20).build());updateList();
+        addRenderableWidget(Button.builder(ArchiveText.of("guide.index_back"),b->{indexPage=Math.max(0,indexPage-1);updateList();}).bounds(left+12,top+285,76,20).build());
+        addRenderableWidget(Button.builder(ArchiveText.of("guide.index_next"),b->{if((indexPage+1)*10<filtered().size())indexPage++;updateList();}).bounds(left+94,top+285,76,20).build());
+        addRenderableWidget(Button.builder(ArchiveText.of("guide.page_back"),b->{if(page>0)page--;else if(section>0){section--;page=0;page=lastPage();}}).bounds(left+190,top+285,90,20).build());
+        addRenderableWidget(Button.builder(ArchiveText.of("guide.page_next"),b->{if(page<lastPage())page++;else if(selected!=null&&section+1<selected.getAsJsonArray("pages").size()){section++;page=0;}}).bounds(left+290,top+285,90,20).build());
+        addRenderableWidget(Button.builder(Component.translatable("gui.done"),b->onClose()).bounds(left+408,top+285,98,20).build());updateList();
     }
     private void updateList(){
         var list=filtered();for(int i=0;i<entryButtons.size();i++){int at=indexPage*10+i;var button=entryButtons.get(i);button.visible=at<list.size();if(button.visible)button.setMessage(Component.literal(font.plainSubstrByWidth(list.get(at).get("name").getAsString(),148)));}
@@ -106,5 +107,5 @@ public final class GuideScreen extends ScaledScreen {
         endCanvas(g);
     }
     @Override public boolean isPauseScreen(){return false;}
-    @Override protected boolean canvasMouseClicked(double x,double y,int button){if(button==1&&search.isMouseOver(x,y)){search.setValue("");setFocused(search);search.setFocused(true);return true;}if(button==0&&page==0&&current().has("links")){var links=current().getAsJsonArray("links");int left=(canvasWidth()-520)/2,top=(canvasHeight()-324)/2;for(int i=0;i<links.size();i++)if(LegacyGui.hit(x,y,left+190,top+82+i*18,306,16)){String id=links.get(i).getAsString().replace("arcanearchives:","");for(var entry:entries)if(entry.get("id").getAsString().equals(id)){selected=entry;page=0;section=0;return true;}}}return super.canvasMouseClicked(x,y,button);}
+    @Override protected boolean canvasMouseClicked(double x,double y,int button){if(button==com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT&&search.isMouseOver(x,y)){search.setValue("");setFocused(search);search.setFocused(true);return true;}if(button==com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT&&page==0&&current().has("links")){var links=current().getAsJsonArray("links");int left=(canvasWidth()-520)/2,top=(canvasHeight()-324)/2;for(int i=0;i<links.size();i++)if(LegacyGui.hit(x,y,left+190,top+82+i*18,306,16)){String id=links.get(i).getAsString().replace("arcanearchives:","");for(var entry:entries)if(entry.get("id").getAsString().equals(id)){selected=entry;page=0;section=0;return true;}}}return super.canvasMouseClicked(x,y,button);}
 }

@@ -1,0 +1,40 @@
+{
+  "replace": false,
+  "values": [
+    "arcanearchives:storage_raw_quartz",
+    "arcanearchives:storage_shaped_quartz",
+    "arcanearchives:radiant_chest",
+    {
+      "id": "arcanearchives:radiant_trove",
+      "required": false
+    },
+    "arcanearchives:radiant_crafting_table",
+    "arcanearchives:radiant_lantern",
+    {
+      "id": "arcanearchives:radiant_resonator",
+      "required": false
+    },
+    {
+      "id": "arcanearchives:raw_quartz_cluster",
+      "required": false
+    },
+    "arcanearchives:quartz_sliver",
+    "arcanearchives:gemcutters_table",
+    {
+      "id": "arcanearchives:monitoring_crystal",
+      "required": false
+    },
+    {
+      "id": "arcanearchives:radiant_tank",
+      "required": false
+    },
+    {
+      "id": "arcanearchives:brazier_of_hoarding",
+      "required": false
+    },
+    {
+      "id": "arcanearchives:lectern_manifest",
+      "required": false
+    }
+  ]
+}

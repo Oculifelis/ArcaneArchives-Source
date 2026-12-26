@@ -37,6 +37,7 @@ public class ArchiveBlockEntity extends BlockEntity implements MenuProvider {
     public ItemStack reference = ItemStack.EMPTY;
     public ItemStack displayStack=ItemStack.EMPTY;
     public Direction displayFacing=Direction.NORTH;
+    private final UnreadStacks unreadModules=new UnreadStacks(),unreadReference=new UnreadStacks(),unreadDisplay=new UnreadStacks(),unreadTank=new UnreadStacks();
     public final BulkInventory inventory;
     public final RoutingInventory router=new RoutingInventory(this);
     public final ArchiveTank tank;
@@ -137,11 +138,12 @@ public class ArchiveBlockEntity extends BlockEntity implements MenuProvider {
         tag.putBoolean("SubnetworkOnly",subnetworkOnly);
         tag.putString("GemcutterRecipe",gctRecipe);tag.putString("ChestName",chestName);
         var bookmarks=new ListTag();for(var bookmark:craftingBookmarks)bookmarks.add(bookmark.copy());tag.put("CraftingBookmarks",bookmarks);
-        var modules=new ListTag();for(var module:optionalModules)modules.add(StackData.save(module,registries()));tag.put("OptionalModules",modules);
+        var modules=new ListTag();for(var module:optionalModules)modules.add(saveStack(module));tag.put("OptionalModules",modules);
+        var unread=unreadData();if(!unread.isEmpty())tag.put("Unread",unread);
         tag.putBoolean("Resonating",resonating);
         tag.put("Inventory", inventory.save());
-        tag.put("Reference", StackData.save(reference, registries()));
-        tag.put("DisplayStack",StackData.save(displayStack,registries()));tag.putInt("DisplayFacing",displayFacing.get3DDataValue());
+        tag.put("Reference", saveStack(reference));
+        tag.put("DisplayStack",saveStack(displayStack));tag.putInt("DisplayFacing",displayFacing.get3DDataValue());
         tag.put("Tank", tank.save(registries()));
         return tag;
     }
@@ -153,15 +155,44 @@ public class ArchiveBlockEntity extends BlockEntity implements MenuProvider {
         subnetworkOnly=tag.getBooleanOr("SubnetworkOnly",false);
         gctRecipe=tag.contains("GemcutterRecipe")?tag.getStringOr("GemcutterRecipe",""):"arcanearchives:radiant_dust";chestName=tag.getStringOr("ChestName","");
         var bookmarks=tag.getListOrEmpty("CraftingBookmarks");for(int i=0;i<3;i++)craftingBookmarks[i]=i<bookmarks.size()?bookmarks.getCompoundOrEmpty(i).copy():new CompoundTag();
-        var modules=tag.getListOrEmpty("OptionalModules");for(int i=0;i<3;i++)optionalModules[i]=i<modules.size()?StackData.load(modules.getCompoundOrEmpty(i),registries()):ItemStack.EMPTY;
-        if(modules.isEmpty()&&voiding)optionalModules[0]=new ItemStack(AA.item("devouring_charm"));
-        if(modules.isEmpty()&&locked)optionalModules[voiding?1:0]=new ItemStack(AA.item("radiant_key"));
+        var modules=tag.getListOrEmpty("OptionalModules");var unread=tag.getCompoundOrEmpty("Unread");
+        unreadModules.begin(unread.getListOrEmpty("Modules"));
+        for(int i=0;i<3;i++)optionalModules[i]=unreadModules.load(i<modules.size()?modules.getCompoundOrEmpty(i):new CompoundTag(),this::loadStack,ItemStack::isEmpty);
+        if(modules.isEmpty()&&voiding)optionalModules[0]=oldModule("devouring_charm");
+        if(modules.isEmpty()&&locked)optionalModules[voiding?1:0]=oldModule("radiant_key");
+        // Both follow the fitted modules. A charm or key that is switched off stops working until it is back.
+        voiding=fitted("devouring_charm");locked=fitted("radiant_key");
         resonating=tag.getBooleanOr("Resonating",false);
-        reference = StackData.load(tag.getCompoundOrEmpty("Reference"), registries());
-        displayStack=StackData.load(tag.getCompoundOrEmpty("DisplayStack"),registries());displayFacing=Direction.from3DDataValue(tag.getIntOr("DisplayFacing",0));
+        unreadReference.begin(unread.getListOrEmpty("Reference"));reference=unreadReference.load(tag.getCompoundOrEmpty("Reference"),this::loadStack,ItemStack::isEmpty);
+        unreadDisplay.begin(unread.getListOrEmpty("Display"));displayStack=unreadDisplay.load(tag.getCompoundOrEmpty("DisplayStack"),this::loadStack,ItemStack::isEmpty);displayFacing=Direction.from3DDataValue(tag.getIntOr("DisplayFacing",0));
         inventory.load(tag.getCompoundOrEmpty("Inventory"));
-        tank.load(tag.getCompoundOrEmpty("Tank"),registries());
+        if(unread.contains("Reference")&&!locked&&inventory.getStackInSlot(0).isEmpty())reference=ItemStack.EMPTY;
+        
+        unreadTank.begin(unread.getListOrEmpty("Tank"));unreadTank.load(tag.getCompoundOrEmpty("Tank"),this::loadFluid,FluidStack::isEmpty);
     }
+    private ItemStack loadStack(CompoundTag saved){return StackData.load(saved,registries());}
+    private CompoundTag saveStack(ItemStack stack){return StackData.save(stack,registries());}
+    private FluidStack loadFluid(CompoundTag saved){tank.load(saved,registries());if(tank.getFluid().isEmpty())UnreadStacks.report(saved,"");return tank.getFluid();}
+    private boolean fitted(String name){for(var module:optionalModules)if(module.is(AA.item(name)))return true;return false;}
+    /** Early saves stored only the two flags. */
+    private ItemStack oldModule(String name){
+        var stack=AA.stack(name);
+        if(stack.isEmpty()){var saved=new CompoundTag();saved.putString("id",AA.ID+":"+name);saved.putInt("count",1);saved.putByte("Count",(byte)1);unreadModules.keep(saved);}
+        return stack;
+    }
+    private CompoundTag unreadData(){
+        var data=new CompoundTag();
+        unreadModules.save(data,"Modules");unreadReference.save(data,"Reference");unreadDisplay.save(data,"Display");unreadTank.save(data,"Tank");
+        return data;
+    }
+    /** What a broken block still has to carry when it held something unreadable. Null for every other block. */
+    public CompoundTag unreadCarry(){
+        var data=unreadData();var slots=new CompoundTag();inventory.unread.save(slots,"Unread");
+        if(data.isEmpty()&&slots.isEmpty())return null;
+        var carry=new CompoundTag();carry.put("Unread",data);carry.put("Inventory",slots);carry.putInt("DisplayFacing",displayFacing.get3DDataValue());return carry;
+    }
+    /** Clients have no use for data they cannot read. */
+    private static CompoundTag shown(CompoundTag tag){tag.remove("Unread");tag.getCompoundOrEmpty("Inventory").remove("Unread");return tag;}
     @Override protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput out) {
         super.saveAdditional(out); out.store("Archive",CompoundTag.CODEC,writeData(new CompoundTag()));
     }
@@ -169,8 +200,9 @@ public class ArchiveBlockEntity extends BlockEntity implements MenuProvider {
         super.loadAdditional(input); loadRegistries=input.lookup(); readData(input.read("Archive",CompoundTag.CODEC).orElseGet(CompoundTag::new));
     }
     @Override public void preRemoveSideEffects(BlockPos pos,BlockState state){removeContents();super.preRemoveSideEffects(pos,state);}
-    @Override public Component getDisplayName() { return chestName.isBlank()?getBlockState().getBlock().getName():Component.literal(chestName); }
+    @Override public Component getDisplayName() { return chestName.isBlank()?blockName():Component.literal(chestName); }
+    public Component blockName() { return getBlockState().getBlock().getName(); }
     @Override public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket(){return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);}
-    @Override public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries){var tag=new CompoundTag();tag.put("Archive",writeData(new CompoundTag()));return tag;}
+    @Override public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries){var tag=new CompoundTag();tag.put("Archive",shown(writeData(new CompoundTag())));return tag;}
     @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player player) { return new ArchiveMenu(id, inv, this); }
 }

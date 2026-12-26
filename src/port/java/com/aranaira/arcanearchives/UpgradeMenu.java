@@ -30,7 +30,7 @@ public final class UpgradeMenu extends AbstractContainerMenu {
     private boolean hasOptional(String name){for(var s:tile.optionalModules)if(s.is(AA.item(name)))return true;return false;}
     private boolean canPlace(int slot,ItemStack s){if(tile==null)return true;if(slot<3)return slot==tile.upgradeStage&&s.is(AA.item(upgradeName(tile,slot)));return s.is(AA.item("devouring_charm"))&&!hasOptional("devouring_charm")||s.is(AA.item("radiant_key"))&&!hasOptional("radiant_key");}
     private boolean canRemove(int slot){if(tile==null||slot>=3)return true;if(slot!=tile.upgradeStage-1)return false;int multiplier=slot==0?0:slot==1?2:5;return tile.kind().equals("radiant_tank")?tile.tank.getFluidAmount()<=16000*(multiplier+1):tile.inventory.getStackInSlot(0).getCount()<=32768*(multiplier+1);}
-    public static void open(ServerPlayer p,ArchiveBlockEntity tile){if(tile.allowed(p))p.openMenu(new SimpleMenuProvider((id,inv,player)->new UpgradeMenu(id,inv,tile),Component.literal("Storage Upgrades")));}
+    public static void open(ServerPlayer p,ArchiveBlockEntity tile){if(tile.allowed(p))p.openMenu(new SimpleMenuProvider((id,inv,player)->new UpgradeMenu(id,inv,tile),ArchiveText.of("upgrades")));}
     @Override public boolean stillValid(Player p){return tile==null||!tile.isRemoved()&&tile.allowed(p)&&p.distanceToSqr(tile.getBlockPos().getX()+.5,tile.getBlockPos().getY()+.5,tile.getBlockPos().getZ()+.5)<=64;}
     @Override public void clicked(int slot,int button,ContainerInput type,Player p){if(stillValid(p))super.clicked(slot,button,type,p);}
     @Override public ItemStack quickMoveStack(Player p,int index){

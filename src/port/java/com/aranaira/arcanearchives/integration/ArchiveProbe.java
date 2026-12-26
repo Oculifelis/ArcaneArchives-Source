@@ -11,7 +11,7 @@ import net.minecraft.world.level.Level;
 public final class ArchiveProbe {
     public static void enqueue(net.neoforged.fml.event.lifecycle.InterModEnqueueEvent event){
         ArchiveLegacyConfig.guideFlag();
-        if(net.neoforged.fml.ModList.get().isLoaded("theoneprobe"))net.neoforged.fml.InterModComms.sendTo("theoneprobe","getTheOneProbe",()->(Function<Object,Void>)ArchiveProbe::register);
+        if(com.aranaira.arcanearchives.ArchiveModules.THEONEPROBE&&net.neoforged.fml.ModList.get().isLoaded("theoneprobe"))net.neoforged.fml.InterModComms.sendTo("theoneprobe","getTheOneProbe",()->(Function<Object,Void>)ArchiveProbe::register);
     }
     private static Void register(Object top){
         try{

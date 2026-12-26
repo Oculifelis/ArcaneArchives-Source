@@ -11,7 +11,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 /** Dispensers choose fill/place from the target, retaining the user's selected mode. */
 public final class ArchiveDispenser {
     public static void setup(FMLCommonSetupEvent event){
-        event.enqueueWork(()->DispenserBlock.registerBehavior(AA.item("radiant_amphora"),(source,stack)->{
+        if(ArchiveModules.AMPHORA)event.enqueueWork(()->DispenserBlock.registerBehavior(AA.item("radiant_amphora"),(source,stack)->{
             var direction=source.state().getValue(DispenserBlock.FACING);
             if(transfer(source.level(),source.pos().relative(direction),stack)){
                 source.level().levelEvent(1000,source.pos(),0);

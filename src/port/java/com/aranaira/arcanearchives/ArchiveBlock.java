@@ -60,24 +60,30 @@ public class ArchiveBlock extends Block implements EntityBlock {
             if(tile instanceof ArchiveBlockEntity archive){var tag=StackData.data(stack);tag.put("ArchiveCarry",archive.writeData(new net.minecraft.nbt.CompoundTag()));StackData.data(stack,tag);}
             return java.util.List.of(stack);
         }
-        return super.getDrops(state,params);
+        var drops=super.getDrops(state,params);
+        // Stacks that could not be read stay with the block until they can be.
+        if(params.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY) instanceof ArchiveBlockEntity archive){
+            var carry=archive.unreadCarry();
+            if(carry!=null)for(var stack:drops)if(stack.is(asItem())){var tag=StackData.data(stack);tag.put("ArchiveCarry",carry);StackData.data(stack,tag);break;}
+        }
+        return drops;
     }
     public InteractionResult interact(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof ArchiveBlockEntity tile)) return InteractionResult.PASS;
         if(name.equals("radiant_chest")&&tile.allowed(player)&&tile.configureChestDisplay(player,hit.getDirection()))return level.isClientSide()?InteractionResult.SUCCESS:InteractionResult.CONSUME;
         if (player.getItemInHand(hand).getItem() instanceof ArchiveItem ai && ai.handlesBlocks()) return InteractionResult.PASS;
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (!tile.allowed(player)) { player.sendSystemMessage(Component.literal("This archive belongs to another network.")); return InteractionResult.CONSUME; }
+        if (!tile.allowed(player)) { player.sendSystemMessage(ArchiveText.of("wrong_network")); return InteractionResult.CONSUME; }
         if(tile.tryUpgrade(player,player.getItemInHand(hand)))return InteractionResult.CONSUME;
         if (name.equals("radiant_tank")) {
             if (archiveFluidInteract(player, hand, tile)) return InteractionResult.CONSUME;
-            player.sendSystemMessage(Component.literal(tile.tank.getFluidAmount() + " / " + tile.tank.getCapacity() + " mB"));
+            player.sendSystemMessage(ArchiveText.of("tank_amount", tile.tank.getFluidAmount(), tile.tank.getCapacity()));
         } else if (name.equals("radiant_trove")) {
             StorageInteractions.deposit(tile,player,hand);
         } else if (name.equals("lectern_manifest")) {
             ManifestMenu.open((ServerPlayer) player, tile);
         } else if (name.equals("radiant_resonator")) {
-            player.sendSystemMessage(Component.literal("Resonance: " + tile.progress + " / "+ArchiveConfig.RESONATOR_TICKS.get()+" ticks"));
+            player.sendSystemMessage(ArchiveText.of("resonance", tile.progress, ArchiveConfig.RESONATOR_TICKS.get()));
         } else if(name.equals("radiant_crafting_table")){
             if(!tile.busy)player.openMenu(new SimpleMenuProvider((id,inv,p)->new PersistentCraftingMenu(id,inv,tile),tile.getDisplayName()));
         } else if(name.equals("brazier_of_hoarding")){

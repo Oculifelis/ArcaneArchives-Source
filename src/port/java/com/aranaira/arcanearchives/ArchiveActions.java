@@ -28,6 +28,7 @@ public final class ArchiveActions {
         }
     }
     public static boolean hasManifest(net.minecraft.world.entity.player.Player player){
+        if(!ArchiveModules.MANIFEST)return false;
         if(!ArchiveConfig.MANIFEST_PRESENCE.get())return true;
         for(int i=0;i<36;i++)if(player.getInventory().getItem(i).is(AA.item("manifest")))return true;
         return player.getOffhandItem().is(AA.item("manifest"));
@@ -37,7 +38,7 @@ public final class ArchiveActions {
         if(action==0&&hasManifest(player)){
             if(player.isShiftKeyDown()){var tag=new net.minecraft.nbt.CompoundTag();tag.putString("Kind","tracking_clear");ArchiveNetwork.view(player,tag);}
             else ManifestMenu.open(player);
-        }else if(action==1){
+        }else if(action==1&&ArchiveLegacyConfig.arsenal()){
             for(var stack:com.aranaira.arcanearchives.integration.CuriosBridge.equipped(player))
                 if(stack.is(AA.item("gemsocket"))){SocketMenu.open(player,stack);return;}
             for(int i=0;i<36;i++){var stack=player.getInventory().getItem(i);if(stack.is(AA.item("gemsocket"))){SocketMenu.open(player,stack);return;}}
