@@ -1,4 +1,5 @@
 {
+  "flag": "arcanearchives:manifest",
   "name": "Manifest",
   "icon": "arcanearchives:manifest",
   "advancement": "arcanearchives:gemcutters_table",

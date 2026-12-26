@@ -1,33 +1,28 @@
 package com.aranaira.arcanearchives;
-
 import net.minecraft.core.registries.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.state.BlockState;
 
+/** A server's own config list replaces the built-in food file. Files added by packs are read before either. */
 public final class MunchstoneFood {
-    private static final java.util.Map<String,Integer> THAUMATURGE = java.util.Map.of(
-            "sapling_greatwood",2,"sapling_silverwood",3,"log_greatwood",4,
-            "log_silverwood",5,"leaves_greatwood",2,"leaves_silverwood",3,
-            "cinderpearl",3,"shimmerleaf",3,"vishroom",3);
     public static int value(BlockState state){
-        var block=BuiltInRegistries.BLOCK.getKey(state.getBlock());
-        // Exact pack entries can override the translated legacy defaults,
-        // including zero to disable one food. Generic vanilla tags follow them.
-        if(block.getNamespace().equals("thaumaturge")&&THAUMATURGE.containsKey(block.getPath())){
-            for(String entry:ArchiveConfig.MUNCHSTONE_FOODS.get()){
-                String[] parts=entry.split(",");
-                if(parts.length==2&&parts[0].trim().equals(block.toString()))
-                    try{return Math.min(1000,Integer.parseInt(parts[1].trim()));}catch(NumberFormatException ignored){}
-            }
-            return THAUMATURGE.get(block.getPath());
+        var own=ArchiveConfig.ownFoods();var added=ArchiveData.packFood(state);
+        if(added!=null){
+            // An exact config entry still overrides a pack's food.
+            var block=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+            for(String entry:own){String[] parts=entry.split(",");if(parts[0].trim().equals(block))return food(parts,added);}
+            return added;
         }
-        for(String entry:ArchiveConfig.MUNCHSTONE_FOODS.get()){
+        if(own.isEmpty()){var base=ArchiveData.baseFood(state);return base==null?0:base;}
+        for(String entry:own){
             String[] parts=entry.split(",");boolean tag=parts[0].startsWith("#");
-            var id=Identifier.tryParse(tag?parts[0].substring(1):parts[0]);if(id==null||parts.length<2)continue;
-            if(tag?state.is(TagKey.create(Registries.BLOCK,id)):id.equals(block))
-                try{return Math.min(1000,Integer.parseInt(parts[1].trim()));}catch(NumberFormatException ignored){}
+            var id=Identifier.tryParse(tag?parts[0].substring(1):parts[0]);if(id==null)continue;
+            if(tag?state.is(TagKey.create(Registries.BLOCK,id)):id.equals(BuiltInRegistries.BLOCK.getKey(state.getBlock())))return food(parts,0);
         }
         return 0;
+    }
+    private static int food(String[] parts,int fallback){
+        try{return Math.min(1000,Integer.parseInt(parts[1].trim()));}catch(NumberFormatException|ArrayIndexOutOfBoundsException bad){return fallback;}
     }
 }

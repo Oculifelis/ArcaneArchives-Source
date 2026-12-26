@@ -7,9 +7,10 @@ import net.minecraft.world.item.ItemStack;
 public final class CraftingBookmarks {
     public static List<ItemStack> grid(PersistentCraftingMenu menu){var items=new ArrayList<ItemStack>();for(int i=0;i<9;i++)items.add(menu.getSlot(i+1).getItem().copy());return items;}
     public static CompoundTag capture(Player p,PersistentCraftingMenu menu){var grid=grid(menu);var match=BookmarkRecipes.find(p,grid,BookmarkRecipes.selected(menu));if(match==null)return new CompoundTag();var tag=new CompoundTag();tag.putString("Recipe",match.id());var list=new ListTag();for(var s:grid)list.add(StackData.save(s.isEmpty()?ItemStack.EMPTY:s.copyWithCount(1),p.level()));tag.put("Grid",list);return tag;}
-    private static List<ItemStack> witness(Player p,CompoundTag tag){var grid=new ArrayList<ItemStack>();var list=tag.getListOrEmpty("Grid");for(int i=0;i<9;i++)grid.add(i<list.size()?StackData.load(list.getCompoundOrEmpty(i),p.level()):ItemStack.EMPTY);return grid;}
+    /** Null when the saved grid names something this game cannot read. The bookmark itself is kept. */
+    private static List<ItemStack> witness(Player p,CompoundTag tag){var grid=new ArrayList<ItemStack>();var list=tag.getListOrEmpty("Grid");for(int i=0;i<9;i++){var stack=i<list.size()?StackData.load(list.getCompoundOrEmpty(i),p.level()):ItemStack.EMPTY;if(i<list.size()&&UnreadStacks.unread(list.getCompoundOrEmpty(i),stack))return null;grid.add(stack);}return grid;}
     private static Plan plan(Player p,PersistentCraftingMenu menu,CompoundTag tag){
-        if(tag.isEmpty())return null;var template=witness(p,tag);var recipe=BookmarkRecipes.find(p,template,tag.getStringOr("Recipe",""));if(recipe==null||!recipe.id().equals(tag.getStringOr("Recipe","")))return null;
+        if(tag.isEmpty())return null;var template=witness(p,tag);if(template==null)return null;var recipe=BookmarkRecipes.find(p,template,tag.getStringOr("Recipe",""));if(recipe==null||!recipe.id().equals(tag.getStringOr("Recipe","")))return null;
         var positions=new ArrayList<Integer>();for(int i=0;i<9;i++)if(!template.get(i).isEmpty())positions.add(i);
         var requirements=new ArrayList<GemcutterRecipes.Requirement>();
         for(var ingredient:recipe.ingredients())requirements.add(new GemcutterRecipes.Requirement("",false,1,ingredient::test,List.of()));
@@ -22,7 +23,7 @@ public final class CraftingBookmarks {
         var assembled=BookmarkRecipes.find(p,actual,recipe.id());if(assembled==null||!assembled.id().equals(recipe.id()))return null;return new Plan(used,assembled,actual);
     }
     private record Plan(int[] used,BookmarkRecipes.Match recipe,List<ItemStack> actual){}
-    public static ItemStack display(Player p,CompoundTag tag){if(tag.isEmpty())return ItemStack.EMPTY;var found=BookmarkRecipes.find(p,witness(p,tag),tag.getStringOr("Recipe",""));return found!=null&&found.id().equals(tag.getStringOr("Recipe",""))?found.result():ItemStack.EMPTY;}
+    public static ItemStack display(Player p,CompoundTag tag){if(tag.isEmpty())return ItemStack.EMPTY;var template=witness(p,tag);if(template==null)return ItemStack.EMPTY;var found=BookmarkRecipes.find(p,template,tag.getStringOr("Recipe",""));return found!=null&&found.id().equals(tag.getStringOr("Recipe",""))?found.result():ItemStack.EMPTY;}
     public static boolean available(Player p,PersistentCraftingMenu menu,CompoundTag tag){return plan(p,menu,tag)!=null;}
     public static boolean craft(Player p,PersistentCraftingMenu menu,CompoundTag tag){
         var plan=plan(p,menu,tag);if(plan==null)return false;

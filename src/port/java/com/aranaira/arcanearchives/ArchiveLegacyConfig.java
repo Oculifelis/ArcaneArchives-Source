@@ -16,12 +16,13 @@ public final class ArchiveLegacyConfig {
         BRAZIER_PICKUP=b.define("brazierPickupSound",true);
         SPEC=b.build();
     }
-    public static boolean arsenal(){return !SPEC.isLoaded()||ARSENAL.get();}
+    public static boolean arsenal(){return ArchiveModules.ARSENAL&&(!SPEC.isLoaded()||ARSENAL.get());}
     public static boolean arsenalItem(net.minecraft.world.item.Item item){return item instanceof GemItem||item==AA.item("gemsocket");}
-    public static void guideFlag(){
+    public static void guideFlag(){if(!com.aranaira.arcanearchives.ArchiveModules.PATCHOULI)return;
         try {
             var api=Class.forName("vazkii.patchouli.api.PatchouliAPI").getMethod("get").invoke(null);
             Class.forName("vazkii.patchouli.api.PatchouliAPI$IPatchouliAPI").getMethod("setConfigFlag",String.class,boolean.class).invoke(api,"arcanearchives:arsenal_enabled",arsenal());
+            for(String group:ArchiveModules.features())Class.forName("vazkii.patchouli.api.PatchouliAPI$IPatchouliAPI").getMethod("setConfigFlag",String.class,boolean.class).invoke(api,"arcanearchives:"+group,ArchiveModules.on(group));
         } catch(ClassNotFoundException absent) { /* Patchouli is optional. */ }
         catch(ReflectiveOperationException failure){throw new IllegalStateException("Could not set Patchouli's Arsenal flag",failure);}
     }

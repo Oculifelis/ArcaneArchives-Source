@@ -12,7 +12,7 @@ public final class CuriosBridge {
     private static boolean reported;
     static{
         Method inventory=null,equipped=null;
-        try{
+        if(com.aranaira.arcanearchives.ArchiveModules.CURIOS)try{
             var api=Class.forName("top.theillusivec4.curios.api.CuriosApi");
             var handler=Class.forName("top.theillusivec4.curios.api.type.capability.ICuriosItemHandler");
             inventory=api.getMethod("getCuriosInventory",LivingEntity.class);

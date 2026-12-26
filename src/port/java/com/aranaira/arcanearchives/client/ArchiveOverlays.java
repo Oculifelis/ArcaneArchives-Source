@@ -48,7 +48,7 @@ public final class ArchiveOverlays {
         }
         if(mc.hitResult instanceof BlockHitResult hit&&mc.level.getBlockEntity(hit.getBlockPos()) instanceof ArchiveBlockEntity tile&&tile.kind().equals("radiant_trove")){
             var stored=tile.inventory.getStackInSlot(0);if(stored.isEmpty())stored=tile.reference;
-            if(!stored.isEmpty()){g.item(stored,x-100,y);g.text(mc.font,stored.getHoverName(),x-80,y-10,0xffffffff,true);g.text(mc.font,"x "+tile.inventory.getStackInSlot(0).getCount(),x-80,y+3,0xffffffff,true);g.text(mc.font,"Upgrades: "+tile.upgradeStage,x-80,y+15,0xffe7be6c,true);}
+            if(!stored.isEmpty()){g.item(stored,x-100,y);g.text(mc.font,stored.getHoverName(),x-80,y-10,0xffffffff,true);g.text(mc.font,"x "+tile.inventory.getStackInSlot(0).getCount(),x-80,y+3,0xffffffff,true);g.text(mc.font,ArchiveText.of("hud.upgrades",tile.upgradeStage),x-80,y+15,0xffe7be6c,true);}
         }
     }
 }

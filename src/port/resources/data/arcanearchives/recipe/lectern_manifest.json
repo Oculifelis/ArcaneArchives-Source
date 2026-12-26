@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "arcanearchives:manifest"
+    },
+    {
+      "type": "neoforge:registered",
+      "value": "arcanearchives:lectern_manifest"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " M ",

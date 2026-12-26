@@ -18,3 +18,9 @@ tools/reference/
 tools/__pycache__/
 **/__pycache__/
 tools/reference/
+
+/tests/generated/
+**/run-data-test/
+**/run-data-client/
+
+/tests/results/

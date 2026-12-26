@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "arcanearchives:devouring_charm"
+    }
+  ],
   "display": {
     "icon": {
       "id": "arcanearchives:devouring_charm"
