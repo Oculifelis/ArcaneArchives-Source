@@ -10,7 +10,7 @@
       "translate": "advancement.arcanearchives.raw_quartz.desc"
     }
   },
-  "parent": "arcanearchives:resonator",
+  "parent": "arcanearchives:root",
   "criteria": {
     "book": {
       "trigger": "minecraft:inventory_changed",

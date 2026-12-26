@@ -1,3 +1,9 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "arcanearchives:gemsocket"
+    }
+  ],
   "size": 1
 }

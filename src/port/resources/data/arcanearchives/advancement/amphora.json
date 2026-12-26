@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "arcanearchives:radiant_amphora"
+    }
+  ],
   "display": {
     "icon": {
       "id": "arcanearchives:radiant_amphora"

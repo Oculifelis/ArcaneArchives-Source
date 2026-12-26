@@ -1,0 +1,49 @@
+{
+  "foods": [
+    {
+      "block": "thaumaturge:sapling_greatwood",
+      "food": 2,
+      "optional": true
+    },
+    {
+      "block": "thaumaturge:sapling_silverwood",
+      "food": 3,
+      "optional": true
+    },
+    {
+      "block": "thaumaturge:log_greatwood",
+      "food": 4,
+      "optional": true
+    },
+    {
+      "block": "thaumaturge:log_silverwood",
+      "food": 5,
+      "optional": true
+    },
+    {
+      "block": "thaumaturge:leaves_greatwood",
+      "food": 2,
+      "optional": true
+    },
+    {
+      "block": "thaumaturge:leaves_silverwood",
+      "food": 3,
+      "optional": true
+    },
+    {
+      "block": "thaumaturge:cinderpearl",
+      "food": 3,
+      "optional": true
+    },
+    {
+      "block": "thaumaturge:shimmerleaf",
+      "food": 3,
+      "optional": true
+    },
+    {
+      "block": "thaumaturge:vishroom",
+      "food": 3,
+      "optional": true
+    }
+  ]
+}

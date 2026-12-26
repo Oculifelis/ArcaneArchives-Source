@@ -16,15 +16,19 @@ public final class BotaniaBridge {
             contract=Class.forName("vazkii.botania.api.block.PetalApothecary");state=Class.forName("vazkii.botania.api.block.PetalApothecary$State");
             getFluid=contract.getMethod("getFluid");setFluid=contract.getMethod("setFluid",state);empty=Enum.valueOf((Class)state,"EMPTY");water=Enum.valueOf((Class)state,"WATER");
         }catch(ClassNotFoundException absent){contract=null;}
-        catch(ReflectiveOperationException failure){throw new IllegalStateException("Unsupported installed Botania Apothecary API",failure);}
+        catch(ReflectiveOperationException|IllegalArgumentException failure){disable(failure);}
     }
-    public static boolean interact(Player player,BlockPos pos){
+    /** An unknown Botania version only loses the shortcut. Logged once. */
+    private static void disable(Exception failure){
+        contract=null;System.getLogger("ArcaneArchives").log(System.Logger.Level.WARNING,"The Rivertear cannot fill Petal Apothecaries with this Botania version",failure);
+    }
+    public static boolean interact(Player player,BlockPos pos){if(!com.aranaira.arcanearchives.ArchiveModules.BOTANIA)return false;
         if(player.level().isClientSide)return false;locate();if(contract==null)return false;
         var tile=player.level().getBlockEntity(pos);if(tile==null||!contract.isInstance(tile))return false;
         boolean river=false;for(int i=0;i<36;i++)if(player.getInventory().getItem(i).is(AA.item("rivertear"))){river=true;break;}
         if(!river)river=GemRules.held(player).stream().anyMatch(s->s.is(AA.item("rivertear")));if(!river)return false;
         try{
             if(getFluid.invoke(tile)!=empty)return false;setFluid.invoke(tile,water);tile.setChanged();var block=tile.getBlockState();player.level().sendBlockUpdated(pos,block,block,3);return true;
-        }catch(ReflectiveOperationException failure){throw new IllegalStateException("Botania Apothecary interaction failed",failure);}
+        }catch(ReflectiveOperationException failure){disable(failure);return false;}
     }
 }

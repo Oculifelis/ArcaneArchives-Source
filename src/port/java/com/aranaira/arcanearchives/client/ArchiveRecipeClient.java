@@ -17,7 +17,8 @@ public final class ArchiveRecipeClient {
     }
     public static void tick(){
         var level=Minecraft.getInstance().level;if(!ready||level==null)return;
-        var recipes=new ArrayList<GemcutterRecipes.Recipe>();for(var tag:pending)recipes.add(ArchiveRecipeCodec.decode(tag,level));
+        var recipes=new ArrayList<GemcutterRecipes.Recipe>();for(var tag:pending)try{recipes.add(ArchiveRecipeCodec.decode(tag,level));}
+            catch(RuntimeException problem){System.getLogger("ArcaneArchives").log(System.Logger.Level.WARNING,"Skipped recipe "+tag.getString("Id")+": "+problem);}
         ready=false;applied=true;pending.clear();ArchiveRecipes.setClient(recipes);
     }
 }

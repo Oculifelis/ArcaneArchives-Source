@@ -16,6 +16,7 @@ import net.neoforged.fml.common.Mod;
 public final class GemEvents {
     @SubscribeEvent public static void tick(PlayerTickEvent.Post event){if(!event.getEntity().level().isClientSide)GemRules.tick(event.getEntity());}
     @SubscribeEvent public static void endTick(ServerTickEvent.Post event){GemRules.finishExperience();}
+    @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event){GemTimers.logout(event.getEntity());}
     @SubscribeEvent public static void damage(LivingIncomingDamageEvent event){
         if(event.getEntity() instanceof Player p&&!p.level().isClientSide){GemRules.incoming(p,event.getSource());if(GemRules.fireProtection(p,event.getSource()))event.setCanceled(true);}
     }

@@ -20,20 +20,28 @@
         "amount": 5
       }
     ],
-    "arcanearchives:raw_quartz_cluster": [
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:lux",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 5
-      }
-    ],
+    "arcanearchives:raw_quartz_cluster": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:raw_quartz_cluster"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        }
+      ]
+    },
     "arcanearchives:shaped_quartz": [
       {
         "aspect": "thaumaturge:praecantatio",
@@ -90,38 +98,54 @@
         "amount": 1
       }
     ],
-    "arcanearchives:manifest": [
-      {
-        "aspect": "thaumaturge:ordo",
-        "amount": 20
-      },
-      {
-        "aspect": "thaumaturge:cognitio",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:fabrico",
-        "amount": 5
-      }
-    ],
-    "arcanearchives:lectern_manifest": [
-      {
-        "aspect": "thaumaturge:ordo",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:cognitio",
-        "amount": 15
-      },
-      {
-        "aspect": "thaumaturge:fabrico",
-        "amount": 8
-      },
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 5
-      }
-    ],
+    "arcanearchives:manifest": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:manifest"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:cognitio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 5
+        }
+      ]
+    },
+    "arcanearchives:lectern_manifest": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:lectern_manifest"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:cognitio",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 8
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        }
+      ]
+    },
     "arcanearchives:radiant_chest": [
       {
         "aspect": "thaumaturge:vacuos",
@@ -136,90 +160,122 @@
         "amount": 5
       }
     ],
-    "arcanearchives:radiant_tank": [
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 20
-      },
-      {
-        "aspect": "thaumaturge:ordo",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:aqua",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 5
-      }
-    ],
-    "arcanearchives:radiant_trove": [
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:ordo",
-        "amount": 20
-      },
-      {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 5
-      }
-    ],
-    "arcanearchives:radiant_resonator": [
-      {
-        "aspect": "thaumaturge:fabrico",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 20
-      },
-      {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 20
-      },
-      {
-        "aspect": "thaumaturge:aqua",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:potentia",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 5
-      }
-    ],
-    "arcanearchives:brazier_of_hoarding": [
-      {
-        "aspect": "thaumaturge:ignis",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:motus",
-        "amount": 20
-      },
-      {
-        "aspect": "thaumaturge:permutatio",
-        "amount": 15
-      },
-      {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 5
-      }
-    ],
+    "arcanearchives:radiant_tank": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:radiant_tank"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        }
+      ]
+    },
+    "arcanearchives:radiant_trove": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:radiant_trove"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        }
+      ]
+    },
+    "arcanearchives:radiant_resonator": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:radiant_resonator"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:fabrico",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        }
+      ]
+    },
+    "arcanearchives:brazier_of_hoarding": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:brazier_of_hoarding"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:permutatio",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        }
+      ]
+    },
     "arcanearchives:radiant_dust": [
       {
         "aspect": "thaumaturge:lux",
@@ -290,38 +346,54 @@
         "amount": 5
       }
     ],
-    "arcanearchives:devouring_charm": [
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 40
-      },
-      {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 5
-      }
-    ],
-    "arcanearchives:monitoring_crystal": [
-      {
-        "aspect": "thaumaturge:sensus",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:ordo",
-        "amount": 15
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:lux",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 5
-      }
-    ],
+    "arcanearchives:devouring_charm": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:devouring_charm"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 40
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 5
+        }
+      ]
+    },
+    "arcanearchives:monitoring_crystal": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:monitoring_crystal"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        }
+      ]
+    },
     "arcanearchives:radiant_crafting_table": [
       {
         "aspect": "thaumaturge:fabrico",
@@ -412,28 +484,36 @@
         "amount": 5
       }
     ],
-    "arcanearchives:radiant_amphora": [
-      {
-        "aspect": "thaumaturge:aqua",
-        "amount": 40
-      },
-      {
-        "aspect": "thaumaturge:motus",
-        "amount": 20
-      },
-      {
-        "aspect": "thaumaturge:permutatio",
-        "amount": 20
-      },
-      {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:terra",
-        "amount": 5
-      }
-    ],
+    "arcanearchives:radiant_amphora": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:radiant_amphora"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 40
+        },
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:permutatio",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        }
+      ]
+    },
     "arcanearchives:scepter_revelation": [
       {
         "aspect": "thaumaturge:cognitio",
@@ -462,24 +542,32 @@
         "amount": 10
       }
     ],
-    "arcanearchives:gemsocket": [
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:bestia",
-        "amount": 5
-      }
-    ],
+    "arcanearchives:gemsocket": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:gemsocket"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        }
+      ]
+    },
     "arcanearchives:radiant_lantern": [
       {
         "aspect": "thaumaturge:lux",
@@ -494,214 +582,384 @@
         "amount": 5
       }
     ],
-    "arcanearchives:slaughtergleam": [
+    "arcanearchives:slaughtergleam": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:slaughtergleam"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 30
+        }
+      ]
+    },
+    "arcanearchives:murdergleam": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:murdergleam"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 30
+        }
+      ]
+    },
+    "arcanearchives:agegleam": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:agegleam"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 30
+        }
+      ]
+    },
+    "arcanearchives:cleansegleam": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:cleansegleam"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 30
+        }
+      ]
+    },
+    "arcanearchives:switchgleam": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:switchgleam"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 30
+        }
+      ]
+    },
+    "arcanearchives:salvegleam": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:salvegleam"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 30
+        }
+      ]
+    },
+    "arcanearchives:orderstone": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:orderstone"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 30
+        }
+      ]
+    },
+    "arcanearchives:munchstone": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:munchstone"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 30
+        }
+      ]
+    },
+    "arcanearchives:mindspindle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:mindspindle"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:cognitio",
+          "amount": 30
+        }
+      ]
+    },
+    "arcanearchives:elixirspindle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:elixirspindle"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:alkimia",
+          "amount": 30
+        }
+      ]
+    },
+    "arcanearchives:mountaintear": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:mountaintear"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 30
+        }
+      ]
+    },
+    "arcanearchives:rivertear": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:rivertear"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 30
+        }
+      ]
+    },
+    "arcanearchives:parchtear": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:parchtear"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 30
+        }
+      ]
+    },
+    "arcanearchives:phoenixway": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:phoenixway"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 30
+        }
+      ]
+    },
+    "arcanearchives:stormway": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:stormway"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 30
+        }
+      ]
+    },
+    "arcanearchives:tome_arcana": [
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 20
+      },
       {
         "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 30
-      }
-    ],
-    "arcanearchives:murdergleam": [
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:mortuus",
-        "amount": 30
-      }
-    ],
-    "arcanearchives:agegleam": [
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:bestia",
-        "amount": 30
-      }
-    ],
-    "arcanearchives:cleansegleam": [
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 30
-      }
-    ],
-    "arcanearchives:switchgleam": [
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 30
-      }
-    ],
-    "arcanearchives:salvegleam": [
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 30
-      }
-    ],
-    "arcanearchives:orderstone": [
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 30
+        "amount": 10
       },
       {
         "aspect": "thaumaturge:ordo",
-        "amount": 30
+        "amount": 10
       }
     ],
-    "arcanearchives:munchstone": [
+    "arcanearchives:radiant_key": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "arcanearchives:radiant_key"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:vinculum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 5
+        }
+      ]
+    },
+    "arcanearchives:debugorb": [
       {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:perditio",
-        "amount": 30
-      }
-    ],
-    "arcanearchives:mindspindle": [
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 30
+        "aspect": "thaumaturge:sensus",
+        "amount": 20
       },
       {
         "aspect": "thaumaturge:cognitio",
-        "amount": 30
-      }
-    ],
-    "arcanearchives:elixirspindle": [
+        "amount": 10
+      },
       {
         "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:alkimia",
-        "amount": 30
-      }
-    ],
-    "arcanearchives:mountaintear": [
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:ignis",
-        "amount": 30
-      }
-    ],
-    "arcanearchives:rivertear": [
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:aqua",
-        "amount": 30
-      }
-    ],
-    "arcanearchives:parchtear": [
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 30
-      }
-    ],
-    "arcanearchives:phoenixway": [
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:ignis",
-        "amount": 30
-      }
-    ],
-    "arcanearchives:stormway": [
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:potentia",
-        "amount": 30
+        "amount": 10
       }
     ]
   }

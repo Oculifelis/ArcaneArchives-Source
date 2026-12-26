@@ -12,7 +12,7 @@ public final class ThaumaturgeEvents {
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
     public static void rightClick(PlayerInteractEvent.RightClickBlock event) {
         if (!event.getLevel().isClientSide() && event.getUseBlock() != TriState.FALSE
-                && ModList.get().isLoaded("thaumaturge")) {
+                && com.aranaira.arcanearchives.ArchiveModules.THAUMATURGE && ModList.get().isLoaded("thaumaturge")) {
             ThaumaturgeBridge.interact(event.getEntity(), event.getPos());
         }
     }

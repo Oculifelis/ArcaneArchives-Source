@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "arcanearchives:manifest"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "arcanearchives:lectern_manifest"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " M ",

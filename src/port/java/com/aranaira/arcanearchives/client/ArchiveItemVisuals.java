@@ -23,9 +23,9 @@ public final class ArchiveItemVisuals{
         return fluid==net.minecraft.world.level.material.Fluids.EMPTY?0xffffffff:IClientFluidTypeExtensions.of(fluid).getTintColor(new FluidStack(fluid,1000));
     }
     public static void register(){
-        for(String name:GemItem.DEFINITIONS.keySet())for(String kind:java.util.List.of("dun","colourblind"))
+        if(ArchiveModules.ARSENAL)for(String name:GemDefinitions.ALL.keySet())for(String kind:java.util.List.of("dun","colourblind"))
             ItemProperties.register(AA.item(name),AA.id(kind),(stack,level,owner,seed)->state(kind,stack)?1:0);
-        for(String kind:java.util.List.of("linked","empty_mode"))
+        if(ArchiveModules.AMPHORA)for(String kind:java.util.List.of("linked","empty_mode"))
             ItemProperties.register(AA.item("radiant_amphora"),AA.id(kind),(stack,level,owner,seed)->state(kind,stack)?1:0);
     }
 }

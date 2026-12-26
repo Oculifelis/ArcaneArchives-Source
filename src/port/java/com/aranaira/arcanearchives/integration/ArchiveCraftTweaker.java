@@ -18,13 +18,13 @@ public final class ArchiveCraftTweaker {
         boolean undone;
         void undo(){if(!undone){undone=true;ArchiveRecipes.undoScript(this);}}
     }
-    @ZenCodeType.Method public static void addRecipe(String name,IItemStack output,IIngredientWithAmount[] inputs){
+    @ZenCodeType.Method public static void addRecipe(String name,IItemStack output,IIngredientWithAmount[] inputs){if(!com.aranaira.arcanearchives.ArchiveModules.CRAFTTWEAKER)return;
         var recipe=recipe(name,output,inputs);CraftTweakerAPI.apply(new Edit("Add Gemcutter recipe "+name,()->ArchiveRecipes.add(recipe,false)));
     }
-    @ZenCodeType.Method public static void replaceRecipe(String name,IItemStack output,IIngredientWithAmount[] inputs){
+    @ZenCodeType.Method public static void replaceRecipe(String name,IItemStack output,IIngredientWithAmount[] inputs){if(!com.aranaira.arcanearchives.ArchiveModules.CRAFTTWEAKER)return;
         var recipe=recipe(name,output,inputs);CraftTweakerAPI.apply(new Edit("Replace Gemcutter recipe "+name,()->ArchiveRecipes.add(recipe,true)));
     }
-    @ZenCodeType.Method public static void removeRecipe(IItemStack output){
+    @ZenCodeType.Method public static void removeRecipe(IItemStack output){if(!com.aranaira.arcanearchives.ArchiveModules.CRAFTTWEAKER)return;
         var stack=output.getInternal().copy();CraftTweakerAPI.apply(new Edit("Remove Gemcutter output "+output.getCommandString(),()->ArchiveRecipes.remove(stack)));
     }
     private static GemcutterRecipes.Recipe recipe(String name,IItemStack output,IIngredientWithAmount[] inputs){

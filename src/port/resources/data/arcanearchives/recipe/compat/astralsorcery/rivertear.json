@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "astralsorcery"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "arcanearchives:rivertear"
     }
   ],
   "type": "astralsorcery:lightwell",

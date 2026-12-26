@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "arcanearchives:radiant_chest",
+    "arcanearchives:radiant_crafting_table",
+    "arcanearchives:gemcutters_table",
+    {
+      "id": "arcanearchives:lectern_manifest",
+      "required": false
+    }
+  ]
+}

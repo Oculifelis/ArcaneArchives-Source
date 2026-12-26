@@ -1,0 +1,95 @@
+{
+  "gems": {
+    "slaughtergleam": {
+      "charge": 30,
+      "upgraded_charge": 150,
+      "recharge": {
+        "item": "minecraft:gold_nugget",
+        "count": 5,
+        "charge_per_item": 12
+      }
+    },
+    "murdergleam": {
+      "charge": 30,
+      "upgraded_charge": 150
+    },
+    "agegleam": {
+      "charge": 30,
+      "upgraded_charge": 150
+    },
+    "cleansegleam": {
+      "charge": 30,
+      "upgraded_charge": 150,
+      "recharge": {
+        "item": "minecraft:milk_bucket",
+        "count": 1,
+        "full": true,
+        "returns": "minecraft:bucket"
+      }
+    },
+    "switchgleam": {
+      "charge": 30,
+      "upgraded_charge": 150
+    },
+    "salvegleam": {
+      "charge": 30,
+      "upgraded_charge": 150
+    },
+    "munchstone": {
+      "charge": 60,
+      "upgraded_charge": 240,
+      "recharge": {
+        "item": "minecraft:bone_meal",
+        "count": 5,
+        "charge_per_item": 12
+      }
+    },
+    "orderstone": {
+      "charge": 100,
+      "upgraded_charge": 400
+    },
+    "mindspindle": {
+      "charge": 800,
+      "upgraded_charge": 3600,
+      "recharge": {
+        "item": "minecraft:book",
+        "count": 1,
+        "full": true
+      }
+    },
+    "elixirspindle": {
+      "charge": 5,
+      "upgraded_charge": 20,
+      "recharge": {
+        "item": "minecraft:nether_wart",
+        "count": 5,
+        "charge_per_item": 1
+      }
+    },
+    "mountaintear": {
+      "charge": 25,
+      "upgraded_charge": 100
+    },
+    "rivertear": {
+      "charge": 25,
+      "upgraded_charge": 100
+    },
+    "parchtear": {
+      "charge": 8000,
+      "upgraded_charge": 27000
+    },
+    "phoenixway": {
+      "charge": 75,
+      "upgraded_charge": 300,
+      "recharge": {
+        "item": "minecraft:gunpowder",
+        "count": 3,
+        "charge_per_item": 25
+      }
+    },
+    "stormway": {
+      "charge": 30,
+      "upgraded_charge": 150
+    }
+  }
+}

@@ -34,10 +34,13 @@ public final class AA {
         for (String name : List.of("storage_raw_quartz","storage_shaped_quartz","radiant_chest","radiant_trove",
                 "radiant_crafting_table","radiant_lantern","radiant_resonator","raw_quartz_cluster","quartz_sliver",
                 "gemcutters_table","monitoring_crystal","radiant_tank","brazier_of_hoarding","lectern_manifest")) {
+            if (!ArchiveModules.has(name)) continue;
             Supplier<Block> block = BLOCKS.register(name, () -> {
-                BlockBehaviour.Properties p = BlockBehaviour.Properties.of().strength(2.0f).noOcclusion()
+                BlockBehaviour.Properties p = BlockBehaviour.Properties.of().strength(2.0f)
                         .sound(SoundType.GLASS).lightLevel(s -> name.equals("radiant_resonator") ? 0 : 15);
-                if (java.util.Set.of("raw_quartz_cluster","brazier_of_hoarding").contains(name) && net.neoforged.fml.ModList.get().isLoaded("thaumaturge")) return com.aranaira.arcanearchives.integration.ThaumaturgeBridge.block(name, name.equals("raw_quartz_cluster") ? p.strength(1.4f).requiresCorrectToolForDrops() : p);
+                // Only the two quartz storage blocks are full cubes. The other models leave gaps.
+                if (!name.startsWith("storage_")) p.noOcclusion();
+                if (java.util.Set.of("raw_quartz_cluster","brazier_of_hoarding").contains(name) && com.aranaira.arcanearchives.ArchiveModules.THAUMATURGE && net.neoforged.fml.ModList.get().isLoaded("thaumaturge")) return com.aranaira.arcanearchives.integration.ThaumaturgeBridge.block(name, name.equals("raw_quartz_cluster") ? p.strength(1.4f).requiresCorrectToolForDrops() : p);
                 if (MACHINES.contains(name)) return new ArchiveBlock(name, p);
                 if (name.equals("raw_quartz_cluster")) return new QuartzCluster(p.strength(1.4f).requiresCorrectToolForDrops());
                 if(name.equals("quartz_sliver")||name.equals("radiant_lantern"))return new DirectionalDecoration(name,p);
@@ -50,28 +53,31 @@ public final class AA {
                 "scepter_revelation","scepter_manipulation","tome_arcana","letter_invitation","letter_resignation",
                 "writ_expulsion","containment_field","matrix_brace","material_interface","radiant_dust",
                 "scintillating_inlay","devouring_charm","gemsocket","radiant_key","debugorb")) {
+            if (!ArchiveModules.has(name)) continue;
             ITEM_MAP.put(name, ITEMS.register(name, () -> new ArchiveItem(name, new Item.Properties()
                     .stacksTo(Set.of("raw_quartz","shaped_quartz","containment_field","matrix_brace",
                             "material_interface","radiant_dust","scintillating_inlay","devouring_charm").contains(name) ? 64 : 1))));
         }
-        for(String name:GemItem.DEFINITIONS.keySet())ITEM_MAP.put(name,ITEMS.register(name,()->new GemItem(name,
+        if(ArchiveModules.ARSENAL)for(String name:GemDefinitions.ALL.keySet())ITEM_MAP.put(name,ITEMS.register(name,()->new GemItem(name,
                 name.equals("mountaintear")?new Item.Properties().stacksTo(1).fireResistant():new Item.Properties().stacksTo(1))));
-        {String name="fake_air";BLOCK_MAP.put(name,BLOCKS.register(name,()->new FleetingAir(BlockBehaviour.Properties.of().strength(-1))));}
+        if(ArchiveModules.ARSENAL){String name="fake_air";BLOCK_MAP.put(name,BLOCKS.register(name,()->new FleetingAir(BlockBehaviour.Properties.of().strength(-1))));}
     }
     public static final Supplier<BlockEntityType<ArchiveBlockEntity>> ARCHIVE = TILES.register("archive", () ->
-            BlockEntityType.Builder.of(ArchiveBlockEntity::new, MACHINES.stream().map(n -> BLOCK_MAP.get(n).get()).toArray(Block[]::new)).build(null));
+            BlockEntityType.Builder.of(ArchiveBlockEntity::new, MACHINES.stream().filter(BLOCK_MAP::containsKey).map(n -> BLOCK_MAP.get(n).get()).toArray(Block[]::new)).build(null));
     public static final Supplier<MenuType<ArchiveMenu>> STORAGE_MENU = MENUS.register("storage", () -> net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create((id,inv,data)->ArchiveMenu.client(id,inv,data.readVarInt())));
-    public static final Supplier<MenuType<ManifestMenu>> MANIFEST_MENU = MENUS.register("manifest", () -> new MenuType<>(ManifestMenu::new, FeatureFlags.DEFAULT_FLAGS));
-    public static final Supplier<MenuType<SocketMenu>> SOCKET_MENU = MENUS.register("socket", () -> new MenuType<>(SocketMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    // A menu or sound is null while its group is off. Nothing that opens one is registered then.
+    public static final Supplier<MenuType<ManifestMenu>> MANIFEST_MENU = !ArchiveModules.MANIFEST ? null : MENUS.register("manifest", () -> new MenuType<>(ManifestMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final Supplier<MenuType<SocketMenu>> SOCKET_MENU = !ArchiveModules.ARSENAL ? null : MENUS.register("socket", () -> new MenuType<>(SocketMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final Supplier<MenuType<PersistentCraftingMenu>> CRAFTING_MENU = MENUS.register("crafting", () -> new MenuType<>(PersistentCraftingMenu::new, FeatureFlags.DEFAULT_FLAGS));
-    public static final Supplier<MenuType<DevouringCharmMenu>> CHARM_MENU = MENUS.register("devouring_charm", () -> new MenuType<>(DevouringCharmMenu::new, FeatureFlags.DEFAULT_FLAGS));
-    public static final Supplier<MenuType<UpgradeMenu>> UPGRADE_MENU = MENUS.register("upgrades", () -> new MenuType<>(UpgradeMenu::new, FeatureFlags.DEFAULT_FLAGS));
-    public static final Supplier<SoundEvent> RESONATOR_COMPLETE=SOUNDS.register("resonator.complete",()->SoundEvent.createVariableRangeEvent(id("resonator.complete")));
-    public static final Supplier<SoundEvent> RESONATOR_LOOP=SOUNDS.register("resonator.loop",()->SoundEvent.createVariableRangeEvent(id("resonator.loop")));
-    public static final Supplier<SoundEvent> BRAZIER_ABSORB=SOUNDS.register("brazier.absorb",()->SoundEvent.createVariableRangeEvent(id("brazier.absorb")));
+    public static final Supplier<MenuType<DevouringCharmMenu>> CHARM_MENU = !ArchiveModules.DEVOURING_CHARM ? null : MENUS.register("devouring_charm", () -> new MenuType<>(DevouringCharmMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final Supplier<MenuType<UpgradeMenu>> UPGRADE_MENU = !ArchiveModules.TROVE_TANK ? null : MENUS.register("upgrades", () -> new MenuType<>(UpgradeMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final Supplier<SoundEvent> RESONATOR_COMPLETE=!ArchiveModules.RESONATOR?null:SOUNDS.register("resonator.complete",()->SoundEvent.createVariableRangeEvent(id("resonator.complete")));
+    public static final Supplier<SoundEvent> RESONATOR_LOOP=!ArchiveModules.RESONATOR?null:SOUNDS.register("resonator.loop",()->SoundEvent.createVariableRangeEvent(id("resonator.loop")));
+    public static final Supplier<SoundEvent> BRAZIER_ABSORB=!ArchiveModules.BRAZIER?null:SOUNDS.register("brazier.absorb",()->SoundEvent.createVariableRangeEvent(id("brazier.absorb")));
     public static final Supplier<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
-            .title(Component.literal("Arcane Archives")).icon(() -> new ItemStack(item("manifest")))
-            .displayItems((p, out) -> ITEM_MAP.values().stream().filter(i->ArchiveLegacyConfig.arsenal()||!(i.get() instanceof GemItem)).forEach(i -> out.accept(i.get()))).build());
+            .title(Component.translatable("itemGroup.arcanearchives")).icon(() -> new ItemStack(item(ArchiveModules.MANIFEST?"manifest":"raw_quartz")))
+            .displayItems((p, out) -> ITEM_MAP.values().stream().map(Supplier::get)
+                    .filter(i->i!=item("debugorb")&&(ArchiveLegacyConfig.arsenal()||!(i instanceof GemItem))).forEach(out::accept)).build());
 
     public AA(IEventBus bus, net.neoforged.fml.ModContainer container) {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER,ArchiveConfig.SPEC);
@@ -82,6 +88,8 @@ public final class AA {
         bus.addListener(com.aranaira.arcanearchives.integration.ArchiveProbe::enqueue);
     }
     public static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ID, path); }
-    public static Item item(String name) { return ITEM_MAP.get(name).get(); }
-    public static Block block(String name) { return BLOCK_MAP.get(name).get(); }
+    /** Null while the item's group is switched off. A null never matches in {@code is(...)}. */
+    public static Item item(String name) { var item = ITEM_MAP.get(name); return item == null ? null : item.get(); }
+    public static Block block(String name) { var block = BLOCK_MAP.get(name); return block == null ? null : block.get(); }
+    public static ItemStack stack(String name) { var item = item(name); return item == null ? ItemStack.EMPTY : new ItemStack(item); }
 }

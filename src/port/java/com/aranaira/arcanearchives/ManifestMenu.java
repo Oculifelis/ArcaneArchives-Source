@@ -14,7 +14,10 @@ public class ManifestMenu extends AbstractContainerMenu {
     private final ArchiveBlockEntity accessPoint;
     public static final int DISPLAY_SLOTS=90;
     private final SimpleContainer display = new SimpleContainer(DISPLAY_SLOTS);
-    private List<NetworkData.Entry> entries = List.of();
+    /** The network is read again this often while the screen is open, and at once after a transfer. */
+    private static final int SCAN_TICKS=10;
+    private List<NetworkData.Entry> stock = List.of(), entries = List.of();
+    private int scannedAt;
     private String query = "";
     private java.util.Set<String> localizedItems=java.util.Set.of();
     public final long[] counts=new long[DISPLAY_SLOTS];
@@ -48,16 +51,23 @@ public class ManifestMenu extends AbstractContainerMenu {
         open(p, null);
     }
     public static void open(ServerPlayer p, ArchiveBlockEntity accessPoint) {
-        p.openMenu(new SimpleMenuProvider((id, inv, player)->new ManifestMenu(id,inv,accessPoint),Component.literal("Manifest")));
+        p.openMenu(new SimpleMenuProvider((id, inv, player)->new ManifestMenu(id,inv,accessPoint),ArchiveText.item("manifest")));
     }
     public void search(String input) { search(input,java.util.Set.of()); }
-    public void search(String input,java.util.Set<String> ids){localizedItems=java.util.Set.copyOf(ids);query=input.substring(0,Math.min(64,input.length())).toLowerCase(Locale.ROOT);page=0;broadcastChanges();}
+    public void search(String input,java.util.Set<String> ids){localizedItems=java.util.Set.copyOf(ids);query=input.substring(0,Math.min(64,input.length())).toLowerCase(Locale.ROOT);page=0;arrange();broadcastChanges();}
     public void refresh() {
+        if (player.level().isClientSide) return;
+        stock=NetworkData.get(player.level()).entries(player.getServer(),player.getUUID());scannedAt=player.tickCount;arrange();
+    }
+    private void arrange() {
         if (player.level().isClientSide) return;
         Comparator<NetworkData.Entry> comparator=sort==0?Comparator.comparing(e->e.stack().getHoverName().getString(),String.CASE_INSENSITIVE_ORDER):Comparator.comparingLong(NetworkData.Entry::count);
         if(descending!=0)comparator=comparator.reversed();
-        entries=NetworkData.get(player.level()).entries(player.getServer(),player.getUUID()).stream()
+        entries=stock.stream()
                 .filter(e->matches(e.stack(),query)||localizedItems.contains(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(e.stack().getItem()).toString())).sorted(comparator).toList();
+        show();
+    }
+    private void show() {
         pages=Math.max(1,Math.max(0,(entries.size()+8)/9-9)*3+1); page=Math.max(0,Math.min(page,pages-1));
         for(int i=0;i<DISPLAY_SLOTS;i++) {
             int n=page/3*9+i;
@@ -70,8 +80,11 @@ public class ManifestMenu extends AbstractContainerMenu {
         if(query.startsWith("$"))return stack.getTags().anyMatch(tag->tag.location().toString().contains(query.substring(1)));
         return stack.getHoverName().getString().toLowerCase(Locale.ROOT).contains(query);
     }
-    @Override public void broadcastChanges() { refresh(); super.broadcastChanges(); }
-    public void scrollTo(int row){page=Math.max(0,Math.min(pages-1,row));broadcastChanges();}
+    @Override public void broadcastChanges() {
+        if (player.tickCount-scannedAt>=SCAN_TICKS || player.tickCount<scannedAt) refresh();
+        super.broadcastChanges();
+    }
+    public void scrollTo(int row){page=Math.max(0,Math.min(pages-1,row));if(!player.level().isClientSide)show();broadcastChanges();}
     public void hover(ServerPlayer p,int slot,int shownPage){
         if(p!=player||!stillValid(p)||shownPage!=page||slot<0||slot>=DISPLAY_SLOTS||display.getItem(slot).isEmpty())return;
         var template=display.getItem(slot);var response=new net.minecraft.nbt.CompoundTag();response.putString("Kind","manifest_locations");response.putInt("Menu",containerId);response.putInt("Page",page);response.putInt("Slot",slot);response.put("Stack",StackData.save(template.copyWithCount(1),p.level()));var lines=new net.minecraft.nbt.ListTag();
@@ -88,7 +101,8 @@ public class ManifestMenu extends AbstractContainerMenu {
         else if(button==5){descending=1-descending;page=0;}
         else if(button==6){}
         else return false;
-        refresh();broadcastChanges();return true;
+        if(button==6)refresh();else arrange();
+        broadcastChanges();return true;
     }
     private void track(int index,boolean remove,boolean shift,Player p){
         var stack=display.getItem(index);if(stack.isEmpty())return;

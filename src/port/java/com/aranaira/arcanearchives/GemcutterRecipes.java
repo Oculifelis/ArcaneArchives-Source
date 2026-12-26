@@ -42,7 +42,7 @@ public final class GemcutterRecipes {
             var document=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
             var recipes=new ArrayList<Recipe>();
             for(var value:document.getAsJsonArray("recipes")){
-                var entry=value.getAsJsonObject();var output=entry.getAsJsonObject("output");var inputs=new ArrayList<Requirement>();
+                var entry=value.getAsJsonObject();if(ArchiveRecipeConfig.usesOmitted(entry))continue;var output=entry.getAsJsonObject("output");var inputs=new ArrayList<Requirement>();
                 for(var ingredient:entry.getAsJsonArray("inputs")){
                     var spec=ingredient.getAsJsonObject();boolean tag=spec.has("tag");
                     inputs.add(new Requirement(spec.get(tag?"tag":"item").getAsString(),tag,spec.has("count")?spec.get("count").getAsInt():1));
